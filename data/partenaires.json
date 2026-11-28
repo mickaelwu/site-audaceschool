@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-28T20:39+01:00",
+ "maj": "2026-11-28T22:39+01:00",
  "mois": "2026-11",
  "partenaires": [
   {
@@ -23,6 +23,25 @@
    "gagne": 1000
   },
   {
+   "code": "AMAURY26",
+   "prenom": "Amaury",
+   "resa": 1,
+   "resa_mois": 1,
+   "ventes": 1,
+   "ventes_mois": 1,
+   "activite": [
+    {
+     "d": "2026-11-25T22:54",
+     "t": "vente"
+    },
+    {
+     "d": "2026-11-25T22:44",
+     "t": "resa"
+    }
+   ],
+   "gagne": 500
+  },
+  {
    "code": "CHRISTI",
    "prenom": "Christi",
    "resa": 1,
@@ -42,21 +61,6 @@
    "activite": [
     {
      "d": "2026-11-19T08:40",
-     "t": "resa"
-    }
-   ],
-   "gagne": 0
-  },
-  {
-   "code": "AMAURY26",
-   "prenom": "Amaury",
-   "resa": 1,
-   "resa_mois": 1,
-   "ventes": 0,
-   "ventes_mois": 0,
-   "activite": [
-    {
-     "d": "2026-11-25T22:44",
      "t": "resa"
     }
    ],
