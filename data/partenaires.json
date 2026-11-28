@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-28T18:40+01:00",
+ "maj": "2026-11-28T20:39+01:00",
  "mois": "2026-11",
  "partenaires": [
   {
@@ -100,6 +100,16 @@
   {
    "code": "PAUL96",
    "prenom": "Paul",
+   "resa": 0,
+   "resa_mois": 0,
+   "ventes": 0,
+   "ventes_mois": 0,
+   "activite": [],
+   "gagne": 0
+  },
+  {
+   "code": "WILLIAMS78",
+   "prenom": "Williams",
    "resa": 0,
    "resa_mois": 0,
    "ventes": 0,
