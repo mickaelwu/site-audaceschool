@@ -64,6 +64,8 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
 .more{margin:56px auto 0}
 .more p{margin:0 0 16px;text-align:center;font:700 clamp(19px,3vw,24px)/1.3 'Space Grotesk',sans-serif;color:#fff}
 .more [data-itreust-widget]{border-radius:14px;overflow:hidden}
+.player.fake{position:fixed;inset:0;z-index:9999;margin:0;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.player.fake .ctl{opacity:1}
 </style>
 </head>
 <body>
@@ -77,7 +79,7 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
   <div class="alert" role="note"><i aria-hidden="true">!</i><div><b>La vidéo n’est disponible qu’une seule fois.</b> Tu ne pourras ni revenir en arrière, ni avancer. Installe-toi dans un endroit calme avant de lancer la lecture.</div></div>
 
   <div class="player paused" id="pl">
-    <video id="v" playsinline preload="metadata" poster="img/video-avant-appel.jpg" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback">
+    <video id="v" playsinline preload="metadata" poster="img/video-avant-appel.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" controlslist="nodownload nofullscreen noplaybackrate noremoteplayback">
       <source src="media/video-avant-appel.mp4" type="video/mp4">
     </video>
     <button class="big" id="big" type="button" aria-label="Lancer la vidéo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span></button>
@@ -119,17 +121,19 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
 <script>
 (function(){
   var v=document.getElementById('v'),pl=document.getElementById('pl'),big=document.getElementById('big'),pp=document.getElementById('pp'),ppi=document.getElementById('ppi'),mu=document.getElementById('mu'),mui=document.getElementById('mui'),fs=document.getElementById('fs'),t=document.getElementById('t'),pg=document.getElementById('pg'),done=document.getElementById('done');
-  var K='audace-video-avant-appel-v1',max=0,lock=false;
+  var K='audace-video-avant-appel-v1',max=0;
   function get(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}}
   function put(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
   var st=get(); max=st.t||0;
   if(st.done){done.classList.add('on');big.style.display='none';}
   function fmt(s){s=Math.max(0,Math.floor(s));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
-  v.addEventListener('loadedmetadata',function(){if(max>0&&max<v.duration-1){lock=true;v.currentTime=max;lock=false}});
+  v.addEventListener('loadedmetadata',function(){if(max>0&&max<v.duration-1)v.currentTime=max});
   // pas d'avance ni de retour : toute tentative de déplacement ramène au point atteint
-  v.addEventListener('seeking',function(){if(lock)return;if(Math.abs(v.currentTime-max)>1){lock=true;v.currentTime=max;lock=false}});
+  // toute tentative de déplacement (barre native, clavier, écran verrouillé, Centre de contrôle) ramène au point atteint
+  function back(){if(Math.abs(v.currentTime-max)>0.6)v.currentTime=max}
+  v.addEventListener('seeking',back);v.addEventListener('seeked',back);
   v.addEventListener('timeupdate',function(){
-    if(!v.seeking&&v.currentTime>max&&v.currentTime-max<3){max=v.currentTime;if(Math.floor(max)%5===0)put({t:max})}
+    if(!v.seeking){var d=v.currentTime-max;if(d>=0&&d<3){max=v.currentTime;if(Math.floor(max)%5===0)put({t:max})}else if(d>=3||d<-0.6){v.currentTime=max}}
     t.textContent=fmt(v.currentTime)+(v.duration?' / '+fmt(v.duration):'');
     if(v.duration)pg.style.width=(v.currentTime/v.duration*100)+'%';
   });
@@ -140,11 +144,19 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
   function toggle(){if(done.classList.contains('on'))return;if(v.paused)v.play();else v.pause()}
   big.addEventListener('click',toggle);pp.addEventListener('click',toggle);v.addEventListener('click',toggle);
   mu.addEventListener('click',function(){v.muted=!v.muted;mu.setAttribute('aria-label',v.muted?'Remettre le son':'Couper le son');mui.setAttribute('d',v.muted?'M3 9v6h4l5 5V4L7 9H3zm13.6 3l2.9-2.9-1.1-1.1-2.9 2.9-2.9-2.9-1.1 1.1 2.9 2.9-2.9 2.9 1.1 1.1 2.9-2.9 2.9 2.9 1.1-1.1z':'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z')});
+  // plein écran maison (jamais le lecteur natif de l'iPhone, qui a sa propre barre de lecture)
+  function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
   fs.addEventListener('click',function(){
-    if(document.fullscreenElement){document.exitFullscreen();return}
-    if(pl.requestFullscreen)pl.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+    if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+    if(pl.classList.contains('fake')){pl.classList.remove('fake');document.documentElement.style.overflow='';return}
+    var rf=pl.requestFullscreen||pl.webkitRequestFullscreen;
+    if(rf){try{var r=rf.call(pl);if(r&&r.catch)r.catch(function(){pl.classList.add('fake');document.documentElement.style.overflow='hidden'});return}catch(e){}}
+    pl.classList.add('fake');document.documentElement.style.overflow='hidden';
   });
-  document.addEventListener('keydown',function(e){if(['ArrowLeft','ArrowRight','Home','End','j','l'].indexOf(e.key)>-1&&document.activeElement&&pl.contains(document.activeElement))e.preventDefault()});
+  v.addEventListener('webkitbeginfullscreen',function(){try{v.webkitExitFullscreen()}catch(e){}});
+  // pas d'avance/retour depuis l'écran verrouillé, le Centre de contrôle ou les touches média
+  if('mediaSession' in navigator){['seekto','seekbackward','seekforward','previoustrack','nexttrack'].forEach(function(a){try{navigator.mediaSession.setActionHandler(a,function(){})}catch(e){}})}
+  document.addEventListener('keydown',function(e){if(['ArrowLeft','ArrowRight','Home','End','j','l','J','L','MediaTrackNext','MediaTrackPrevious','MediaFastForward','MediaRewind'].indexOf(e.key)>-1&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();e.stopPropagation()}},true);
 })();
 </script>
 </body>
