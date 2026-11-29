@@ -120,8 +120,6 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
       <p>Le jour de ton appel, garde ton téléphone à portée de main. <span class="hot">Sans réponse, ton appel est annulé.</span></p>
     </div>
   </div>
-  <div class="more"><p>Tu veux voir encore plus de témoignages ? Ils sont tous vérifiés ici 👇</p><div data-itreust-widget="683bb743-3d68-4d2c-a485-6dda3441a8e6"></div></div>
-<script async src="https://widgets.itreust.com/embed.js"></script>
 </section>
 
 <footer>AUDACE · ON SE VOIT À L’APPEL</footer>
@@ -175,7 +173,7 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
   document.documentElement.classList.add('ready');
   requestAnimationFrame(function(){requestAnimationFrame(function(){seq.forEach(function(el){el.classList.add('in')})})});
   // au scroll : le reste apparaît quand il arrive à l'écran
-  var later=[].slice.call(document.querySelectorAll('.kick,h2,.card,.more,footer'));
+  var later=[].slice.call(document.querySelectorAll('.kick,h2,.card,footer'));
   later.forEach(function(el){el.classList.add('rv')});
   [].slice.call(document.querySelectorAll('.card')).forEach(function(c,i){c.style.setProperty('--d',(i*0.12)+'s')});
   if(!('IntersectionObserver' in window)){later.forEach(function(el){el.classList.add('in')});return}
