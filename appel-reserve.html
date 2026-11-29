@@ -128,13 +128,10 @@ const E=[
  ['Mayline','2 500 € en 1 semaine','tv-mayline.jpg','52f14fbc53e140d4c3f1e8cedef5fbe0.mp4'],
  ['Bobby','100 000 abonnés en 28 jours','tv-bobby.jpg','t-bobby.mp4'],
  ['Julien D.','2 500 € en 14 jours en musculation','tv-julienmuscu.jpg','t-julienmuscu.mp4'],
- ['Kayss','20 000 € en 5 mois','tv-kayss.jpg','t-kayss.mp4'],
  ['Husler','14 200 € en 2 mois à 17 ans','tv-husler.jpg','t-husler.mp4'],
  ['Dezuur','Plus de 8 000 € par mois','tv-dezuur.jpg','t-dezuur.mp4'],
  ['Lucas Arniac','5 000 € par mois','tv-lucasarniac.jpg','t-lucasarniac.mp4'],
- ['Jayden','Plus de 5 000 € par mois','tv-jayden.jpg','t-jayden.mp4'],
- ['Iliès','6 000 € en 3 mois','tv-noface.jpg','t-noface.mp4'],
- ['Jules','2 000 € par mois à 16 ans','tv-jules.jpg','t-jules.mp4']
+ ['Jayden','Plus de 5 000 € par mois','tv-jayden.jpg','t-jayden.mp4']
 ];
 document.getElementById('vids').innerHTML=E.map(e=>`<div class="v"><div class="n">@${e[0]}</div><div class="q">« ${e[1]} »</div><video controls playsinline preload="none" poster="img/${e[2]}"><source src="media/${e[3]}" type="video/mp4"></video></div>`).join('');
 document.addEventListener('play',ev=>{document.querySelectorAll('video').forEach(v=>{if(v!==ev.target)v.pause()})},true);

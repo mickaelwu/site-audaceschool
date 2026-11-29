@@ -112,21 +112,15 @@ const E=[
  ['Mayline','Étudiante en médecine, coach TCA','2 500 € en 1 semaine','tv-mayline.jpg','52f14fbc53e140d4c3f1e8cedef5fbe0.mp4'],
  ['Bobby','Créateur TikTok','100 000 abonnés en 28 jours','tv-bobby.jpg','t-bobby.mp4'],
  ['Julien D.','Coach en musculation','2 500 € en 14 jours','tv-julienmuscu.jpg','t-julienmuscu.mp4'],
- ['Kayss','Achat-revente','20 000 € en 5 mois','tv-kayss.jpg','t-kayss.mp4'],
  ['Husler','Revente Vinted, 17 ans','14 200 € en 2 mois','tv-husler.jpg','t-husler.mp4'],
  ['Dezuur','Vente de formations','Plus de 8 000 € par mois','tv-dezuur.jpg','t-dezuur.mp4'],
  ['Lucas Arniac','Cours de DJ','5 000 € par mois','tv-lucasarniac.jpg','t-lucasarniac.mp4'],
  ['Paul et Math','Coachs street workout','5 000 € par mois','tv-paulmath.jpg','4d82ff03ed77c7b7b257784e893103ae.mp4'],
  ['Lucas','Coaching sportif','Plus de 5 000 € par mois','tv-lucas.jpg','t-lucas.mp4'],
  ['Jayden','Coach de vie','Plus de 5 000 € par mois','tv-jayden.jpg','t-jayden.mp4'],
- ['Fan','Cours de chinois','4 000 € par mois','tv-fan.jpg','7814e5b2c5f88d7403104668fb856c18.mp4'],
+ ['Fan','Cours de chinois','8 300 € contractés en 1 mois','tv-fan.jpg','7814e5b2c5f88d7403104668fb856c18.mp4'],
  ['Anès','Business en ligne','Plus de 5 000 € par mois','tv-anes.jpg','t-anes.mp4'],
- ['Iliès','TikTok, sans montrer son visage','6 000 € en 3 mois','tv-noface.jpg','t-noface.mp4'],
- ['Wail','Etsy','3 000 € par mois','tv-wail.jpg','t-wail.mp4'],
- ['Jules','Business en ligne, 16 ans','2 000 € par mois','tv-jules.jpg','t-jules.mp4'],
- ['Julien','Contenu et closing, 17 ans','1 500 € en 3 semaines','tv-julien.jpg','t-julien.mp4'],
- ['Adrien','Photographe, lycéen','Premières ventes à 400 €','tv-adrien.jpg','348eed8c10aae3b9a0050bedbe2b3487.mp4'],
- ['Alban','Micro-trottoirs','2 000 € par mois','tv-alban.jpg','t-alban.mp4']
+ ['Wail','Etsy','20 000 € par mois','tv-wail.jpg','t-wail.mp4']
 ];
 document.getElementById('rows').innerHTML=E.map(e=>`<div class="row"><div class="who"><div class="n">@${e[0]}</div><div class="t">${e[1]}</div><div class="q">“${e[2]}”</div></div><video controls playsinline preload="none" poster="img/${e[3]}"><source src="media/${e[4]}" type="video/mp4"></video></div>`).join('');
 
