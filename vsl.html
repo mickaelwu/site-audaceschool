@@ -37,8 +37,35 @@ h1 u{text-decoration-thickness:.07em;text-underline-offset:.12em}
 .big u{text-underline-offset:7px;text-decoration-thickness:4px}
 .sub{margin:16px auto 0;max-width:560px;text-align:center;font-weight:700;font-size:clamp(14px,2.3vw,17px);line-height:1.45}
 .sub u{text-decoration-thickness:2px}
-.vsl{position:relative;margin:22px 0 0;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
-.vsl video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.vsl{position:relative;margin:22px 0 0;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.vsl video{display:block;width:100%;height:100%;object-fit:cover;background:#000;cursor:pointer}
+.vc{position:absolute;inset:0 0 52px;display:flex;align-items:center;justify-content:center;gap:clamp(26px,9vw,110px);pointer-events:none;opacity:0;transition:opacity .25s}
+.vsl.show .vc,.vsl.paused .vc{opacity:1}
+.vc button{pointer-events:auto;display:grid;place-items:center;border:0;border-radius:50%;color:#fff;cursor:pointer;background:rgba(10,10,14,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}
+.vc button:hover{background:rgba(10,10,14,.86);transform:scale(1.05)}
+.vc button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vc .pl{width:clamp(64px,12vw,96px);height:clamp(64px,12vw,96px)}
+.vc .pl svg{width:42%;height:42%;fill:#fff;margin-left:6%}
+.vsl:not(.paused) .vc .pl svg{margin-left:0}
+.vc .sk{width:clamp(48px,8vw,68px);height:clamp(48px,8vw,68px);display:flex;align-items:center;justify-content:center;gap:2px}
+.vc .sk svg{width:42%;height:42%;fill:#fff;flex:none}
+.vc .sk b{font:700 clamp(11px,1.7vw,14px)/1 'Inter',Arial,sans-serif}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:16px;padding:0 18px;background:rgba(194,26,71,.92);color:#fff}
+.vt{font:600 17px/1 'Inter',Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:44px}
+.vtr{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
+.vtr::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:rgba(255,255,255,.45)}
+.vtr i{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;width:0;border-radius:3px;background:#fff}
+.vtr em{position:absolute;top:50%;left:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.vtr:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+.vm{display:flex;gap:4px;align-items:center;border:0;background:none;padding:8px 2px;cursor:pointer}
+.vm span{width:6px;height:6px;border-radius:50%;background:#fff}
+.vm:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+.vmenu{position:absolute;right:10px;bottom:58px;display:flex;flex-direction:column;min-width:170px;padding:6px;border-radius:10px;background:rgba(12,12,16,.94);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vmenu[hidden]{display:none}
+.vmenu button{border:0;background:none;color:#fff;text-align:left;font:600 14px/1 'Inter',Arial,sans-serif;padding:11px 12px;border-radius:7px;cursor:pointer}
+.vmenu button:hover,.vmenu button:focus-visible{background:rgba(255,255,255,.12);outline:0}
+.vsl:fullscreen{border-radius:0}
+@media(max-width:600px){.vbar{height:44px;gap:12px;padding:0 12px}.vc{inset:0 0 44px}.vt{font-size:15px}.vmenu{bottom:50px}}
 .ask{margin:26px 0 0;text-align:center;color:var(--red);font-weight:800;font-size:clamp(15px,2.4vw,18px);line-height:1.4}
 .ask span{display:block;font-weight:700;font-size:.85em}
 .agenda{margin:14px -80px 0}
@@ -87,10 +114,25 @@ footer p{max-width:640px;margin:6px auto 0}
   <p class="big" style="text-wrap:balance;font-size:clamp(21px,3.4vw,30px)">SI TU NE FAIS PAS 5 000 € EN 90 JOURS, TU NE PAIES <u>RIEN</u></p>
   <p class="sub" style="max-width:680px">- Et Je Te Verse <u>300 €</u> De Ma Poche Pour Le Temps Perdu (Sur Contrat)</p>
 
-  <div class="vsl">
-    <video id="vsl" controls playsinline preload="metadata" poster="img/vsl-audace-v2.jpg">
+  <div class="vsl paused show" id="vp">
+    <video id="vsl" playsinline preload="metadata" poster="img/vsl-audace-v2.jpg">
       <source src="media/vsl-audace-v2.mp4" type="video/mp4">
     </video>
+    <div class="vc">
+      <button type="button" class="sk" id="vb" aria-label="Reculer de 15 secondes"><b>15</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+      <button type="button" class="pl" id="vpl" aria-label="Lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vpi" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+      <button type="button" class="sk" id="vf" aria-label="Avancer de 15 secondes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg><b>15</b></button>
+    </div>
+    <div class="vbar">
+      <span class="vt" id="vt">0:00</span>
+      <div class="vtr" id="vtr" role="slider" tabindex="0" aria-label="Position dans la vidéo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="vfill"></i><em id="vdot"></em></div>
+      <button type="button" class="vm" id="vm" aria-label="Options" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="vmenu" id="vmenu" hidden>
+        <button type="button" id="vmu">Couper le son</button>
+        <button type="button" id="vsp">Vitesse : 1x</button>
+        <button type="button" id="vfs">Plein écran</button>
+      </div>
+    </div>
   </div>
 
   <p class="ask" id="agenda">Entre tes infos pour voir s’il reste des créneaux :<span>(appel offert et sans engagement)</span></p>
@@ -147,5 +189,32 @@ setTimeout(()=>{if(!w.querySelector('iframe')){w.style.display='none';document.g
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0d583caaa75407789e852c1c6aaa9c5"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="clics.js" defer></script>
+<script>
+(function(){
+  var w=document.getElementById('vp'),v=document.getElementById('vsl'),pl=document.getElementById('vpl'),pi=document.getElementById('vpi'),t=document.getElementById('vt'),tr=document.getElementById('vtr'),fill=document.getElementById('vfill'),dot=document.getElementById('vdot'),m=document.getElementById('vm'),menu=document.getElementById('vmenu'),hide;
+  function fmt(x){x=Math.max(0,Math.floor(x||0));var h=Math.floor(x/3600),mn=Math.floor(x%3600/60),sc=x%60;return (h?h+':'+(mn<10?'0':''):'')+mn+':'+(sc<10?'0':'')+sc}
+  function draw(){var p=v.duration?v.currentTime/v.duration*100:0;fill.style.width=p+'%';dot.style.left=p+'%';t.textContent=fmt(v.currentTime);tr.setAttribute('aria-valuenow',Math.round(p))}
+  function poke(){w.classList.add('show');clearTimeout(hide);if(!v.paused)hide=setTimeout(function(){if(menu.hidden)w.classList.remove('show')},2200)}
+  function toggle(){if(v.paused)v.play();else v.pause();poke()}
+  v.addEventListener('timeupdate',draw);v.addEventListener('seeked',draw);v.addEventListener('loadedmetadata',draw);
+  v.addEventListener('play',function(){w.classList.remove('paused');pi.setAttribute('d','M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');pl.setAttribute('aria-label','Pause');poke()});
+  v.addEventListener('pause',function(){w.classList.add('paused','show');pi.setAttribute('d','M7 4.5v15l12.5-7.5z');pl.setAttribute('aria-label','Lecture')});
+  pl.addEventListener('click',toggle);v.addEventListener('click',toggle);
+  w.addEventListener('mousemove',poke);w.addEventListener('touchstart',poke,{passive:true});
+  document.getElementById('vb').addEventListener('click',function(){v.currentTime=Math.max(0,v.currentTime-15);poke()});
+  document.getElementById('vf').addEventListener('click',function(){v.currentTime=Math.min(v.duration||0,v.currentTime+15);poke()});
+  function seek(e){var r=tr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(v.duration){v.currentTime=Math.min(1,Math.max(0,x))*v.duration;draw()}}
+  tr.addEventListener('pointerdown',function(e){tr.setPointerCapture(e.pointerId);seek(e);poke();tr.onpointermove=seek});
+  tr.addEventListener('pointerup',function(){tr.onpointermove=null});
+  tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){v.currentTime+=5;e.preventDefault()}if(e.key==='ArrowLeft'){v.currentTime-=5;e.preventDefault()}});
+  m.addEventListener('click',function(e){e.stopPropagation();menu.hidden=!menu.hidden;m.setAttribute('aria-expanded',!menu.hidden);poke()});
+  document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)){menu.hidden=true;m.setAttribute('aria-expanded','false')}});
+  var mu=document.getElementById('vmu');mu.addEventListener('click',function(){v.muted=!v.muted;mu.textContent=v.muted?'Remettre le son':'Couper le son'});
+  var sp=document.getElementById('vsp'),rates=[1,1.25,1.5,2];sp.addEventListener('click',function(){var i=(rates.indexOf(v.playbackRate)+1)%rates.length;v.playbackRate=rates[i];sp.textContent='Vitesse : '+String(rates[i]).replace('.',',')+'x'});
+  document.getElementById('vfs').addEventListener('click',function(){menu.hidden=true;
+    if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+    if(w.requestFullscreen)w.requestFullscreen();else if(w.webkitRequestFullscreen)w.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
+})();
+</script>
 </body>
 </html>
