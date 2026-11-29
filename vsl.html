@@ -56,6 +56,7 @@ h1 u{text-decoration-thickness:.07em;text-underline-offset:.12em}
 .who .n{font-weight:700;font-size:14px;color:#0f3d46}
 .who .t{font-size:12px;color:var(--mut);margin-top:2px}
 .who .q{margin-top:8px;font-weight:800;font-size:clamp(17px,2.6vw,22px);line-height:1.25;text-transform:uppercase}
+.row .shot{display:block;margin:0 auto;max-width:100%;max-height:420px;border-radius:6px;border:1px solid var(--line);background:#fff}
 .row video{display:block;width:100%;max-height:340px;border-radius:6px;background:#fff;border:1px solid var(--line);object-fit:contain}
 .cta{display:block;margin:26px auto 0;max-width:560px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(180deg,#d42454,#a8143c);border-radius:10px;padding:15px 18px 13px;box-shadow:0 8px 24px rgba(194,26,71,.28)}
 .cta b{display:block;font-weight:900;font-size:clamp(17px,2.8vw,22px);letter-spacing:.01em}
@@ -109,20 +110,23 @@ footer p{max-width:640px;margin:6px auto 0}
 <script>
 {
 const E=[
- ['Mayline','Étudiante en médecine, coach TCA','2 500 € en 1 semaine','tv-mayline.jpg','52f14fbc53e140d4c3f1e8cedef5fbe0.mp4'],
- ['Bobby','Créateur TikTok','100 000 abonnés en 28 jours','tv-bobby.jpg','t-bobby.mp4'],
- ['Julien D.','Coach en musculation','2 500 € en 14 jours','tv-julienmuscu.jpg','t-julienmuscu.mp4'],
- ['Husler','Revente Vinted, 17 ans','14 200 € en 2 mois','tv-husler.jpg','t-husler.mp4'],
+ ['Wail','Boutique Etsy','De 3 000 € à 28 000 € par mois','tv-wail28.jpg','t-wail28.mp4'],
+ ['Husler','Revente Vinted, 17 ans','14 200 € en 2 mois','tv-husler.jpg','t-husler.mp4'],
+ ['Benoit','Trader crypto devenu coach','11 148 € encaissés en 1 mois','IMG','r-benoit.jpg'],
+ ['Bastien','Investissement','10 000 € contractés en 1 mois','tv-bastien.jpg','t-bastien.mp4'],
+ ['Brennan','Personal branding, 19 ans','8 000 € signés en moins de 24 h','tv-brennan.jpg','t-brennan.mp4'],
  ['Dezuur','Vente de formations','Plus de 8 000 € par mois','tv-dezuur.jpg','t-dezuur.mp4'],
- ['Lucas Arniac','Cours de DJ','5 000 € par mois','tv-lucasarniac.jpg','t-lucasarniac.mp4'],
- ['Paul et Math','Coachs street workout','5 000 € par mois','tv-paulmath.jpg','4d82ff03ed77c7b7b257784e893103ae.mp4'],
- ['Lucas','Coaching sportif','Plus de 5 000 € par mois','tv-lucas.jpg','t-lucas.mp4'],
- ['Jayden','Coach de vie','Plus de 5 000 € par mois','tv-jayden.jpg','t-jayden.mp4'],
  ['Fan','Cours de chinois','8 300 € contractés en 1 mois','tv-fan.jpg','7814e5b2c5f88d7403104668fb856c18.mp4'],
  ['Anès','Business en ligne','Plus de 5 000 € par mois','tv-anes.jpg','t-anes.mp4'],
- ['Wail','Etsy','20 000 € par mois','tv-wail.jpg','t-wail.mp4']
+ ['Jayden','Coach de vie','Plus de 5 000 € par mois','tv-jayden.jpg','t-jayden.mp4'],
+ ['Paul et Math','Coachs street workout','5 000 € en 1 mois','tv-paulmath.jpg','4d82ff03ed77c7b7b257784e893103ae.mp4'],
+ ['Lucas Arniac','Cours de DJ','5 000 € par mois','tv-lucasarniac.jpg','t-lucasarniac.mp4'],
+ ['Lucas','Coaching sportif','Plus de 5 000 € par mois','tv-lucas.jpg','t-lucas.mp4'],
+ ['Mayline','Étudiante en médecine, coach TCA','2 500 € en 1 semaine','tv-mayline.jpg','52f14fbc53e140d4c3f1e8cedef5fbe0.mp4'],
+ ['Julien D.','Coach en musculation','2 500 € en 14 jours','tv-julienmuscu.jpg','t-julienmuscu.mp4'],
+ ['Bobby','Créateur TikTok','100 000 abonnés en 28 jours','tv-bobby.jpg','t-bobby.mp4']
 ];
-document.getElementById('rows').innerHTML=E.map(e=>`<div class="row"><div class="who"><div class="n">@${e[0]}</div><div class="t">${e[1]}</div><div class="q">“${e[2]}”</div></div><video controls playsinline preload="none" poster="img/${e[3]}"><source src="media/${e[4]}" type="video/mp4"></video></div>`).join('');
+document.getElementById('rows').innerHTML=E.map(e=>`<div class="row"><div class="who"><div class="n">@${e[0]}</div><div class="t">${e[1]}</div><div class="q">“${e[2]}”</div></div>${e[3]==='IMG'?`<img class="shot" src="img/${e[4]}" alt="Capture du résultat de ${e[0]}" loading="lazy">`:`<video controls playsinline preload="none" poster="img/${e[3]}"><source src="media/${e[4]}" type="video/mp4"></video>`}</div>`).join('');
 
 // une seule vidéo à la fois
 document.addEventListener('play',ev=>{document.querySelectorAll('video').forEach(v=>{if(v!==ev.target)v.pause()})},true);
