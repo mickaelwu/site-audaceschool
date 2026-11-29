@@ -92,6 +92,15 @@ h1 u{text-decoration-thickness:.07em;text-underline-offset:.12em}
 .ytf{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
 .more{margin:30px auto 0;max-width:880px}
 .more p{margin:0 0 14px;text-align:center;font-weight:800;font-size:clamp(17px,2.6vw,21px)}
+.gal{margin:40px auto 0;max-width:880px;columns:3 240px;column-gap:14px}
+.gi{display:block;width:100%;margin:0 0 14px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;break-inside:avoid;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.gi img{display:block;width:100%;height:auto}
+.gi:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.88)}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:92vh;border-radius:8px}
+.lbx{position:absolute;top:12px;right:16px;border:0;background:none;color:#fff;font-size:40px;line-height:1;cursor:pointer}
+@media(max-width:600px){.gal{columns:2;column-gap:10px}.gi{margin-bottom:10px}}
 .row video{display:block;width:100%;max-height:340px;border-radius:6px;background:#fff;border:1px solid var(--line);object-fit:contain}
 .cta{display:block;margin:26px auto 0;max-width:560px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(180deg,#d42454,#a8143c);border-radius:10px;padding:15px 18px 13px;box-shadow:0 8px 24px rgba(194,26,71,.28)}
 .cta b{display:block;font-weight:900;font-size:clamp(17px,2.8vw,22px);letter-spacing:.01em}
@@ -149,7 +158,39 @@ footer p{max-width:640px;margin:6px auto 0}
     <div id="rows"></div>
   </div>
   <a class="cta" href="#agenda"><b>VOIR S’IL RESTE DES CRÉNEAUX</b><span>Réserver mon appel ICI</span></a>
+  <div class="gal" id="gal">
+    <button type="button" class="gi"><img src="img/g/01-mathys31k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/02-dezuur27k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/03-benoit11k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/04-binary10k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/05-husler8356.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/06-astro8k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/07-dezuur7600.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/08-tokyo6k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/09-wa5010.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/10-amelien4349.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/11-joce4200.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/12-joce3k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/13-astro2500.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/14-astro2500b.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/15-kayss2500.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/16-kaysaan2500.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/17-joce2400.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/18-adam2200.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/19-astro2000.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/20-4glvki2k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/21-soumaya2k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/22-kaype1800.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/23-lucas1700.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/24-bamby1200.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/25-brennan1k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/26-kaelll771k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/27-vues239k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+    <button type="button" class="gi"><img src="img/g/28-tiktok10k.jpg" alt="Résultat d’un élève" loading="lazy"></button>
+  </div>
+  <a class="cta" href="#agenda"><b>VOIR S’IL RESTE DES CRÉNEAUX</b><span>Réserver mon appel ICI</span></a>
 </section>
+<div class="lb" id="lb" hidden><button type="button" class="lbx" aria-label="Fermer">×</button><img alt=""></div>
 
 <footer>
   <p>© 2026 École AUDACE — Mickaël Wu Business. Tous droits réservés.</p>
@@ -160,18 +201,29 @@ footer p{max-width:640px;margin:6px auto 0}
 {
 const E=[
  ['Bobby','Créateur de contenu','Celui qui m’a monté à 10k€ par mois','YT','3qtYqqRk7ss'],
+ ['Astro','Trading, 18 ans','Je génère entre 10 et 15 000 € par mois','tv-antonin.jpg','74963c4ee4e6f24219fb2e65a4c892e0.mp4'],
+ ['Maxime','Formation «{N}bonnes notes{N}», étudiant','86 000 € de ventes sur Stripe en 1 an','tv-maxime.jpg','t-maxime.mp4'],
  ['Wail','Boutique Etsy','T’es passé de 3k par mois à… 28k','tv-wail28.jpg','t-wail28.mp4'],
  ['Husler','Revente Vinted, 17 ans','En ce moment, 17 000 par mois','tv-husler.jpg','t-husler.mp4'],
- ['Benoit','Trader crypto devenu coach','8k par mois grâce à Mickaël Wu','IMG','r-benoit.jpg'],
+ ['BinaryBlaze','Vente en ligne','Le pic à 3K la journée. Juste incroyable','tv-binary.jpg','t-binary.mp4'],
  ['Bastien','Investissement','10 000 € contractés en un seul mois','tv-bastien.jpg','t-bastien.mp4'],
+ ['Fan','Cours de chinois, maman','En octobre, j’ai généré 8 300 € contractés','tv-fan8k.jpg','t-fan8k.mp4'],
  ['Brennan','Personal branding, 19 ans','Plus de 8 000 € en moins de 24 h','tv-brennan.jpg','t-brennan.mp4'],
+ ['Justin','Création de contenu','Les 40 derniers jours, mon business a collecté 7 500 €','tv-justin.jpg','t-justin.mp4'],
+ ['Koda','Agence B2B','J’ai fait 7 000 € en un peu plus d’un mois','tv-koda.jpg','t-koda.mp4'],
  ['Dezuur','Vente de formations','Le 2e mois, je suis à plus de 6K, voire 7K','tv-dezuur.jpg','t-dezuur.mp4'],
+ ['Arthur F.','Coaching','La barre des 5 000 € dans un mois','tv-arthurf.jpg','t-arthurf.mp4'],
+ ['Leetchii','Services jeux vidéo, 17 ans','Plus de 5 000 € par mois à 17 ans','tv-leetchii.jpg','t-leetchii.mp4'],
+ ['Benoit','Trader crypto devenu coach','Je fais plus de 5 000 € par mois','tv-benoit.jpg','t-benoit.mp4'],
  ['Lucas','Coaching sportif','Je gagne plus de 5 000 € par mois','tv-lucas.jpg','t-lucas.mp4'],
  ['Anès','Business en ligne','Bien plus que 5 000 € par mois','tv-anes.jpg','t-anes.mp4'],
- ['Mayline','Étudiante en médecine, coach TCA','J’ai fait 2 500 € en une semaine','tv-mayline.jpg','52f14fbc53e140d4c3f1e8cedef5fbe0.mp4'],
+ ['Kayss','Achat-revente, offre high ticket','20 000 € depuis janvier','tv-kayss.jpg','t-kayss.mp4'],
+ ['Paul et Math','Coachs street workout, 17 ans','On a atteint les 5 000 € de chiffre d’affaires','tv-paulmath5k.jpg','t-paulmath5k.mp4'],
+ ['Mido','Monétisation TikTok','J’étais bloqué à 2 000, 3 000… on est monté à 5 000','tv-mido.jpg','t-mido.mp4'],
  ['Jayden','Coach de vie','J’ai payé la caution avec TikTok','tv-jayden.jpg','t-jayden.mp4'],
- ['Julien D.','Coach en musculation','En 14 jours, j’ai contracté 2 500 €','tv-julienmuscu.jpg','t-julienmuscu.mp4'],
- ['Paul et Math','Coachs street workout, 17 ans','Plus de 8 000 € générés','tv-paulmath.jpg','4d82ff03ed77c7b7b257784e893103ae.mp4']
+ ['Mayline','Étudiante en médecine, coach TCA','J’ai fait 2 500 € en une semaine','tv-mayline.jpg','52f14fbc53e140d4c3f1e8cedef5fbe0.mp4'],
+ ['Maya','Aide aux études, bac','Plus de 140 000 abonnés sur TikTok','tv-maya.jpg','t-maya.mp4'],
+ ['Younes','Créateur TikTok','60 000 abonnés en 20 jours','tv-younes.jpg','t-younes.mp4']
 ];
 const yt=id=>`<button class="yt" type="button" data-yt="${id}" aria-label="Lire la vidéo"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>`;
 document.addEventListener('click',ev=>{const b=ev.target.closest('.yt');if(!b)return;document.querySelectorAll('video').forEach(v=>v.pause());const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Témoignage vidéo';f.className='ytf';b.replaceWith(f)});
@@ -215,6 +267,12 @@ setTimeout(()=>{if(!w.querySelector('iframe')){w.style.display='none';document.g
     if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
     if(w.requestFullscreen)w.requestFullscreen();else if(w.webkitRequestFullscreen)w.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
 })();
+</script>
+<script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.getElementById('gal').addEventListener('click',function(e){var b=e.target.closest('.gi');if(!b)return;im.src=b.querySelector('img').src;lb.hidden=false});
+lb.addEventListener('click',function(e){if(e.target!==im)lb.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});})();
 </script>
 </body>
 </html>
