@@ -5,7 +5,8 @@
   "direct",
   "partenaire",
   "yt-unfiltered",
-  "yt-ecole-audace"
+  "yt-ecole-audace",
+  "yt-clipping"
  ],
  "periods": {
   "2026-11": {
@@ -36,6 +37,13 @@
     "held": 0,
     "won": 0,
     "cash": 0
+   },
+   "yt-clipping": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
    }
   },
   "total": {
@@ -61,6 +69,13 @@
     "cash": 0
    },
    "yt-ecole-audace": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "yt-clipping": {
     "leads": 0,
     "booked": 0,
     "held": 0,
