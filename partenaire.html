@@ -34,7 +34,7 @@ button{font:inherit;color:inherit}
 .amt small{font-size:30px;letter-spacing:-.02em;opacity:.75}
 .bal .sub{font-size:14px;font-weight:600;color:#fff;opacity:.85}
 .pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:800;letter-spacing:.04em;border:0;cursor:pointer;color:#fff}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:24px;position:relative;z-index:1}
+.acts{display:grid;grid-template-columns:1fr;gap:6px;margin-top:24px;position:relative;z-index:1}
 .act{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;text-decoration:none;color:#fff;font-size:12px;font-weight:700}
 .act i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-style:normal;transition:transform .15s ease}
 .act:active i{transform:scale(.92)}
@@ -151,8 +151,8 @@ button{font:inherit;color:inherit}
 .srule{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.4}
 .hide{display:none!important}
 .app{padding-bottom:110px}
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(92vw,360px);padding:6px;border-radius:999px;background:rgba(36,21,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
-.tabbar button{border:0;border-radius:999px;padding:11px 8px;font-weight:800;font-size:14px;background:transparent;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;width:min(94vw,420px);padding:6px;border-radius:999px;background:rgba(36,21,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tabbar button{border:0;border-radius:999px;padding:11px 4px;font-weight:800;font-size:13px;white-space:nowrap;background:transparent;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
 .tabbar button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button.on{background:#fff;color:#2A030C}
 .kt{background:var(--card);border-radius:24px;padding:18px;margin:12px 14px 0}
@@ -349,8 +349,6 @@ button{font:inherit;color:inherit}
     </div>
     <nav class="acts">
       <button class="act main" type="button" id="share"><i><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></i>Partager</button>
-      <a class="act" href="https://chat.whatsapp.com/L1E3fYOi3LLAKFF4Wy12YX" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></i>Le groupe</a>
-      <a class="act" href="#rank"><i><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></i>Classement</a>
     </nav>
   </header>
 
@@ -384,6 +382,14 @@ button{font:inherit;color:inherit}
     </div>
   </section>
 
+  <section class="sec">
+    <div class="sh"><h2>Activité</h2><span>Depuis ton lien</span></div>
+    <div class="card" id="act"></div>
+  </section>
+
+  </div>
+
+  <div id="vRank" class="hide">
   <section class="sec" id="rank">
     <div class="sh"><h2>Classement</h2><span>Partenaires stratégiques</span></div>
     <div class="card">
@@ -392,11 +398,6 @@ button{font:inherit;color:inherit}
       <div id="lb"></div>
       <p class="gap" id="gap"></p>
     </div>
-  </section>
-
-  <section class="sec">
-    <div class="sh"><h2>Activité</h2><span>Depuis ton lien</span></div>
-    <div class="card" id="act"></div>
   </section>
 
   </div>
@@ -680,6 +681,7 @@ button{font:inherit;color:inherit}
 
 <nav class="tabbar hide" id="tabbar">
   <button type="button" class="on" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+  <button type="button" data-v="rank"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Classement</button>
   <button type="button" data-v="kit"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Ma formation</button>
 </nav>
 
@@ -889,12 +891,12 @@ $('#sgo').addEventListener('click',function(){if(sDone())return;var b=$('#sgo');
     if(g)toast(g.ic,'Cadeau débloqué !',g.t+'. Appuie sur « Récupérer ».');else toast('🔥','Story comptée','Tu en es à '+SN+'. Continue demain.')})
   .catch(function(){b.disabled=false;toast('⚠️','Pas de connexion','Réessaie dans un instant.')})});
 sRender();sLoad();
-function view(v){$('#vHome').classList.toggle('hide',v!=='home');$('#vKit').classList.toggle('hide',v!=='kit');$$('#tabbar button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
-  try{history.replaceState(null,'',v==='kit'?'#kit':location.pathname+location.search)}catch(e){}
+function view(v){$('#vHome').classList.toggle('hide',v!=='home');$('#vKit').classList.toggle('hide',v!=='kit');$('#vRank').classList.toggle('hide',v!=='rank');$$('#tabbar button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
+  try{history.replaceState(null,'',v==='kit'?'#kit':v==='rank'?'#classement':location.pathname+location.search)}catch(e){}
   var h=document.querySelector('.hero');if(h&&window.scrollY>h.offsetHeight-40)window.scrollTo({top:h.offsetHeight-20,behavior:'smooth'})}
 $$('#tabbar button').forEach(function(b){b.addEventListener('click',function(){view(b.dataset.v)})});
 $('#tabbar').classList.remove('hide');
-if(location.hash==='#kit'||qp.get('tab')==='kit')view('kit');
+if(location.hash==='#kit'||qp.get('tab')==='kit')view('kit');else if(location.hash==='#classement'||location.hash==='#rank')view('rank');
 $('#dash').classList.remove('hide');render();
 function load(){fetch('data/partenaires.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   DATA=d;ME=(d.partenaires||[]).filter(function(p){return p.code===code})[0]||null;render();celebrate();
