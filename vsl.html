@@ -238,7 +238,12 @@ document.getElementById('rows').innerHTML=E.map(e=>`<div class="row"><div class=
 document.addEventListener('play',ev=>{document.querySelectorAll('video').forEach(v=>{if(v!==ev.target)v.pause()})},true);
 
 // agenda iClosed (sinon bouton de secours)
-const url='https://app.iclosed.io/e/mickaelwu/appel-de-d-couverte-audace?utm_content=lp-vsl-badis';
+// partenaires : même attribution que l'ancienne page (code ?a=, gardé 3 semaines) → agenda du partenaire ou agenda commun partenaires
+let am='';
+try{var AMBW=18144e5,_a=new URLSearchParams(location.search).get('a'),_o=null;try{_o=JSON.parse(localStorage.getItem('amb30')||'null')}catch(e){}var _ok=_o&&_o.c&&Date.now()-_o.t<AMBW;if(_a&&!_ok){sessionStorage.setItem('amb',_a);localStorage.setItem('amb30',JSON.stringify({c:_a,t:Date.now()}))}
+am=((function(){try{var o=JSON.parse(localStorage.getItem('amb30')||'null');if(o&&o.c&&Date.now()-o.t<AMBW)return o.c}catch(e){}return ''})()||_a||(function(){try{return sessionStorage.getItem('amb')}catch(e){}return ''})()||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,30)}catch(x){}
+const ICAMB={AMAURY:'https://app.iclosed.io/e/mickaelwu/cours-d-essai-audace-ambassadeur-amaury'};
+const url=(am?(ICAMB[am]||'https://app.iclosed.io/e/mickaelwu/cours-d-essai-audace-ambassadeurs')+'?utm_source=ambassadeur&utm_campaign='+encodeURIComponent(am)+'&':'https://app.iclosed.io/e/mickaelwu/appel-de-d-couverte-audace?')+'utm_content=lp-vsl-badis';
 const w=document.getElementById('icw');w.className='iclosed-widget';w.setAttribute('data-url',url);document.getElementById('fbl').href=url;
 const sc=document.createElement('script');sc.src='https://app.iclosed.io/assets/widget.js';sc.async=true;document.body.appendChild(sc);
 setTimeout(()=>{if(!w.querySelector('iframe')){w.style.display='none';document.getElementById('fb').style.display='block'}},8000);

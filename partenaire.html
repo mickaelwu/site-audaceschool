@@ -504,7 +504,7 @@ if(!code){
   return;
 }
 var nm=(sv&&sv.code===code&&sv.nm)||prenom(code);
-var link='https://audaceschool.com/cours-gratuit.html?a='+code;
+var link='https://audaceschool.com/vsl.html?a='+code;
 var eleve=sv&&sv.code===code&&sv.eleve==='oui';
 try{if(!sv||sv.code!==code)localStorage.setItem(KEY,JSON.stringify({nm:nm,code:code,link:link}))}catch(x){}
 

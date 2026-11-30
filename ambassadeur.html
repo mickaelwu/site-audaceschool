@@ -509,7 +509,7 @@ input.i:-webkit-autofill,input.i:-webkit-autofill:hover,input.i:-webkit-autofill
     <h2 class="t">Ton lien porte ton code. C’est tout.</h2>
     <p class="lead">Tu n’as rien à déclarer, rien à remplir. Tout se fait tout seul.</p>
     <p class="demo-l">Exemple de ton lien perso&nbsp;:</p>
-    <div class="demo">audaceschool.com/cours-gratuit.html?a=<u class="cd">TONCODE</u></div>
+    <div class="demo">audaceschool.com/vsl.html?a=<u class="cd">TONCODE</u></div>
     <p class="demo-n">Le code à la fin, c’est le tien. Tu reçois ton vrai lien à la fin de cette page.</p>
     <div class="flow">
       <div class="f"><b>1</b><div><h3>La personne clique sur ton lien</h3><p>Elle découvre l’école grâce à toi, via ton lien perso.</p></div></div>
@@ -653,7 +653,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var inp=st[k].query
   if(k<st.length-1){st[k].classList.remove('on');k++;st[k].classList.add('on');$$('#dots i').forEach(function(d,j){d.classList.toggle('on',j<=k)});var ni=st[k].querySelector('input');if(ni)ni.focus();if(k===st.length-1)lb.textContent='Je commence';return}
   S.nm=f.p.value.trim();S.e=f.e.value.trim();S.w=f.w.value.trim();
   var slug=S.nm.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'').slice(0,10)||'AUDACE';
-  S.code=slug+(10+Math.floor(Math.random()*90));S.link='https://audaceschool.com/cours-gratuit.html?a='+S.code;
+  S.code=slug+(10+Math.floor(Math.random()*90));S.link='https://audaceschool.com/vsl.html?a='+S.code;
   names();$$('.cd').forEach(function(c){c.textContent=S.code});$$('.lad').forEach(function(l){l.hidden=l.dataset.e!==S.eleve});if(window.lvUpdate)lvUpdate();show(1);
 });
 
@@ -713,7 +713,7 @@ $$('[data-copy]').forEach(function(b){var o=b.textContent;b.addEventListener('cl
 
 /* aperçu : ?etape=N ouvre directement l'étape N (&profil=eleve pour la version élève) */
 var qp=new URLSearchParams(location.search),eN=parseInt(qp.get('etape'),10);
-if(eN>=1&&eN<=8){if(!S.nm)S.nm='Thomas';if(!S.code)S.code='THOMAS7';if(!S.link)S.link='https://audaceschool.com/cours-gratuit.html?a='+S.code;S.eleve=qp.get('profil')==='eleve'?'oui':'non';
+if(eN>=1&&eN<=8){if(!S.nm)S.nm='Thomas';if(!S.code)S.code='THOMAS7';if(!S.link)S.link='https://audaceschool.com/vsl.html?a='+S.code;S.eleve=qp.get('profil')==='eleve'?'oui':'non';
   names();$$('.cd').forEach(function(c){c.textContent=S.code});$$('.lad').forEach(function(l){l.hidden=l.dataset.e!==S.eleve});if(window.lvUpdate)lvUpdate();
   if(eN===8)kit();else show(eN);return}
 /* déjà inscrit sur ce téléphone : on ouvre directement le kit (?nouveau pour refaire une inscription) */
