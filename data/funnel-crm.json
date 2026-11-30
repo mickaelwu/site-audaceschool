@@ -6,7 +6,8 @@
   "partenaire",
   "yt-unfiltered",
   "yt-ecole-audace",
-  "yt-clipping"
+  "yt-clipping",
+  "clipping-vertical-lucas"
  ],
  "periods": {
   "2026-11": {
@@ -44,6 +45,13 @@
     "held": 0,
     "won": 0,
     "cash": 0
+   },
+   "clipping-vertical-lucas": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
    }
   },
   "total": {
@@ -76,6 +84,13 @@
     "cash": 0
    },
    "yt-clipping": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "clipping-vertical-lucas": {
     "leads": 0,
     "booked": 0,
     "held": 0,
