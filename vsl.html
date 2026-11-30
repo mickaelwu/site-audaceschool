@@ -127,9 +127,7 @@ footer p{max-width:640px;margin:6px auto 0}
   <p class="sub" style="max-width:680px">+ Je Te Verse <u>300 €</u> De Ma Poche Pour Le Temps Perdu (Sur Contrat)</p>
 
   <div class="vsl paused show" id="vp">
-    <video id="vsl" playsinline preload="metadata" poster="img/vsl-audace-v3.jpg">
-      <source src="media/vsl-audace-v3.mp4" type="video/mp4">
-    </video>
+    <video id="vsl" playsinline preload="metadata" poster="img/vsl-audace-v3.jpg"></video>
     <div class="vc">
       <button type="button" class="sk" id="vb" aria-label="Reculer de 15 secondes"><b>15</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
       <button type="button" class="pl" id="vpl" aria-label="Lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vpi" d="M7 4.5v15l12.5-7.5z"/></svg></button>
@@ -265,6 +263,12 @@ setTimeout(()=>{if(!w.querySelector('iframe')){w.style.display='none';document.g
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0d583caaa75407789e852c1c6aaa9c5"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="clics.js" defer></script>
+<script src="js/hls.light.min.js"></script>
+<script>
+(function(){var v=document.getElementById('vsl'),src='media/vsl-v4/index.m3u8';
+if(window.Hls&&Hls.isSupported()){var h=new Hls({autoStartLoad:false,maxBufferLength:30,capLevelToPlayerSize:false});h.loadSource(src);h.attachMedia(v);var go=function(){h.startLoad(-1);v.removeEventListener('play',go)};v.addEventListener('play',go)}
+else{v.src=src}})();
+</script>
 <script>
 (function(){
   var w=document.getElementById('vp'),v=document.getElementById('vsl'),pl=document.getElementById('vpl'),pi=document.getElementById('vpi'),t=document.getElementById('vt'),tr=document.getElementById('vtr'),fill=document.getElementById('vfill'),dot=document.getElementById('vdot'),m=document.getElementById('vm'),menu=document.getElementById('vmenu'),hide;
