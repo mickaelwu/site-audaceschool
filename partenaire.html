@@ -34,7 +34,7 @@ button{font:inherit;color:inherit}
 .amt small{font-size:30px;letter-spacing:-.02em;opacity:.75}
 .bal .sub{font-size:14px;font-weight:600;color:#fff;opacity:.85}
 .pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:800;letter-spacing:.04em;border:0;cursor:pointer;color:#fff}
-.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:24px;position:relative;z-index:1}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:24px;position:relative;z-index:1}
 .act{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;text-decoration:none;color:#fff;font-size:12px;font-weight:700}
 .act i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-style:normal;transition:transform .15s ease}
 .act:active i{transform:scale(.92)}
@@ -349,14 +349,12 @@ button{font:inherit;color:inherit}
     </div>
     <nav class="acts">
       <button class="act main" type="button" id="share"><i><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></i>Partager</button>
-      <a class="act" href="#kit" id="tokit"><i><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></i>Ma formation</a>
       <a class="act" href="https://chat.whatsapp.com/L1E3fYOi3LLAKFF4Wy12YX" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></i>Le groupe</a>
       <a class="act" href="#rank"><i><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></i>Classement</a>
     </nav>
   </header>
 
   <div id="vHome">
-  <div class="tick" id="tick"><div class="tr" id="tr"></div></div>
   <div class="pot" id="pot"><div class="e">🔥</div><div><b id="potv">0 €</b><span id="potl">gagnés par les partenaires ce mois-ci</span></div></div>
 
   <div class="sec kpis">
@@ -366,28 +364,23 @@ button{font:inherit;color:inherit}
     <div class="kpi"><b id="krk">—</b><span>Classement du mois</span></div>
   </div>
 
-  <section class="mv">
-    <span class="t1">Le mouvement AUDACE</span>
-    <h2>Créateur, c’est un vrai métier. On est là pour le prouver.</h2>
-    <p>Chaque personne que tu fais entrer à l’école, c’est une preuve de plus. Tu ne vends pas une formation : tu fais partie de ceux qui changent les choses.</p>
-    <div class="cn"><b id="mvc">0</b><span>élèves déjà accompagnés<br>par l’École AUDACE</span></div>
+  <section class="sec">
+    <div class="sh"><h2>Prochain palier</h2><span id="pn"></span></div>
+    <div class="card">
+      <div class="nx"><div class="ic" id="pic">🎁</div><div><p id="plab"></p><h3 id="ptit"></h3></div></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <p class="cnt" id="pcnt"></p>
+    </div>
   </section>
 
-  <section class="sec" id="qw">
-    <div class="sh"><h2>Défi 7 jours</h2><span>Ta 1<sup>re</sup> réservation</span></div>
+  <section class="sec" id="stories">
+    <div class="sh"><h2>Tes stories</h2><span>Des cadeaux à gagner</span></div>
     <div class="card">
-      <div class="goal">
-        <div class="ring"><svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="37"/><circle class="fg" id="rg" cx="43" cy="43" r="37" stroke-dasharray="232.5" stroke-dashoffset="232.5"/></svg><span id="rgt">0/3</span></div>
-        <div><h3>3 actions, 15 minutes</h3><p>C’est comme ça que les meilleurs partenaires démarrent.</p><div class="timer"><b id="td">7 j</b><b id="th">0 h</b><b id="tm">0 min</b></div></div>
-      </div>
-      <div class="tasks">
-        <div class="task open" data-t="groupe"><div class="t"><span class="ck">✓</span><h4>Rejoins le groupe des partenaires</h4><span class="tog">›</span></div>
-          <div class="more"><div class="txt">On ne te laisse pas seul : questions, entraide, appels de groupe avec Mickaël Wu et son CEO.</div><a class="btn btn-wa" id="jgrp" href="https://chat.whatsapp.com/L1E3fYOi3LLAKFF4Wy12YX" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp</a></div></div>
-        <div class="task" data-t="pote"><div class="t"><span class="ck">✓</span><h4>Envoie ce message à 5 potes</h4><span class="tog">›</span></div>
-          <div class="more"><div class="txt" id="tpote"></div><button class="btn btn-w" type="button" data-copy="pote">Copier le message</button></div></div>
-        <div class="task" data-t="bio"><div class="t"><span class="ck">✓</span><h4>Mets ton lien en bio</h4><span class="tog">›</span></div>
-          <div class="more"><div class="txt" id="tbio"></div><button class="btn btn-w" type="button" data-copy="bio">Copier la bio et le lien</button></div></div>
-      </div>
+      <div class="sty"><div class="big" id="sn">0<small>stories</small></div><p class="nxt" id="snx"></p></div>
+      <div class="bar"><i id="sbar"></i></div>
+      <div class="gifts" id="gifts"></div>
+      <button class="btn btn-w" type="button" id="sgo">J’ai posté ma story aujourd’hui</button>
+      <p class="srule">Pour qu’elle compte : tague @ecoleaudace et mets ton lien perso en sticker. 1 story par jour maximum. L’équipe vérifie les stories avant d’envoyer chaque cadeau.</p>
     </div>
   </section>
 
@@ -402,37 +395,8 @@ button{font:inherit;color:inherit}
   </section>
 
   <section class="sec">
-    <div class="sh"><h2>Prochain palier</h2><span id="pn"></span></div>
-    <div class="card">
-      <div class="nx"><div class="ic" id="pic">🎁</div><div><p id="plab"></p><h3 id="ptit"></h3></div></div>
-      <div class="bar"><i id="pbar"></i></div>
-      <p class="cnt" id="pcnt"></p>
-    </div>
-  </section>
-
-  <section class="sec" id="stories">
-    <div class="sh"><h2>Défi stories</h2><span>Des cadeaux à gagner</span></div>
-    <div class="card">
-      <div class="sty"><div class="big" id="sn">0<small>stories</small></div><p class="nxt" id="snx"></p></div>
-      <div class="bar"><i id="sbar"></i></div>
-      <div class="gifts" id="gifts"></div>
-      <button class="btn btn-w" type="button" id="sgo">J’ai posté ma story aujourd’hui</button>
-      <p class="srule">Pour qu’elle compte : tague @ecoleaudace et mets ton lien perso en sticker. 1 story par jour maximum. L’équipe vérifie les stories avant d’envoyer chaque cadeau.</p>
-    </div>
-  </section>
-
-  <section class="sec">
     <div class="sh"><h2>Activité</h2><span>Depuis ton lien</span></div>
     <div class="card" id="act"></div>
-  </section>
-
-  <section class="sec">
-    <div class="sh"><h2>Ta carte</h2><span id="since"></span></div>
-    <div class="pcard">
-      <div class="r1"><div class="brand">AUDACE<small>ÉCOLE D'ENTREPRENEURIAT</small></div><div class="chip"></div></div>
-      <div class="num" id="cnum">—</div>
-      <div class="r3"><div>Titulaire<b id="cnm">—</b></div><span class="badge" id="cst">Partenaire stratégique</span></div>
-    </div>
   </section>
 
   </div>
@@ -750,33 +714,20 @@ var eleve=sv&&sv.code===code&&sv.eleve==='oui';
 try{if(!sv||sv.code!==code)localStorage.setItem(KEY,JSON.stringify({nm:nm,code:code,link:link}))}catch(x){}
 
 $('#nm').textContent=nm;$('#av').textContent=nm.charAt(0).toUpperCase();$('#code').textContent=code;
-$('#cnum').textContent=code;$('#cnm').textContent=nm.toUpperCase();
 var now=new Date();$('#tmois').textContent=MOIS[now.getMonth()].charAt(0).toUpperCase()+MOIS[now.getMonth()].slice(1);
 
 var Q={};try{Q=JSON.parse(localStorage.getItem(QK)||'{}')||{}}catch(x){}
 if(Q.code!==code)Q={code:code,t0:Date.now(),done:{}};
 var save=function(){try{localStorage.setItem(QK,JSON.stringify(Q))}catch(x){}};save();
-$('#since').textContent='Depuis le '+new Date(Q.t0).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
 var T={
   pote:'Frère, tu m’avais dit que tu voulais lancer un truc sur internet. L’École AUDACE propose un appel offert de découverte pour voir si c’est fait pour toi. Réserve avec mon lien : '+link,
   story:'1. Créateur, entrepreneur en ligne : pour moi, c’est un vrai métier.\n2. L’École AUDACE l’a déjà prouvé avec plus de 1 400 élèves.\n3. Ils proposent un appel offert de découverte. Réserve le tien avec mon lien 👇 '+link,
   bio:'📲 Appel offert de découverte avec l’École AUDACE 👇\n'+link
 };
-$('#tpote').textContent=T.pote;$('#tbio').textContent=T.bio;
-var QT=['groupe','pote','bio'];function nDone(){return QT.filter(function(k){return Q.done[k]}).length}
-function qwUpd(){var n=nDone();$$('.task').forEach(function(t){t.classList.toggle('ok',!!Q.done[t.dataset.t])});
-  $('#rg').style.strokeDashoffset=232.5*(1-n/3);$('#rgt').textContent=n+'/3'}
-function mark(k){if(Q.done[k])return;Q.done[k]=true;save();qwUpd();if(nDone()===3){boom();toast('🔥','Défi lancé','Les 3 actions sont faites. Ta 1re réservation arrive.')}}
-$$('.task .t').forEach(function(t){t.addEventListener('click',function(e){var p=t.parentNode;
-  if(e.target.classList.contains('ck')){Q.done[p.dataset.t]=!Q.done[p.dataset.t];save();qwUpd();return}
-  $$('.task').forEach(function(x){if(x!==p)x.classList.remove('open')});p.classList.toggle('open')})});
+function mark(){}
 function copy(t,b,cb){var o=b?b.innerHTML:'';var ok=function(){if(b){b.textContent='Copié ✓';b.classList.add('copied');setTimeout(function(){b.innerHTML=o;b.classList.remove('copied')},1700)}if(cb)cb()};
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok).catch(function(){prompt('Copie ce texte :',t)});else prompt('Copie ce texte :',t)}
 $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.copy;copy(T[k],b,function(){mark(k)})})});
-qwUpd();
-$('#jgrp').addEventListener('click',function(){mark('groupe')});
-function tick(){var l=Math.max(0,Q.t0+7*864e5-Date.now());$('#td').textContent=Math.floor(l/864e5)+' j';$('#th').textContent=Math.floor(l%864e5/36e5)+' h';$('#tm').textContent=Math.floor(l%36e5/6e4)+' min'}
-tick();setInterval(tick,30000);
 
 $('#share').addEventListener('click',function(){
   if(navigator.share){navigator.share({text:'Réserve ton appel offert de découverte avec l’École AUDACE 👇',url:link}).catch(function(){})}
@@ -799,11 +750,10 @@ function me(){return ME||{code:code,prenom:nm,resa:0,resa_mois:0,ventes:0,ventes
 function render(){
   var m=me(),v=m.ventes;
   var st=v>=10?'Mentor AUDACE':v>=5?'Partenaire confirmé':'Partenaire stratégique';
-  $('#statut').textContent=st;$('#cst').textContent=st;
+  $('#statut').textContent=st;
   var g=m.gagne||0;if(g!==shown){countUp(g,shown<0?0:shown);shown=g}
   $('#sub').textContent=v===0?'Ta 1re vente = 500 € pour toi':(m.en_attente>0?'+ '+f2(m.en_attente)+' € en attente : ils arrivent au fil des paiements de tes élèves':'+500 € pour chaque personne qui rejoint l’école');
   $('#kres').textContent=m.resa;$('#kven').textContent=v;
-  $('#qw').classList.toggle('hide',m.resa>0||v>0);
   var nx=null,prev=0;for(var i=0;i<PAL.length;i++){if(v<PAL[i].n){nx=PAL[i];break}prev=PAL[i].n}
   if(nx){$('#pic').textContent=nx.ic;$('#pn').textContent=v+' sur '+nx.n+' ventes';$('#plab').textContent='Débloqué à '+nx.n+' ventes';$('#ptit').textContent=nx.t;
     var r=nx.n-v;$('#pcnt').textContent='Plus que '+r+(r>1?' ventes':' vente');
@@ -839,8 +789,8 @@ function hype(){var L=(DATA&&DATA.partenaires)||[],items=[],tot=0,totAll=0;
   items.sort(function(a,b){return b.d-a.d});
   if(!items.length)items=[{t:'🏁 Le classement de '+MOIS[now.getMonth()]+' est ouvert. La 1re réservation prend la tête.'}];
   items.push({t:'💰 500 € pour chaque personne qui rejoint l’école grâce à toi'});
-  var tr=$('#tr');tr.innerHTML='';items.slice(0,10).forEach(function(i){var sp=document.createElement('span');sp.textContent=i.t;tr.appendChild(sp)});
-  tr.style.animationDuration=Math.max(18,items.length*7)+'s';
+  var tr=$('#tr');if(tr){tr.innerHTML='';items.slice(0,10).forEach(function(i){var sp=document.createElement('span');sp.textContent=i.t;tr.appendChild(sp)});
+  tr.style.animationDuration=Math.max(18,items.length*7)+'s'}
   if(tot>0){$('#pot').classList.remove('hide');potUp(tot);$('#potl').textContent='gagnés par les partenaires en '+MOIS[now.getMonth()]}
   else if(totAll>0){$('#pot').classList.remove('hide');potUp(totAll);$('#potl').textContent='déjà gagnés par les partenaires'}
   else $('#pot').classList.add('hide')}
@@ -883,7 +833,7 @@ function celebrate(){var m=me(),s={};try{s=JSON.parse(localStorage.getItem(SEEN)
   if(s.code===code){var dv=m.ventes-s.ventes,dr=m.resa-s.resa,dg=Math.round(((m.gagne||0)-(s.gagne||0))*100)/100;
     if(dg>0){boom();toast('💸','+'+f2(dg)+' € pour toi','Ton élève a payé : ta prime suit ses paiements')}
     else if(dv>0){boom();toast('🎓',dv>1?dv+' nouvelles ventes':'Nouvelle vente','Tes 500 € arrivent au fil des paiements de ton élève')}
-    else if(dr>0){boom();toast('📅',dr>1?dr+' nouveaux appels réservés':'Nouvel appel réservé',m.resa===1?'Défi 7 jours réussi 🏆':'Avec ton lien. Le closer s’occupe du reste.')}}
+    else if(dr>0){boom();toast('📅',dr>1?dr+' nouveaux appels réservés':'Nouvel appel réservé','Avec ton lien. Le closer s’occupe du reste.')}}
   try{localStorage.setItem(SEEN,JSON.stringify({code:code,resa:m.resa,ventes:m.ventes,gagne:m.gagne||0}))}catch(x){}}
 
 T.link=link;T.bio2=T.bio;T.say='« Créateur, c’est un vrai métier. Si tu veux le prouver toi aussi, l’École AUDACE t’offre ton appel de découverte. Le lien est en bio. »';T.mentor='https://audaceschool.com/ambassadeur.html?m='+code;T.mid='« D’ailleurs, si je vis aujourd’hui des réseaux sociaux, c’est en partie grâce à l’École AUDACE. Cette semaine, ils ouvrent leurs portes en physique à Paris, et en visio dans le reste du monde. Si t’es intéressé, rejoins leur communauté gratuite sur WhatsApp. »';
@@ -943,17 +893,14 @@ function view(v){$('#vHome').classList.toggle('hide',v!=='home');$('#vKit').clas
   try{history.replaceState(null,'',v==='kit'?'#kit':location.pathname+location.search)}catch(e){}
   var h=document.querySelector('.hero');if(h&&window.scrollY>h.offsetHeight-40)window.scrollTo({top:h.offsetHeight-20,behavior:'smooth'})}
 $$('#tabbar button').forEach(function(b){b.addEventListener('click',function(){view(b.dataset.v)})});
-$('#tokit').addEventListener('click',function(e){e.preventDefault();view('kit');window.scrollTo({top:document.querySelector('.hero').offsetHeight-20,behavior:'smooth'})});
 $('#tabbar').classList.remove('hide');
 if(location.hash==='#kit'||qp.get('tab')==='kit')view('kit');
 $('#dash').classList.remove('hide');render();
-(function(){var el=$('#mvc'),to=1400,t0=null;function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1600);k=1-Math.pow(1-k,3);el.textContent=f(Math.round(to*k))+(k>=1?'+':'');if(k<1)requestAnimationFrame(st)}
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){requestAnimationFrame(st);io.disconnect()}});io.observe(el)}else requestAnimationFrame(st)})();
 function load(){fetch('data/partenaires.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   DATA=d;ME=(d.partenaires||[]).filter(function(p){return p.code===code})[0]||null;render();celebrate();
   if(d.maj){var mn=Math.round((Date.now()-new Date(d.maj).getTime())/6e4);$('#maj').textContent='Synchronisé avec le CRM '+(mn<2?'à l’instant':mn<60?'il y a '+mn+' min':'il y a '+Math.round(mn/60)+' h')+'. Une vente compte dès que la personne a rejoint l’école.'}
 }).catch(function(){$('#maj').textContent='Connexion au CRM… reviens dans quelques minutes.'})}
-if(qp.get('bienvenue')){setTimeout(function(){boom();toast('🎉','Bienvenue '+nm,'Commence par le défi : 3 actions, 15 minutes.')},500);
+if(qp.get('bienvenue')){setTimeout(function(){boom();toast('🎉','Bienvenue '+nm,'Commence par « Ma formation », en bas de l’écran.')},500);
   try{history.replaceState(null,'','partenaire.html?code='+code)}catch(e){}}
 load();setInterval(load,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
 })();
