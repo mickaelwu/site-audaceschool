@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T15:41:47.459220+00:00",
+ "updated": "2026-11-30T17:13:31.132428+00:00",
  "note": "Généré depuis Close Operator (utm_medium). Mis à jour chaque jour.",
  "sources": [
   "direct",
@@ -7,7 +7,8 @@
   "yt-unfiltered",
   "yt-ecole-audace",
   "yt-clipping",
-  "clipping-vertical-lucas"
+  "clipping-vertical-lucas",
+  "insta-groupe-prive"
  ],
  "periods": {
   "2026-11": {
@@ -19,7 +20,7 @@
     "cash": 0
    },
    "partenaire": {
-    "leads": 0,
+    "leads": 1,
     "booked": 0,
     "held": 0,
     "won": 0,
@@ -48,6 +49,13 @@
    },
    "clipping-vertical-lucas": {
     "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "insta-groupe-prive": {
+    "leads": 7,
     "booked": 0,
     "held": 0,
     "won": 0,
@@ -63,7 +71,7 @@
     "cash": 0
    },
    "partenaire": {
-    "leads": 0,
+    "leads": 1,
     "booked": 0,
     "held": 0,
     "won": 0,
@@ -92,6 +100,13 @@
    },
    "clipping-vertical-lucas": {
     "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "insta-groupe-prive": {
+    "leads": 7,
     "booked": 0,
     "held": 0,
     "won": 0,
