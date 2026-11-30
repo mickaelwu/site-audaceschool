@@ -39,7 +39,7 @@ h1 u{text-decoration-thickness:.07em;text-underline-offset:.12em}
 .sub u{text-decoration-thickness:2px}
 .vsl{position:relative;margin:22px 0 0;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;user-select:none;-webkit-user-select:none}
 .vsl video{display:block;width:100%;height:100%;object-fit:cover;background:#000;cursor:pointer}
-.vc{position:absolute;inset:0 0 52px;display:flex;align-items:center;justify-content:center;gap:clamp(26px,9vw,110px);pointer-events:none;opacity:0;transition:opacity .25s}
+.vc{position:absolute;inset:0 0 38px;display:flex;align-items:center;justify-content:center;gap:clamp(26px,9vw,110px);pointer-events:none;opacity:0;transition:opacity .25s}
 .vsl.show .vc,.vsl.paused .vc{opacity:1}
 .vc button{pointer-events:auto;display:grid;place-items:center;border:0;border-radius:50%;color:#fff;cursor:pointer;background:rgba(10,10,14,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}
 .vc button:hover{background:rgba(10,10,14,.86);transform:scale(1.05)}
@@ -50,22 +50,25 @@ h1 u{text-decoration-thickness:.07em;text-underline-offset:.12em}
 .vc .sk{width:clamp(48px,8vw,68px);height:clamp(48px,8vw,68px);display:flex;align-items:center;justify-content:center;gap:2px}
 .vc .sk svg{width:42%;height:42%;fill:#fff;flex:none}
 .vc .sk b{font:700 clamp(11px,1.7vw,14px)/1 'Inter',Arial,sans-serif}
-.vbar{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:16px;padding:0 18px;background:rgba(194,26,71,.92);color:#fff}
-.vt{font:600 17px/1 'Inter',Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:44px}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;gap:12px;padding:0 12px 0 14px;background:rgba(194,26,71,.92);color:#fff}
+.vt{font:600 14px/1 'Inter',Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:36px}
 .vtr{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
 .vtr::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:rgba(255,255,255,.45)}
 .vtr i{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;width:0;border-radius:3px;background:#fff}
-.vtr em{position:absolute;top:50%;left:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.vtr em{position:absolute;top:50%;left:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .vtr:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
 .vm{display:flex;gap:4px;align-items:center;border:0;background:none;padding:8px 2px;cursor:pointer}
-.vm span{width:6px;height:6px;border-radius:50%;background:#fff}
+.vm span{width:5px;height:5px;border-radius:50%;background:#fff}
 .vm:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
-.vmenu{position:absolute;right:10px;bottom:58px;display:flex;flex-direction:column;min-width:170px;padding:6px;border-radius:10px;background:rgba(12,12,16,.94);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vmenu{position:absolute;right:10px;bottom:44px;display:flex;flex-direction:column;min-width:170px;padding:6px;border-radius:10px;background:rgba(12,12,16,.94);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .vmenu[hidden]{display:none}
 .vmenu button{border:0;background:none;color:#fff;text-align:left;font:600 14px/1 'Inter',Arial,sans-serif;padding:11px 12px;border-radius:7px;cursor:pointer}
 .vmenu button:hover,.vmenu button:focus-visible{background:rgba(255,255,255,.12);outline:0}
 .vsl:fullscreen{border-radius:0}
-@media(max-width:600px){.vbar{height:44px;gap:12px;padding:0 12px}.vc{inset:0 0 44px}.vt{font-size:15px}.vmenu{bottom:50px}}
+@media(max-width:600px){.vbar{height:30px;gap:9px;padding:0 8px 0 10px}.vc{inset:0 0 30px}.vt{font-size:12px;min-width:30px}.vmenu{bottom:36px}.vtr em{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}.vm span{width:4px;height:4px}.vfs svg{width:16px;height:16px}}
+.vfs{display:grid;place-items:center;border:0;background:none;padding:4px;cursor:pointer;color:#fff}
+.vfs svg{width:19px;height:19px;fill:#fff}
+.vfs:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
 .ask{margin:26px 0 0;text-align:center;color:var(--red);font-weight:800;font-size:clamp(15px,2.4vw,18px);line-height:1.4}
 .ask span{display:block;font-weight:700;font-size:.85em}
 .agenda{margin:14px -80px 0}
@@ -135,6 +138,7 @@ footer p{max-width:640px;margin:6px auto 0}
     <div class="vbar">
       <span class="vt" id="vt">0:00</span>
       <div class="vtr" id="vtr" role="slider" tabindex="0" aria-label="Position dans la vidéo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="vfill"></i><em id="vdot"></em></div>
+      <button type="button" class="vfs" id="vfs2" aria-label="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm10-5h6v5h-2V6h-4V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z"/></svg></button>
       <button type="button" class="vm" id="vm" aria-label="Options" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="vmenu" id="vmenu" hidden>
         <button type="button" id="vmu">Couper le son</button>
@@ -264,9 +268,11 @@ setTimeout(()=>{if(!w.querySelector('iframe')){w.style.display='none';document.g
   document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)){menu.hidden=true;m.setAttribute('aria-expanded','false')}});
   var mu=document.getElementById('vmu');mu.addEventListener('click',function(){v.muted=!v.muted;mu.textContent=v.muted?'Remettre le son':'Couper le son'});
   var sp=document.getElementById('vsp'),rates=[1,1.25,1.5,2];sp.addEventListener('click',function(){var i=(rates.indexOf(v.playbackRate)+1)%rates.length;v.playbackRate=rates[i];sp.textContent='Vitesse : '+String(rates[i]).replace('.',',')+'x'});
-  document.getElementById('vfs').addEventListener('click',function(){menu.hidden=true;
+  function goFs(){menu.hidden=true;
     if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
-    if(w.requestFullscreen)w.requestFullscreen();else if(w.webkitRequestFullscreen)w.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
+    if(w.requestFullscreen)w.requestFullscreen();else if(w.webkitRequestFullscreen)w.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}
+  document.getElementById('vfs').addEventListener('click',goFs);document.getElementById('vfs2').addEventListener('click',goFs);
+  v.addEventListener('dblclick',goFs);
 })();
 </script>
 <script>
