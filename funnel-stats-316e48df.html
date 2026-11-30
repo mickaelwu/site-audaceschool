@@ -112,10 +112,10 @@ function pc(a,b){return b?(a/b*100).toLocaleString('fr-FR',{maximumFractionDigit
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var per=document.getElementById('per'),foc=document.getElementById('foc');
 (function(){var d=new Date();for(var i=0;i<6;i++){var m=new Date(d.getFullYear(),d.getMonth()-i,1),v=m.getFullYear()+'-'+('0'+(m.getMonth()+1)).slice(-2),o=el('option',null,i===0?'Ce mois-ci':m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}));o.value=v;per.appendChild(o)}var t=el('option',null,'Depuis le début');t.value='total';per.appendChild(t)})();
-var Q=[],act=0,MAXC=4;
+var Q=[],act=0,MAXC=3;
 function pump(){while(act<MAXC&&Q.length){var t=Q.shift();act++;t().then(function(){act--;pump()},function(){act--;pump()})}}
 function once(key){return fetch(NS+key,{cache:'no-store'}).then(function(r){if(r.status===404)return 0;if(!r.ok){var e=new Error('http '+r.status);e.retry=r.status===429||r.status>=500;throw e}return r.json().then(function(j){return j&&typeof j.value==='number'?j.value:0})})}
-function get(key){return new Promise(function(res){var n=0;function go(){Q.push(function(){return once(key).then(function(v){res(v)},function(e){if(e.retry&&n<4){n++;setTimeout(go,800*n+Math.random()*400)}else res(null)})});pump()}go()})}
+function get(key){return new Promise(function(res){var n=0;function go(){Q.push(function(){return once(key).then(function(v){res(v)},function(e){if(e.retry&&n<6){n++;setTimeout(go,1000*n+Math.random()*600)}else res(null)})});pump()}go()})}
 var CRM=null;
 function loadCrm(){return fetch('data/funnel-crm.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 function run(){
@@ -124,8 +124,11 @@ function run(){
     CRM=crm;var S=srcs(crm),cur=foc.value;
     foc.innerHTML='';var a=el('option',null,'Toutes les sources');a.value='*';foc.appendChild(a);
     S.forEach(function(s){var o=el('option',null,nm(s));o.value=s;foc.appendChild(o)});foc.value=cur&&(cur==='*'||S.indexOf(cur)>=0)?cur:'*';
-    var jobs=[];S.forEach(function(s){STEPS.concat(WB.map(function(w){return ['resawt-'+w[0]]})).forEach(function(st){jobs.push(get('f-'+st[0]+'-'+s+(P==='total'?'':'-'+P)).then(function(v){return [s,st[0],v]}))})});
-    return Promise.all(jobs).then(function(res){
+    var suf=(P==='total'?'':'-'+P),ALL=STEPS.concat(WB.map(function(w){return ['resawt-'+w[0]]}));
+    var jobs=Promise.all(S.map(function(s){return get('f-visite-'+s+suf).then(function(v){return [s,v]})})).then(function(vis){
+      var out=[],more=[];vis.forEach(function(x){out.push([x[0],'visite',x[1]]);if(x[1]===0){ALL.forEach(function(st){if(st[0]!=='visite')out.push([x[0],st[0],0])})}else{ALL.forEach(function(st){if(st[0]!=='visite')more.push(get('f-'+st[0]+'-'+x[0]+suf).then(function(v){return [x[0],st[0],v]}))})}});
+      return Promise.all(more).then(function(m){return out.concat(m)})});
+    return jobs.then(function(res){
       var D={};S.forEach(function(s){D[s]={}});res.forEach(function(r){D[r[0]][r[1]]=r[2]});
       var C=(crm&&crm.periods&&crm.periods[P])||{};
       S.forEach(function(s){var c=C[s]||{};CRMS.forEach(function(k){D[s][k[0]]=c[k[0]]==null?null:c[k[0]]})});
