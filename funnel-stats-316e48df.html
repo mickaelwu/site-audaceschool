@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Funnel VSL — Statistiques</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--ink:#111;--mut:#5b5b5b;--red:#C21A47;--bg:#f4f4f6;--card:#fff;--hi:#fbe9ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Montserrat',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--mut);font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button,input{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+button{cursor:pointer;background:var(--red);color:#fff}
+button.ghost{background:var(--card);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 0}
+.k{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.k b{display:block;font-size:28px;font-weight:900;line-height:1.1}
+.k span{display:block;margin-top:4px;color:var(--mut);font-weight:700;font-size:13px}
+.k.red{background:var(--red);color:#fff}.k.red span{color:#ffd9e3}
+.card{margin:18px 0 0;background:var(--card);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.05);overflow-x:auto}
+.card h2{margin:0 0 4px;font-size:19px;font-weight:900}
+.card p.h{margin:0 0 14px;color:var(--mut);font-weight:600;font-size:13px}
+table{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:640px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:800;text-align:right;padding:4px 10px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{background:var(--bg);padding:10px;text-align:right;font-weight:700;white-space:nowrap}
+td:first-child{border-radius:10px 0 0 10px;font-weight:800}
+td:last-child{border-radius:0 10px 10px 0}
+td small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+tr.crm td{background:var(--hi)}
+tr.sep td{background:none;padding:10px 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--red);font-weight:900}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(120px,230px) 1fr 110px;gap:10px;align-items:center;font-weight:700}
+.bar i{display:block;height:28px;border-radius:8px;background:var(--red);min-width:3px;transition:width .4s}
+.bar .t{background:var(--bg);border-radius:8px;overflow:hidden}
+.bar em{font-style:normal;text-align:right}
+.bar em small{color:var(--mut);font-weight:600}
+.links{display:grid;gap:8px}
+.lk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:10px 12px;font-weight:700}
+.lk code{font:600 13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;flex:1}
+.note{margin:14px 0 0;color:var(--mut);font-size:13px;font-weight:600}
+.st{font-size:13px;color:var(--mut);font-weight:700}
+@media(max-width:600px){.bar{grid-template-columns:1fr 80px}.bar .t{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div>
+      <h1>Funnel VSL — par source</h1>
+      <p class="sub">Lien → VSL → agenda → réservation → appel → vente</p>
+    </div>
+    <div class="ctl">
+      <select id="per" aria-label="Période"></select>
+      <select id="foc" aria-label="Source à détailler"></select>
+      <button type="button" id="rf">Actualiser</button>
+    </div>
+  </div>
+  <p class="st" id="st">Chargement…</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2 id="fh">Le funnel</h2>
+    <p class="h">Chaque étape en % des visiteurs de la source.</p>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <div class="card">
+    <h2>Toutes les sources</h2>
+    <p class="h">Le chiffre, puis le % des visiteurs. Les lignes roses viennent du CRM (mis à jour une fois par jour).</p>
+    <table id="tb"></table>
+  </div>
+
+  <div class="card">
+    <h2>Tes liens trackés</h2>
+    <p class="h">Change juste le mot après « src= » pour créer une nouvelle source. Ajoute-la ici pour la voir dans le tableau.</p>
+    <div class="links" id="links"></div>
+    <div class="ctl" style="margin-top:12px"><input id="ns" placeholder="nouvelle-source" aria-label="Nouvelle source"><button type="button" id="add">Ajouter</button></div>
+  </div>
+
+  <p class="note">Visiteurs et visionnage : comptés par le site, 1 fois par personne, par jour et par source. Réservations (site) : comptées quand la personne arrive sur la page de confirmation après iClosed. Leads, appels tenus, ventes et cash : CRM Close Operator, rattachés à la source par le lien (utm_medium). Une personne garde sa source pendant 3 semaines.</p>
+</div>
+<script>
+(function(){
+var NS='https://abacus.jasoncameron.dev/get/audaceschool/';
+var BASE=['direct','partenaire','yt-unfiltered','yt-ecole-audace'];
+var NAMES={'direct':'Direct (sans lien)','partenaire':'Partenaires stratégiques','yt-unfiltered':'YouTube Micka Unfiltered','yt-ecole-audace':'YouTube École AUDACE'};
+var STEPS=[['visite','Visiteurs'],['lecture','Lancent la VSL'],['min1','Regardent 1 min'],['min5','Regardent 5 min'],['moitie','Regardent la moitié'],['fin','Regardent jusqu’au bout'],['agenda','Cliquent dans l’agenda'],['reservation','Réservent (site)']];
+var CRMS=[['leads','Leads (formulaire iClosed)'],['booked','Appels réservés (CRM)'],['held','Appels tenus'],['won','Ventes'],['cash','Cash encaissé']];
+function own(){try{return JSON.parse(localStorage.getItem('funnel-src')||'[]')}catch(e){return []}}
+function srcs(crm){var s=BASE.concat(own());if(crm&&crm.sources)crm.sources.forEach(function(x){if(s.indexOf(x)<0)s.push(x)});return s}
+function nm(s){return NAMES[s]||s}
+function fmt(n){return n==null?'—':Math.round(n).toLocaleString('fr-FR')}
+function eur(n){return n==null?'—':Math.round(n).toLocaleString('fr-FR')+' €'}
+function pc(a,b){return b?(a/b*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'—'}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var per=document.getElementById('per'),foc=document.getElementById('foc');
+(function(){var d=new Date();for(var i=0;i<6;i++){var m=new Date(d.getFullYear(),d.getMonth()-i,1),v=m.getFullYear()+'-'+('0'+(m.getMonth()+1)).slice(-2),o=el('option',null,i===0?'Ce mois-ci':m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}));o.value=v;per.appendChild(o)}var t=el('option',null,'Depuis le début');t.value='total';per.appendChild(t)})();
+function get(key){return fetch(NS+key).then(function(r){return r.ok?r.json():{value:0}}).then(function(j){return j&&typeof j.value==='number'?j.value:0}).catch(function(){return null})}
+var CRM=null;
+function loadCrm(){return fetch('data/funnel-crm.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+function run(){
+  var P=per.value;document.getElementById('st').textContent='Chargement…';
+  loadCrm().then(function(crm){
+    CRM=crm;var S=srcs(crm),cur=foc.value;
+    foc.innerHTML='';var a=el('option',null,'Toutes les sources');a.value='*';foc.appendChild(a);
+    S.forEach(function(s){var o=el('option',null,nm(s));o.value=s;foc.appendChild(o)});foc.value=cur&&(cur==='*'||S.indexOf(cur)>=0)?cur:'*';
+    var jobs=[];S.forEach(function(s){STEPS.forEach(function(st){jobs.push(get('f-'+st[0]+'-'+s+(P==='total'?'':'-'+P)).then(function(v){return [s,st[0],v]}))})});
+    return Promise.all(jobs).then(function(res){
+      var D={};S.forEach(function(s){D[s]={}});res.forEach(function(r){D[r[0]][r[1]]=r[2]});
+      var C=(crm&&crm.periods&&crm.periods[P])||{};
+      S.forEach(function(s){var c=C[s]||{};CRMS.forEach(function(k){D[s][k[0]]=c[k[0]]==null?null:c[k[0]]})});
+      draw(S,D,crm,P);
+      var fail=res.some(function(r){return r[2]==null});
+      document.getElementById('st').textContent=(fail?'Certains compteurs n’ont pas répondu, réessaie dans un instant. ':'')+'Site : en direct. CRM : '+(crm&&crm.updated?'mis à jour le '+new Date(crm.updated).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'pas encore de données')+'.';
+    });
+  });
+}
+function sum(S,D,k){var t=0,any=false;S.forEach(function(s){var v=D[s][k];if(v!=null){t+=v;any=true}});return any?t:null}
+function draw(S,D,crm,P){
+  var f=foc.value,sel=f==='*'?S:[f],row={};
+  STEPS.concat(CRMS).forEach(function(k){row[k[0]]=sum(sel,D,k[0])});
+  document.getElementById('fh').textContent='Le funnel — '+(f==='*'?'toutes les sources':nm(f));
+  var K=document.getElementById('kpis');K.innerHTML='';
+  [['Visiteurs',fmt(row.visite)],['Regardent 5 min',pc(row.min5,row.visite)],['Réservent',pc(row.reservation,row.visite)],['Ventes',fmt(row.won)],['Réservation → vente',pc(row.won,row.booked)],['Cash encaissé',eur(row.cash),1]].forEach(function(x){var k=el('div','k'+(x[2]?' red':''));k.appendChild(el('b',null,x[1]));k.appendChild(el('span',null,x[0]));K.appendChild(k)});
+  var B=document.getElementById('bars');B.innerHTML='';var top=row.visite||0;
+  STEPS.concat(CRMS.slice(0,4)).forEach(function(k){var v=row[k[0]],b=el('div','bar');b.appendChild(el('span',null,k[1]));var t=el('div','t'),i=el('i');i.style.width=(top&&v?Math.min(100,v/top*100):0)+'%';t.appendChild(i);b.appendChild(t);var e=el('em',null,fmt(v)+' ');e.appendChild(el('small',null,k[0]==='visite'?'':pc(v,top)));b.appendChild(e);B.appendChild(b)});
+  var T=document.getElementById('tb');T.innerHTML='';var h=el('tr');h.appendChild(el('th',null,'Étape'));S.forEach(function(s){h.appendChild(el('th',null,nm(s)))});h.appendChild(el('th',null,'Total'));T.appendChild(h);
+  function line(k,lab,crmRow,money){var tr=el('tr',crmRow?'crm':null);tr.appendChild(el('td',null,lab));S.concat(['*']).forEach(function(s){var v=s==='*'?sum(S,D,k):D[s][k],vis=s==='*'?sum(S,D,'visite'):D[s].visite,td=el('td',null,money?eur(v):fmt(v));if(!money&&k!=='visite'){td.appendChild(el('small',null,k==='won'?'sur réserv. '+pc(v,s==='*'?sum(S,D,'booked'):D[s].booked):pc(v,vis)))}tr.appendChild(td)});T.appendChild(tr)}
+  function sep(x){var tr=el('tr','sep'),td=el('td',null,x);td.colSpan=S.length+2;tr.appendChild(td);T.appendChild(tr)}
+  sep('Sur le site');STEPS.forEach(function(k){line(k[0],k[1])});
+  sep('Dans le CRM');CRMS.forEach(function(k){line(k[0],k[1],1,k[0]==='cash')});
+  var L=document.getElementById('links');L.innerHTML='';S.forEach(function(s){if(s==='direct'||s==='partenaire')return;var u='https://audaceschool.com/vsl.html?src='+s,d=el('div','lk');d.appendChild(el('span',null,nm(s)));d.appendChild(el('code',null,u));var c=el('button','ghost','Copier');c.type='button';c.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(u);c.textContent='Copié'});d.appendChild(c);L.appendChild(d)});
+}
+document.getElementById('rf').addEventListener('click',run);per.addEventListener('change',run);foc.addEventListener('change',run);
+document.getElementById('add').addEventListener('click',function(){var v=(document.getElementById('ns').value||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);if(!v)return;var o=own();if(o.indexOf(v)<0&&BASE.indexOf(v)<0){o.push(v);try{localStorage.setItem('funnel-src',JSON.stringify(o))}catch(e){}}document.getElementById('ns').value='';run()});
+run();
+})();
+</script>
+</body>
+</html>

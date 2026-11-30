@@ -1,0 +1,72 @@
+{
+ "updated": "2026-11-30T15:41:47.459220+00:00",
+ "note": "Généré depuis Close Operator (utm_medium). Mis à jour chaque jour.",
+ "sources": [
+  "direct",
+  "partenaire",
+  "yt-unfiltered",
+  "yt-ecole-audace"
+ ],
+ "periods": {
+  "2026-11": {
+   "direct": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "partenaire": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "yt-unfiltered": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "yt-ecole-audace": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   }
+  },
+  "total": {
+   "direct": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "partenaire": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "yt-unfiltered": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "yt-ecole-audace": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   }
+  }
+ }
+}
