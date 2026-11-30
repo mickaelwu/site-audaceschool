@@ -8,7 +8,8 @@
   "yt-ecole-audace",
   "yt-clipping",
   "clipping-vertical-lucas",
-  "insta-groupe-prive"
+  "insta-groupe-prive",
+  "gabriel"
  ],
  "periods": {
   "2026-11": {
@@ -60,6 +61,13 @@
     "held": 0,
     "won": 0,
     "cash": 0
+   },
+   "gabriel": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
    }
   },
   "total": {
@@ -107,6 +115,13 @@
    },
    "insta-groupe-prive": {
     "leads": 7,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "gabriel": {
+    "leads": 0,
     "booked": 0,
     "held": 0,
     "won": 0,
