@@ -75,6 +75,12 @@ tr.sep td{background:none;padding:10px 0 2px;font-size:12px;text-transform:upper
   </div>
 
   <div class="card">
+    <h2 id="wth">Combien de VSL ont regardé ceux qui réservent</h2>
+    <p class="h">Temps de vidéo réellement regardé (pas l’avance rapide) au moment de réserver. Moyenne estimée à partir des tranches.</p>
+    <div class="bars" id="wt"></div>
+  </div>
+
+  <div class="card">
     <h2>Toutes les sources</h2>
     <p class="h">Le chiffre, puis le % des visiteurs. Les lignes roses viennent du CRM (mis à jour une fois par jour).</p>
     <table id="tb"></table>
@@ -94,7 +100,8 @@ tr.sep td{background:none;padding:10px 0 2px;font-size:12px;text-transform:upper
 var NS='https://abacus.jasoncameron.dev/get/audaceschool/';
 var BASE=['direct','partenaire','yt-unfiltered','yt-ecole-audace','insta-groupe-prive','yt-clipping','clipping-vertical-lucas','gabriel'];
 var NAMES={'gabriel':'Gabriel','clipping-vertical-lucas':'Clipping vertical — Lucas Clipping','direct':'Direct (sans lien)','insta-groupe-prive':'Instagram — groupe privé','partenaire':'Partenaires stratégiques','yt-unfiltered':'YouTube Micka Unfiltered','yt-ecole-audace':'YouTube École AUDACE','yt-clipping':'Clipping YouTube'};
-var STEPS=[['visite','Visiteurs'],['lecture','Lancent la VSL'],['min1','Regardent 1 min'],['min5','Regardent 5 min'],['moitie','Regardent la moitié'],['fin','Regardent jusqu’au bout'],['agenda','Cliquent dans l’agenda'],['reservation','Réservent (site)']];
+var STEPS=[['visite','Visiteurs'],['lecture','Lancent la VSL'],['min1','Regardent 1 min'],['min2','Regardent 2 min'],['min5','Regardent 5 min'],['min10','Regardent 10 min'],['moitie','Regardent la moitié'],['min15','Regardent 15 min'],['min20','Regardent 20 min'],['fin','Regardent jusqu’au bout'],['agenda','Cliquent dans l’agenda'],['reservation','Réservent (site)']];
+var WB=[['b0','Moins d’1 min',.5],['b1','1 à 3 min',2],['b3','3 à 5 min',4],['b5','5 à 10 min',7.5],['b10','10 à 15 min',12.5],['b15','15 à 20 min',17.5],['b20','20 min et plus',22]];
 var CRMS=[['leads','Leads (formulaire iClosed)'],['booked','Appels réservés (CRM)'],['held','Appels tenus'],['won','Ventes'],['cash','Cash encaissé']];
 function own(){try{return JSON.parse(localStorage.getItem('funnel-src')||'[]')}catch(e){return []}}
 function srcs(crm){var s=BASE.concat(own());if(crm&&crm.sources)crm.sources.forEach(function(x){if(s.indexOf(x)<0)s.push(x)});return s}
@@ -114,7 +121,7 @@ function run(){
     CRM=crm;var S=srcs(crm),cur=foc.value;
     foc.innerHTML='';var a=el('option',null,'Toutes les sources');a.value='*';foc.appendChild(a);
     S.forEach(function(s){var o=el('option',null,nm(s));o.value=s;foc.appendChild(o)});foc.value=cur&&(cur==='*'||S.indexOf(cur)>=0)?cur:'*';
-    var jobs=[];S.forEach(function(s){STEPS.forEach(function(st){jobs.push(get('f-'+st[0]+'-'+s+(P==='total'?'':'-'+P)).then(function(v){return [s,st[0],v]}))})});
+    var jobs=[];S.forEach(function(s){STEPS.concat(WB.map(function(w){return ['resawt-'+w[0]]})).forEach(function(st){jobs.push(get('f-'+st[0]+'-'+s+(P==='total'?'':'-'+P)).then(function(v){return [s,st[0],v]}))})});
     return Promise.all(jobs).then(function(res){
       var D={};S.forEach(function(s){D[s]={}});res.forEach(function(r){D[r[0]][r[1]]=r[2]});
       var C=(crm&&crm.periods&&crm.periods[P])||{};
@@ -139,6 +146,9 @@ function draw(S,D,crm,P){
   function sep(x){var tr=el('tr','sep'),td=el('td',null,x);td.colSpan=S.length+2;tr.appendChild(td);T.appendChild(tr)}
   sep('Sur le site');STEPS.forEach(function(k){line(k[0],k[1])});
   sep('Dans le CRM');CRMS.forEach(function(k){line(k[0],k[1],1,k[0]==='cash')});
+  var WT=document.getElementById('wt');WT.innerHTML='';var tot=0,acc=0,mx=0;WB.forEach(function(w){var v=sum(sel,D,'resawt-'+w[0])||0;tot+=v;acc+=v*w[2];if(v>mx)mx=v});
+  WB.forEach(function(w){var v=sum(sel,D,'resawt-'+w[0])||0,b=el('div','bar');b.appendChild(el('span',null,w[1]));var t=el('div','t'),i=el('i');i.style.width=(mx?v/mx*100:0)+'%';t.appendChild(i);b.appendChild(t);var e=el('em',null,fmt(v)+' ');e.appendChild(el('small',null,pc(v,tot)));b.appendChild(e);WT.appendChild(b)});
+  document.getElementById('wth').textContent='Combien de VSL ont regardé ceux qui réservent'+(tot?' — moyenne ≈ '+(acc/tot).toLocaleString('fr-FR',{maximumFractionDigits:1})+' min ('+tot+' réservation'+(tot>1?'s':'')+')':' — pas encore de réservation');
   var L=document.getElementById('links');L.innerHTML='';S.forEach(function(s){if(s==='direct'||s==='partenaire')return;var u='https://audaceschool.com/vsl.html?src='+s,d=el('div','lk');d.appendChild(el('span',null,nm(s)));d.appendChild(el('code',null,u));var c=el('button','ghost','Copier');c.type='button';c.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(u);c.textContent='Copié'});d.appendChild(c);L.appendChild(d)});
 }
 document.getElementById('rf').addEventListener('click',run);per.addEventListener('change',run);foc.addEventListener('change',run);

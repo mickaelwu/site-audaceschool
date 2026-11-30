@@ -33,15 +33,23 @@
     hit('visite');
     var v=document.getElementById('vsl');
     if(v){
-      var done={};
+      var done={},last=null,wt=0;
+      try{var o=JSON.parse(ls('audf-wt')||'null');if(o&&Date.now()-o.t<W)wt=o.s||0}catch(e){}
+      function save(){ls('audf-wt',JSON.stringify({s:Math.round(wt),t:Date.now()}))}
+      var M=[[60,'min1'],[120,'min2'],[300,'min5'],[600,'min10'],[900,'min15'],[1200,'min20']];
       v.addEventListener('play',function(){if(!done.l){done.l=1;hit('lecture')}});
+      v.addEventListener('seeking',function(){last=null});
+      v.addEventListener('pause',save);
       v.addEventListener('timeupdate',function(){
         var t=v.currentTime,D=v.duration||0;
-        if(t>=60&&!done.m1){done.m1=1;hit('min1')}
-        if(t>=300&&!done.m5){done.m5=1;hit('min5')}
+        if(!v.paused&&last!=null){var d=t-last;if(d>0&&d<2){wt+=d}}
+        last=t;
+        if(Math.floor(wt)%5===0)save();
+        M.forEach(function(m){if(wt>=m[0]&&!done[m[1]]){done[m[1]]=1;hit(m[1])}});
         if(D&&t>=D*.5&&!done.p50){done.p50=1;hit('moitie')}
         if(D&&t>=D*.95&&!done.p100){done.p100=1;hit('fin')}
       });
+      window.addEventListener('pagehide',save);
     }
     /* clic dans l'agenda iClosed : la page perd le focus pendant que la souris est sur l'agenda */
     var over=false,ag=document.getElementById('icw');
@@ -50,6 +58,11 @@
   }
   if(page==='appel-reserve.html'){
     var q=new URLSearchParams(location.search);
-    if(q.get('event_start_time')||q.get('invitee_full_name')||q.get('invitee_email'))hit('reservation');
+    if(q.get('event_start_time')||q.get('invitee_full_name')||q.get('invitee_email')){
+      hit('reservation');
+      var w=0;try{var o2=JSON.parse(ls('audf-wt')||'null');if(o2)w=o2.s||0}catch(e){}
+      var b=w<60?'b0':w<180?'b1':w<300?'b3':w<600?'b5':w<900?'b10':w<1200?'b15':'b20';
+      hit('resawt-'+b);
+    }
   }
 })();
