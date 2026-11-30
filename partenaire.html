@@ -169,20 +169,110 @@ button{font:inherit;color:inherit}
 .fpb{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin:14px 0 6px}
 .fpb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--b2),var(--gold));transition:width .6s ease}
 .fh .fpt{font-weight:800;font-size:13px;color:var(--rose)}
-.md{background:var(--card);border-radius:22px;margin:10px 14px 0;overflow:hidden}
-.mh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:16px;text-align:left;cursor:pointer;color:#fff}
-.mn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:900;font-size:15px}
-.md.ok .mn{background:var(--ok);color:#0F0608;font-size:0}
-.md.ok .mn:before{content:"✓";font-size:16px}
+.md{background:var(--card);border-radius:24px;margin:12px 14px 0;overflow:hidden;transition:background .2s}
+.mh{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:16px;text-align:left;cursor:pointer;color:#fff}
+.mi{position:relative;flex:none;width:56px;height:56px;border-radius:18px;background:var(--card2);display:grid;place-items:center;font-size:27px}
+.md.ok .mi:after{content:"✓";position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#0F0608;font-size:12px;font-weight:900;display:grid;place-items:center;border:3px solid var(--card)}
+.md.nx{background:linear-gradient(135deg,#3A0912,#1B0F12)}
+.md.nx .mi{background:var(--b2)}
 .mt{flex:1;line-height:1.25}
-.mt b{display:block;font-size:16px}
-.mt small{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px}
-.md .tog{font-size:22px;color:var(--mut);transition:transform .2s}
-.md.open .tog{transform:rotate(90deg)}
-.mb{display:none;padding:0 12px 14px}
-.md.open .mb{display:block}
-.mb .kt{margin:10px 0 0;background:var(--card2)}
-.mb .kt .txt{background:rgba(0,0,0,.3)}
+.mt b{display:block;font-size:17px;margin:2px 0}
+.mt small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.mt .ms{font-size:11.5px;font-weight:800;color:var(--rose);text-transform:uppercase;letter-spacing:.05em}
+.nxb{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:800;background:#fff;color:#2A030C;border-radius:999px;padding:5px 10px}
+.md .tog{font-size:24px;color:var(--mut)}
+.mb{display:none}
+.lz{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column}
+.lzt{padding:max(14px,env(safe-area-inset-top)) 18px 4px}
+.seg{display:flex;gap:4px}
+.seg i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
+.seg i.on{background:#fff}
+.lzh{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:800;font-size:13px;color:var(--mut)}
+#lzx{width:38px;height:38px;border-radius:50%;border:0;background:var(--card2);color:#fff;font-size:16px;cursor:pointer}
+.lzb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 20px 24px}
+.lzb .mb{display:block;max-width:520px;margin:0 auto}
+.lzb .mb>.btn-ok{display:none}
+.sl{display:none}
+.sl.on{display:block;animation:slin .32s cubic-bezier(.2,.8,.2,1)}
+.sl.back{animation-name:slback}
+@keyframes slin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slback{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.sl h3{font-size:27px;line-height:1.15;margin:0 0 12px}
+.sl .p{font-size:16px;color:var(--mut);line-height:1.55;margin:0 0 16px}
+.sl .kk{font-size:12px;font-weight:800;color:var(--rose);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.sl .vis{display:inline-block;font-size:15px;font-weight:700;color:#fff;background:var(--card);border-radius:16px;padding:12px 14px;margin:0;line-height:1.4}
+.sl .btn{margin-top:6px}
+.scene{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(120% 90% at 50% 0%,#4A0C1B 0%,#1B0F12 72%);min-height:230px;display:flex;align-items:center;justify-content:center;padding:24px 18px;margin:8px 0 24px}
+.cp{background:var(--card);border-radius:18px;padding:16px;font-size:15px;line-height:1.55;white-space:pre-line;color:#F3E6E8;margin:0 0 12px;word-break:break-word}
+.cp.lk{font-weight:800;font-size:16px;text-align:center}
+.warn{background:rgba(245,199,106,.1);color:#F7E2B5;border-radius:16px;padding:14px;font-size:14px;line-height:1.5;margin-top:14px}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;max-width:300px}
+.fl{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-radius:18px;padding:11px 13px}
+.fl i{font-style:normal;flex:none;width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.3);display:grid;place-items:center;font-size:21px}
+.fl span{font-size:13px;color:var(--mut);font-weight:600;line-height:1.3}
+.fl b{display:block;color:#fff;font-size:15px}
+.fl.gold{background:rgba(245,199,106,.16)}
+.fa{text-align:center;color:var(--mut);font-weight:900;font-size:16px;line-height:1}
+.chat{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px}
+.bub{max-width:88%;padding:12px 15px;border-radius:22px;font-size:14.5px;line-height:1.45;white-space:pre-line;word-break:break-word}
+.bub.in{align-self:flex-start;background:#3A2A30;color:#fff;border-bottom-left-radius:6px}
+.bub.out{align-self:flex-end;background:var(--b2);color:#fff;border-bottom-right-radius:6px}
+.vf{position:relative;width:176px;aspect-ratio:9/16;border-radius:24px;background:linear-gradient(170deg,#5B1426 0%,#2A0A12 55%,#120709 100%);box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
+.vf.dk{background:#050203;justify-content:center;text-align:center}
+.vf .pl{position:absolute;top:50%;left:50%;transform:translate(-50%,-70%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:#2A030C;display:grid;place-items:center;font-size:17px;padding-left:3px}
+.vf .vc{position:relative;font-size:13.5px;font-weight:800;line-height:1.35}
+.vf .cc{position:absolute;top:12px;left:12px;right:12px;background:rgba(255,255,255,.92);color:#2A030C;font-size:11px;font-weight:800;border-radius:8px;padding:5px 7px;text-align:center}
+.lkv{text-align:center;width:100%;max-width:320px}
+.lkv>i{font-style:normal;display:block;font-size:44px;margin-bottom:12px}
+.lkv .cp{margin:0 0 10px;background:rgba(0,0,0,.35)}
+.lkv small{font-size:13px;font-weight:700;color:var(--rose)}
+.prof{width:100%;max-width:300px;background:#0B0506;border-radius:22px;padding:16px}
+.pr1{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.av{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--b2))}
+.ps{flex:1;text-align:center;font-size:11px;color:var(--mut);font-weight:600}
+.ps b{display:block;color:#fff;font-size:15px}
+.pn{display:block;font-size:14px;margin-bottom:4px}
+.pb{font-size:13.5px;line-height:1.45;white-space:pre-line;color:#F3E6E8;word-break:break-word;background:rgba(194,33,77,.22);border-radius:10px;padding:8px 9px}
+.sts{display:flex;gap:8px;width:100%;max-width:330px}
+.sf{position:relative;flex:1;aspect-ratio:9/16;border-radius:16px;background:linear-gradient(170deg,#5B1426,#140709);padding:26px 8px 8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:800;line-height:1.3;color:#fff;word-break:break-word}
+.sf em{position:absolute;top:7px;left:7px;font-style:normal;width:20px;height:20px;border-radius:50%;background:#fff;color:#2A030C;font-size:11px;display:grid;place-items:center}
+.sf .stk{position:absolute;bottom:8px;left:8px;right:8px;font-style:normal;background:#fff;color:#2A030C;border-radius:8px;padding:4px;font-size:10px}
+.sf span{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.bars{width:100%;max-width:320px;display:grid;gap:18px}
+.br span{display:block;font-size:14px;font-weight:800;margin-bottom:7px}
+.br div{height:16px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.br i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--b2),var(--gold))}
+.br.lo i{background:var(--mut)}
+.br b{display:block;font-size:20px;margin-top:6px}
+.yt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:310px;aspect-ratio:16/9;border-radius:20px;background:linear-gradient(135deg,#1a1a1a,#3A0912);text-decoration:none;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.yt .pl{width:58px;height:40px;border-radius:12px;background:#FF0033;display:grid;place-items:center;font-size:17px;margin-bottom:10px}
+.yt .ym{font-family:'Instrument Sans',sans-serif;font-size:30px;font-weight:700}
+.yt small{font-size:13px;font-weight:700;color:var(--rose)}
+.tl{width:100%;max-width:320px}
+.tlb{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.12)}
+.tlb .mk{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 8px rgba(245,199,106,.2)}
+.tlx{display:flex;justify-content:space-between;margin-top:16px;font-size:13px;font-weight:700;color:var(--mut)}
+.tlx b{color:var(--gold)}
+.tms{display:flex;gap:12px}
+.tms span{width:74px;aspect-ratio:9/16;border-radius:16px;background:linear-gradient(170deg,#5B1426,#140709);display:grid;place-items:center;font-size:28px}
+.dd{display:grid;gap:8px;margin-top:4px}
+.d{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.4;color:#F3E6E8}
+.d b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.d.ok b{background:rgba(61,220,132,.18);color:var(--ok)}
+.d.no b{background:rgba(255,122,149,.18);color:#FF7A95}
+.net{text-align:center;width:100%}
+.nme{display:inline-block;background:#fff;color:#2A030C;font-weight:900;border-radius:999px;padding:9px 18px;font-size:15px}
+.nks{display:flex;justify-content:center;gap:8px;margin:18px 0}
+.nks span{background:rgba(255,255,255,.08);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+.ng{display:inline-block;color:var(--gold);font-size:16px}
+.big1{text-align:center;font-size:44px;line-height:1}
+.big1 b{display:block;font-family:'Instrument Sans',sans-serif;font-size:34px;margin-top:12px}
+.big1 small{display:block;font-size:14px;font-weight:700;color:var(--rose);margin-top:6px}
+.lzf{display:flex;gap:10px;padding:12px 20px max(16px,env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+.lzp{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--card2);color:#fff;font-size:20px;cursor:pointer}
+.lzp:disabled{opacity:.3}
+#lzn{flex:1;min-height:52px;font-size:16px}
+#lzn.done{background:var(--ok);color:#0F0608}
 .btn-ok{margin-top:12px;background:var(--ok);color:#0F0608}
 .rl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .rl li{display:flex;gap:10px;font-size:14.5px;line-height:1.4}
@@ -350,124 +440,274 @@ button{font:inherit;color:inherit}
   <div id="vKit" class="hide">
     <div class="fh">
       <h2>Ma formation</h2>
-      <p>7 étapes courtes pour faire ta 1re vente. Une à la fois.</p>
+      <p>7 étapes courtes, un écran à la fois. Tu fais ta 1re vente à la fin.</p>
       <div class="fpb"><i id="fpb"></i></div>
       <p class="fpt" id="fpt">0 sur 7 étapes terminées</p>
     </div>
+
     <div class="md" data-m="1">
-      <button class="mh" type="button"><span class="mn">1</span><span class="mt"><b>Ton rôle</b><small>1 min · Ce que tu fais, ce que tu ne fais pas</small></span><span class="tog">›</span></button>
-      <div class="mb">
-    <div class="kt"><ul class="rl">
-      <li><b>✓</b>Tu fais connaître l’école et tu partages ton lien.</li>
-      <li><b>✓</b>L’appel et la vente, c’est l’équipe AUDACE qui s’en occupe.</li>
-      <li><b>✕</b>Tu ne donnes jamais le prix. On te le demande ? « Ça dépend de ta situation, c’est pour ça que l’appel est offert. »</li>
-      <li><b>✓</b>Sur tes vidéos, écris « Collaboration commerciale ».</li>
-    </ul></div>
+      <button class="mh" type="button"><span class="mi">🎯</span><span class="mt"><small class="ms">Étape 1 · 1 min</small><b>Ton rôle</b><small>Ce que tu fais, ce que tu ne fais pas</small></span><span class="tog">›</span></button>
+      <div class="mb" data-t="Ton rôle">
+        <section class="sl">
+          <div class="scene"><div class="flow">
+            <div class="fl"><i>📲</i><span><b>Toi</b>Tu partages ton lien</span></div>
+            <div class="fa">↓</div>
+            <div class="fl"><i>📞</i><span><b>L’équipe AUDACE</b>Elle fait l’appel et la vente</span></div>
+            <div class="fa">↓</div>
+            <div class="fl gold"><i>💰</i><span><b>Toi encore</b>Tu touches ta prime</span></div>
+          </div></div>
+          <h3>Toi, tu partages. On s’occupe du reste.</h3>
+          <p class="p">Ton seul job : faire connaître l’école et faire réserver l’appel offert avec ton lien.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat">
+            <div class="bub in">Et ça coûte combien ?</div>
+            <div class="bub out">Ça dépend de ta situation, c’est pour ça que l’appel est offert 🙂</div>
+          </div></div>
+          <h3>Tu ne donnes jamais le prix</h3>
+          <p class="p">On te le demande ? Tu réponds exactement ça. Le prix, c’est l’équipe qui en parle pendant l’appel.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="vf"><span class="cc">Collaboration commerciale</span><span class="pl">▶</span><span class="vc">Ta vidéo</span></div></div>
+          <h3>Écris « Collaboration commerciale » sur tes vidéos</h3>
+          <p class="p">À l’écran, dès que tu parles de l’école. C’est obligatoire par la loi dès que tu touches une prime.</p>
+        </section>
         <button class="btn btn-ok" type="button" data-done="1">J’ai compris</button>
       </div>
     </div>
+
     <div class="md" data-m="2">
-      <button class="mh" type="button"><span class="mn">2</span><span class="mt"><b>Ton lien perso</b><small>1 min · Le lien qui compte pour toi</small></span><span class="tog">›</span></button>
-      <div class="mb">
-    <div class="kt">
-      <p class="h">Chaque personne qui réserve avec ce lien compte pour toi.</p>
-      <div class="txt lkk" id="klk"></div>
-      <button class="btn btn-w" type="button" data-kc="link">Copier mon lien</button>
-    </div>
+      <button class="mh" type="button"><span class="mi">🔗</span><span class="mt"><small class="ms">Étape 2 · 1 min</small><b>Ton lien perso</b><small>Le lien qui compte pour toi</small></span><span class="tog">›</span></button>
+      <div class="mb" data-t="Ton lien perso">
+        <section class="sl">
+          <div class="scene"><div class="lkv"><i>🔗</i><div class="cp lk" id="klk"></div><small>Chaque réservation avec ce lien = pour toi</small></div></div>
+          <h3>Ton lien, c’est ton compteur</h3>
+          <p class="p">Toute personne qui réserve un appel avec ce lien est comptée pour toi. Mets-le partout.</p>
+          <button class="btn btn-w" type="button" data-kc="link">Copier mon lien</button>
+        </section>
         <button class="btn btn-ok" type="button" data-done="2">C’est bon</button>
       </div>
     </div>
+
     <div class="md" data-m="3">
-      <button class="mh" type="button"><span class="mn">3</span><span class="mt"><b>Tes 3 premiers partages</b><small>5 min · Le plus rapide pour ta 1re réservation</small></span><span class="tog">›</span></button>
-      <div class="mb">
-    <div class="kt">
-      <h3><span class="num">1</span>Envoie-le à un pote</h3>
-      <p class="h">Le plus rapide. Copie ce message et envoie-le où tu veux.</p>
-      <div class="txt" id="kpote"></div>
-      <button class="btn btn-w" type="button" data-kc="pote">Copier le message</button>
-    </div>
-    <div class="kt">
-      <h3><span class="num">2</span>Mets-le en bio</h3>
-      <p class="h">Sur Insta et TikTok. Colle ton lien avec cette phrase.</p>
-      <div class="txt" id="kbio"></div>
-      <button class="btn btn-w" type="button" data-kc="bio">Copier la bio et le lien</button>
-    </div>
-    <div class="kt">
-      <h3><span class="num">3</span>Poste 3 stories</h3>
-      <p class="h">Une par une, dans l’ordre. Ton lien en sticker sur la dernière, et tague @ecoleaudace : chaque story compte pour le défi stories (cadeaux à 5, 15 et 30 stories).</p>
-      <div class="txt" id="kst"></div>
-      <button class="btn btn-w" type="button" data-kc="story">Copier les 3 textes</button>
-    </div>
+      <button class="mh" type="button"><span class="mi">🚀</span><span class="mt"><small class="ms">Étape 3 · 5 min</small><b>Tes 3 premiers partages</b><small>Le plus rapide pour ta 1re réservation</small></span><span class="tog">›</span></button>
+      <div class="mb" data-t="Tes 3 premiers partages">
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub out cpb" id="kpote"></div></div></div>
+          <p class="kk">Partage 1 sur 3</p>
+          <h3>Envoie-le à un pote</h3>
+          <p class="p">Le plus rapide. Pense à un pote qui veut lancer un truc sur internet, et envoie-lui ce message.</p>
+          <button class="btn btn-w" type="button" data-kc="pote">Copier le message</button>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="prof">
+            <div class="pr1"><span class="av"></span><span class="ps"><b>12</b>posts</span><span class="ps"><b>1 024</b>abonnés</span><span class="ps"><b>310</b>suivis</span></div>
+            <b class="pn">Ton profil</b>
+            <div class="pb" id="kbio"></div>
+          </div></div>
+          <p class="kk">Partage 2 sur 3</p>
+          <h3>Mets-le en bio</h3>
+          <p class="p">Sur Insta et TikTok. Colle cette bio avec ton lien.</p>
+          <button class="btn btn-w" type="button" data-kc="bio">Copier la bio et le lien</button>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="sts">
+            <div class="sf"><em>1</em><span id="ks1"></span></div>
+            <div class="sf"><em>2</em><span id="ks2"></span></div>
+            <div class="sf"><em>3</em><span id="ks3"></span><i class="stk">🔗 Ton lien</i></div>
+          </div></div>
+          <p class="kk">Partage 3 sur 3</p>
+          <h3>Poste 3 stories</h3>
+          <p class="p">Une par une, dans l’ordre. Ton lien en sticker sur la dernière, et tague @ecoleaudace : chaque story compte pour le défi stories (cadeaux à 5, 15 et 30 stories).</p>
+          <button class="btn btn-w" type="button" data-kc="story">Copier les 3 textes</button>
+        </section>
         <button class="btn btn-ok" type="button" data-done="3">C’est fait</button>
       </div>
     </div>
+
     <div class="md" data-m="4">
-      <button class="mh" type="button"><span class="mn">4</span><span class="mt"><b>Faire des vidéos</b><small>10 min · Les idées qui ramènent le plus de réservations</small></span><span class="tog">›</span></button>
-      <div class="mb">
-    <a class="kt kex" href="https://youtu.be/VpjLBamHqfk" target="_blank" rel="noopener"><p class="q">À regarder avant ta 1re vidéo</p><p class="big">Raphiki a fait environ 3 000 € avec cette seule vidéo YouTube, en recommandant un programme. C’est exactement ce format que tu peux faire pour l’École AUDACE →</p></a>
-    <a class="kt kex" href="https://docs.google.com/document/d/15mUFkbz0Vn0TwQ35o2PwCcuYxtSk9agdGCNb7KzXYMA/edit?usp=drivesdk" target="_blank" rel="noopener"><p class="q">Les vrais résultats des élèves</p><p class="big">Tous les témoignages vidéo des élèves AUDACE, classés par niche. Prends celui qui parle à ton audience et montre-le dans ta vidéo →</p></a>
-    <div class="kt"><p class="q">Pourquoi YouTube</p><p class="h" style="margin:0">Une vidéo YouTube ramène des gens pendant des mois. Une story ou un short, c’est 48 h.</p></div>
-    <div class="kt"><h3>La vidéo « à zéro »</h3><p class="hook">« Si je devais faire 5 000 € par mois en partant de zéro, voilà exactement ce que je ferais. »</p><p class="vis">Visuel : face caméra, une feuille où tu écris 0 € → 5 000 €.</p></div>
-    <div class="kt"><h3>Les métiers d’internet</h3><p class="hook">« 3 métiers d’internet qui payent mieux qu’un CDI à 20 ans. »</p><p class="vis">Visuel : tu comptes sur tes doigts, un exemple d’élève à l’écran pour chaque métier.</p></div>
-    <div class="kt"><h3>Ton avis honnête</h3><p class="hook">« J’ai regardé de près l’École AUDACE. Voilà ce que j’en pense, sans filtre. »</p><p class="vis">Visuel : toi devant ton ordi, sur la page des témoignages.</p></div>
-    <div class="kt"><h3>La story pour ton entourage</h3><p class="hook">« Tu veux vivre d’internet mais tu sais pas par où commencer ? Réponds ÉCOLE, je t’envoie un truc. »</p><p class="vis">Fond noir, texte simple. Parfait si ton compte ne parle pas de business.</p></div>
-    <div class="kt">
-      <h3>La phrase en milieu de vidéo</h3>
-      <p class="h">À glisser au milieu de ta vidéo, juste après un bon moment.</p>
-      <div class="txt" id="kmid"></div>
-      <button class="btn btn-w" type="button" data-kc="mid">Copier la phrase</button>
-      <p class="h" style="margin:12px 0 0">⚠️ Dis la 1re phrase seulement si c’est vrai pour toi. Pas élève ? Remplace-la par : « Je ne suis pas élève, mais je suis l’École AUDACE depuis longtemps et j’ai vu ce que font leurs élèves. » Et affiche « Collaboration commerciale » à l’écran pendant ce passage : c’est obligatoire par la loi dès que tu touches une prime.</p>
-    </div>
-    <div class="kt">
-      <h3>La phrase de fin de vidéo</h3>
-      <p class="h">Si tu fais du contenu.</p>
-      <div class="txt" id="ksay"></div>
-      <button class="btn btn-w" type="button" data-kc="say">Copier la phrase</button>
-    </div>
+      <button class="mh" type="button"><span class="mi">🎬</span><span class="mt"><small class="ms">Étape 4 · 10 min</small><b>Faire des vidéos</b><small>Les idées qui ramènent le plus de réservations</small></span><span class="tog">›</span></button>
+      <div class="mb" data-t="Faire des vidéos">
+        <section class="sl">
+          <div class="scene"><div class="bars">
+            <div class="br"><span>Vidéo YouTube</span><div><i style="width:100%"></i></div><b>des mois</b></div>
+            <div class="br lo"><span>Story ou short</span><div><i style="width:12%"></i></div><b>48 h</b></div>
+          </div></div>
+          <h3>Mise sur YouTube</h3>
+          <p class="p">Une vidéo YouTube continue de t’amener des gens pendant des mois. Une story ou un short, c’est 48 h et c’est fini.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><a class="yt" href="https://youtu.be/VpjLBamHqfk" target="_blank" rel="noopener"><span class="pl">▶</span><span class="ym">≈ 3 000 €</span><small>avec une seule vidéo</small></a></div>
+          <p class="kk">L’exemple à copier</p>
+          <h3>Raphiki : 3 000 € avec une seule vidéo</h3>
+          <p class="p">Il a recommandé un programme dans une vidéo YouTube. C’est exactement ce format que tu peux faire pour l’École AUDACE.</p>
+          <a class="btn btn-w" href="https://youtu.be/VpjLBamHqfk" target="_blank" rel="noopener">Regarder la vidéo</a>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="vf"><span class="pl">▶</span><span class="vc">« Si je devais faire 5 000 € par mois en partant de zéro, voilà exactement ce que je ferais. »</span></div></div>
+          <p class="kk">Idée de vidéo 1 sur 4</p>
+          <h3>La vidéo « à zéro »</h3>
+          <p class="vis">🎥 Face caméra, une feuille où tu écris 0 € → 5 000 €.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="vf"><span class="pl">▶</span><span class="vc">« 3 métiers d’internet qui payent mieux qu’un CDI à 20 ans. »</span></div></div>
+          <p class="kk">Idée de vidéo 2 sur 4</p>
+          <h3>Les métiers d’internet</h3>
+          <p class="vis">🎥 Tu comptes sur tes doigts, un exemple d’élève à l’écran pour chaque métier.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="vf"><span class="pl">▶</span><span class="vc">« J’ai regardé de près l’École AUDACE. Voilà ce que j’en pense, sans filtre. »</span></div></div>
+          <p class="kk">Idée de vidéo 3 sur 4</p>
+          <h3>Ton avis honnête</h3>
+          <p class="vis">🎥 Toi devant ton ordi, sur la page des témoignages.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="vf dk"><span class="vc">« Tu veux vivre d’internet mais tu sais pas par où commencer ? Réponds ÉCOLE, je t’envoie un truc. »</span></div></div>
+          <p class="kk">Idée de vidéo 4 sur 4</p>
+          <h3>La story pour ton entourage</h3>
+          <p class="vis">🖤 Fond noir, texte simple. Parfait si ton compte ne parle pas de business.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="tl"><div class="tlb"><i class="mk" style="left:50%"></i></div><div class="tlx"><span>Début</span><b>Ici</b><span>Fin</span></div></div></div>
+          <h3>La phrase en milieu de vidéo</h3>
+          <p class="p">À glisser au milieu, juste après un bon moment.</p>
+          <div class="cp" id="kmid"></div>
+          <button class="btn btn-w" type="button" data-kc="mid">Copier la phrase</button>
+          <div class="warn">⚠️ Dis la 1re phrase seulement si c’est vrai pour toi. Pas élève ? Remplace-la par : « Je ne suis pas élève, mais je suis l’École AUDACE depuis longtemps et j’ai vu ce que font leurs élèves. » Et affiche « Collaboration commerciale » à l’écran pendant ce passage.</div>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="tl"><div class="tlb"><i class="mk" style="left:94%"></i></div><div class="tlx"><span>Début</span><span></span><b>Ici</b></div></div></div>
+          <h3>La phrase de fin de vidéo</h3>
+          <p class="p">À dire à la toute fin de ta vidéo.</p>
+          <div class="cp" id="ksay"></div>
+          <button class="btn btn-w" type="button" data-kc="say">Copier la phrase</button>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="tms"><span>🎓</span><span>📈</span><span>💸</span></div></div>
+          <h3>Montre un vrai résultat d’élève</h3>
+          <p class="p">Tous les témoignages vidéo des élèves AUDACE, classés par niche. Prends celui qui parle à ton audience et montre-le dans ta vidéo.</p>
+          <a class="btn btn-w" href="https://docs.google.com/document/d/15mUFkbz0Vn0TwQ35o2PwCcuYxtSk9agdGCNb7KzXYMA/edit?usp=drivesdk" target="_blank" rel="noopener">Voir les témoignages</a>
+        </section>
         <button class="btn btn-ok" type="button" data-done="4">J’ai mes idées</button>
       </div>
     </div>
+
     <div class="md" data-m="5">
-      <button class="mh" type="button"><span class="mn">5</span><span class="mt"><b>Répondre aux messages</b><small>3 min · Les réponses toutes prêtes</small></span><span class="tog">›</span></button>
-      <div class="mb">
-    <div class="kt">
-      <p class="big">Ton but en message : faire réserver l’appel offert de découverte. Pas convaincre de rejoindre l’école.</p>
-      <ul class="y"><li><b>✓</b>T’intéresser à son parcours : « Trop bien ! Et pourquoi le business en ligne t’intéresse ? »</li><li><b>✓</b>Des messages courts, envoyés un par un</li></ul>
-      <ul class="x"><li><b>✕</b>Donner le prix : en appel, c’est l’équipe qui rassure</li><li><b>✕</b>Envoyer des gros pavés</li></ul>
-    </div>
-    <div class="kt"><p class="q">Il dit : « Je suis mineur »</p><div class="txt" id="ko0"></div><button class="btn btn-w" type="button" data-kc="o0">Copier la réponse</button></div>
-    <div class="kt"><p class="q">Il dit : « J’ai pas de compétence / pas d’idée »</p><div class="txt" id="ko1"></div><button class="btn btn-w" type="button" data-kc="o1">Copier la réponse</button></div>
-    <div class="kt"><p class="q">Il demande : « C’est quoi concrètement ? »</p><div class="txt" id="ko2"></div><button class="btn btn-w" type="button" data-kc="o2">Copier la réponse</button></div>
-    <div class="kt"><p class="q">Il a peur que ce soit une arnaque</p><div class="txt" id="ko3"></div><button class="btn btn-w" type="button" data-kc="o3">Copier la réponse</button></div>
-    <div class="kt"><p class="q">Il habite hors de France (ex. Belgique)</p><div class="txt" id="ko4"></div><button class="btn btn-w" type="button" data-kc="o4">Copier la réponse</button></div>
-    <div class="kt"><p class="q">Il insiste pour avoir le prix</p><div class="txt" id="ko5"></div><button class="btn btn-w" type="button" data-kc="o5">Copier la réponse</button></div>
+      <button class="mh" type="button"><span class="mi">💬</span><span class="mt"><small class="ms">Étape 5 · 3 min</small><b>Répondre aux messages</b><small>Les réponses toutes prêtes</small></span><span class="tog">›</span></button>
+      <div class="mb" data-t="Répondre aux messages">
+        <section class="sl">
+          <div class="scene"><div class="flow">
+            <div class="fl"><i>💬</i><span><b>Il t’écrit</b>Il est curieux</span></div>
+            <div class="fa">↓</div>
+            <div class="fl gold"><i>📅</i><span><b>Il réserve l’appel</b>C’est ton seul but</span></div>
+          </div></div>
+          <h3>Ton but : faire réserver l’appel</h3>
+          <p class="p">Pas le convaincre de rejoindre l’école. Ça, c’est l’équipe en appel.</p>
+          <div class="dd">
+            <div class="d ok"><b>✓</b>T’intéresser à lui : « Trop bien ! Et pourquoi le business en ligne t’intéresse ? »</div>
+            <div class="d ok"><b>✓</b>Des messages courts, envoyés un par un</div>
+            <div class="d no"><b>✕</b>Donner le prix</div>
+            <div class="d no"><b>✕</b>Envoyer des gros pavés</div>
+          </div>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub in">Je suis mineur, c’est possible ?</div><div class="bub out cpb" id="ko0"></div></div></div>
+          <p class="kk">Réponse 1 sur 6</p>
+          <h3>« Je suis mineur »</h3>
+          <button class="btn btn-w" type="button" data-kc="o0">Copier la réponse</button>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub in">J’ai pas de compétence, pas d’idée…</div><div class="bub out cpb" id="ko1"></div></div></div>
+          <p class="kk">Réponse 2 sur 6</p>
+          <h3>« J’ai pas de compétence »</h3>
+          <button class="btn btn-w" type="button" data-kc="o1">Copier la réponse</button>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub in">C’est quoi concrètement ?</div><div class="bub out cpb" id="ko2"></div></div></div>
+          <p class="kk">Réponse 3 sur 6</p>
+          <h3>« C’est quoi concrètement ? »</h3>
+          <button class="btn btn-w" type="button" data-kc="o2">Copier la réponse</button>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub in">C’est pas une arnaque ton truc ?</div><div class="bub out cpb" id="ko3"></div></div></div>
+          <p class="kk">Réponse 4 sur 6</p>
+          <h3>Il a peur que ce soit une arnaque</h3>
+          <button class="btn btn-w" type="button" data-kc="o3">Copier la réponse</button>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub in">Je suis en Belgique, ça marche ?</div><div class="bub out cpb" id="ko4"></div></div></div>
+          <p class="kk">Réponse 5 sur 6</p>
+          <h3>Il habite hors de France</h3>
+          <button class="btn btn-w" type="button" data-kc="o4">Copier la réponse</button>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub in">Dis-moi juste le prix stp</div><div class="bub out cpb" id="ko5"></div></div></div>
+          <p class="kk">Réponse 6 sur 6</p>
+          <h3>Il insiste pour avoir le prix</h3>
+          <button class="btn btn-w" type="button" data-kc="o5">Copier la réponse</button>
+        </section>
         <button class="btn btn-ok" type="button" data-done="5">J’ai compris</button>
       </div>
     </div>
+
     <div class="md" data-m="6">
-      <button class="mh" type="button"><span class="mn">6</span><span class="mt"><b>Recruter des partenaires</b><small>1 min · Ton lien pour faire entrer tes potes</small></span><span class="tog">›</span></button>
-      <div class="mb">
-    <div class="kt">
-      <p class="h">Un pote créateur ? Envoie-lui ce lien. Dès que tu es Mentor (10 ventes), tu touches 50 € sur chaque vente qu’il fait.</p>
-      <div class="txt lkk" id="kmen"></div>
-      <button class="btn btn-w" type="button" data-kc="mentor">Copier le lien partenaire</button>
-    </div>
+      <button class="mh" type="button"><span class="mi">🤝</span><span class="mt"><small class="ms">Étape 6 · 1 min</small><b>Recruter des partenaires</b><small>Ton lien pour faire entrer tes potes</small></span><span class="tog">›</span></button>
+      <div class="mb" data-t="Recruter des partenaires">
+        <section class="sl">
+          <div class="scene"><div class="net"><div class="nme">Toi</div><div class="nks"><span>Pote 1</span><span>Pote 2</span><span>Pote 3</span></div><b class="ng">+50 € par vente de chacun</b></div></div>
+          <h3>Fais entrer tes potes créateurs</h3>
+          <p class="p">Envoie-leur ce lien. Dès que tu es Mentor (10 ventes), tu touches 50 € sur chaque vente qu’ils font.</p>
+          <div class="cp lk" id="kmen"></div>
+          <button class="btn btn-w" type="button" data-kc="mentor">Copier le lien partenaire</button>
+        </section>
         <button class="btn btn-ok" type="button" data-done="6">C’est bon</button>
       </div>
     </div>
+
     <div class="md" data-m="7">
-      <button class="mh" type="button"><span class="mn">7</span><span class="mt"><b>Tes questions</b><small>2 min · Argent, suivi, cas particuliers</small></span><span class="tog">›</span></button>
-      <div class="mb">
-    <div class="kt"><p class="q">Mon contact me dit qu’il n’y a plus de date libre</p><p class="h" style="margin:0">C’est normal. Quand la personne indique qu’elle n’a aucun budget, l’agenda lui affiche qu’il n’y a plus de date libre. Ce n’est pas un bug, et ce n’est pas contre toi.</p></div>
-    <div class="kt"><p class="q">Comment je suis payé ?</p><p class="h" style="margin:0">500 € pour une personne qui rejoint l’école et paie ses 3 600 €. Tu touches au rythme où elle paie, sur l’argent vraiment encaissé : si elle a payé 900 €, tu touches 125 €. Payé sur facture. Il te faut une micro-entreprise : elle se crée en ligne, gratuitement. Sans, ton argent t’attend jusqu’à ce que tu en aies une.</p></div>
-    <div class="kt"><p class="q">Parler d’AUDACE dans ma vidéo, ça va diluer mon message ?</p><p class="h" style="margin:0">Non. Ça attire juste en plus les gens intéressés par la création de contenu. Ceux qui viennent pour ton sujet de base restent là pour ton sujet. Et ta réputation ne bouge pas : l’école accompagne très bien ses élèves et a une très bonne image sur les réseaux.</p></div>
-    <div class="kt"><p class="q">Je ne suis pas élève, je ne peux pas dire « ça m’a aidé »</p><p class="h" style="margin:0">Ne dis jamais que tu es élève si ce n’est pas vrai. Parle en témoin : « Je ne suis pas élève, mais je suis l’École AUDACE depuis longtemps et j’ai vu ce que font leurs élèves. » Puis montre un vrai résultat d’élève. C’est le format « Ton avis honnête » de l’étape 4.</p></div>
-    <div class="kt"><p class="q">Mon entreprise est à l’étranger, je n’ai pas de SIRET</p><p class="h" style="margin:0">Pas de souci. Dans le formulaire, coche « pas encore », puis envoie les infos de ton entreprise à Mickaël en privé.</p></div>
-    <div class="kt"><p class="q">Et si le client est remboursé ?</p><p class="h" style="margin:0">La prime est retirée. Pareil s’il arrête de payer en cours de route.</p></div>
+      <button class="mh" type="button"><span class="mi">❓</span><span class="mt"><small class="ms">Étape 7 · 2 min</small><b>Tes questions</b><small>Argent, suivi, cas particuliers</small></span><span class="tog">›</span></button>
+      <div class="mb" data-t="Tes questions">
+        <section class="sl">
+          <div class="scene"><div class="big1">💸<b>500 €</b><small>par élève qui rejoint l’école</small></div></div>
+          <h3>Comment je suis payé ?</h3>
+          <p class="p">500 € pour une personne qui rejoint l’école et paie ses 3 600 €. Tu touches au rythme où elle paie, sur l’argent vraiment encaissé : si elle a payé 900 €, tu touches 125 €.</p>
+          <p class="p">Payé sur facture. Il te faut une micro-entreprise : elle se crée en ligne, gratuitement. Sans, ton argent t’attend jusqu’à ce que tu en aies une.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="big1">↩️<b>Prime retirée</b><small>si l’élève est remboursé</small></div></div>
+          <h3>Et si le client est remboursé ?</h3>
+          <p class="p">La prime est retirée. Pareil s’il arrête de payer en cours de route.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub in">Y a plus de date libre sur l’agenda 😕</div></div></div>
+          <h3>« Il n’y a plus de date libre »</h3>
+          <p class="p">C’est normal. Quand la personne indique qu’elle n’a aucun budget, l’agenda lui affiche qu’il n’y a plus de date libre. Ce n’est pas un bug, et ce n’est pas contre toi.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="big1">🎯<b>+ d’audience</b><small>ton sujet de base ne bouge pas</small></div></div>
+          <h3>Parler d’AUDACE, ça dilue mon message ?</h3>
+          <p class="p">Non. Ça attire juste en plus les gens intéressés par la création de contenu. Ceux qui viennent pour ton sujet restent pour ton sujet. Et ta réputation ne bouge pas : l’école accompagne très bien ses élèves et a une très bonne image sur les réseaux.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="chat"><div class="bub out">Je ne suis pas élève, mais je suis l’École AUDACE depuis longtemps et j’ai vu ce que font leurs élèves.</div></div></div>
+          <h3>Je ne suis pas élève</h3>
+          <p class="p">Ne dis jamais que tu es élève si ce n’est pas vrai. Parle en témoin, comme ci-dessus, puis montre un vrai résultat d’élève. C’est le format « Ton avis honnête » de l’étape 4.</p>
+        </section>
+        <section class="sl">
+          <div class="scene"><div class="big1">🌍<b>Pas de SIRET ?</b><small>pas de souci</small></div></div>
+          <h3>Mon entreprise est à l’étranger</h3>
+          <p class="p">Dans le formulaire, coche « pas encore », puis envoie les infos de ton entreprise à Mickaël en privé.</p>
+        </section>
         <button class="btn btn-ok" type="button" data-done="7">Formation terminée 🎓</button>
       </div>
     </div>
     <div class="kgo"><a class="btn btn-wa" href="https://chat.whatsapp.com/L1E3fYOi3LLAKFF4Wy12YX" target="_blank" rel="noopener">Le groupe des partenaires</a></div>
+  </div>
+
+  <div class="lz hide" id="lz" role="dialog" aria-modal="true">
+    <div class="lzt"><div class="seg" id="lseg"></div><div class="lzh"><span id="lzs"></span><button type="button" id="lzx" aria-label="Fermer">✕</button></div></div>
+    <div class="lzb" id="lzb"></div>
+    <div class="lzf"><button type="button" class="lzp" id="lzp" aria-label="Précédent">←</button><button type="button" class="btn btn-w" id="lzn">Suivant →</button></div>
   </div>
 
   <p class="foot" id="maj"></p>
@@ -647,17 +887,35 @@ function celebrate(){var m=me(),s={};try{s=JSON.parse(localStorage.getItem(SEEN)
   try{localStorage.setItem(SEEN,JSON.stringify({code:code,resa:m.resa,ventes:m.ventes,gagne:m.gagne||0}))}catch(x){}}
 
 T.link=link;T.bio2=T.bio;T.say='« Créateur, c’est un vrai métier. Si tu veux le prouver toi aussi, l’École AUDACE t’offre ton appel de découverte. Le lien est en bio. »';T.mentor='https://audaceschool.com/ambassadeur.html?m='+code;T.mid='« D’ailleurs, si je vis aujourd’hui des réseaux sociaux, c’est en partie grâce à l’École AUDACE. Cette semaine, ils ouvrent leurs portes en physique à Paris, et en visio dans le reste du monde. Si t’es intéressé, rejoins leur communauté gratuite sur WhatsApp. »';
-$('#klk').textContent=link.replace('https://','');$('#kpote').textContent=T.pote;$('#kbio').textContent=T.bio;$('#kst').textContent=T.story;$('#ksay').textContent=T.say;$('#kmid').textContent=T.mid;$('#kmen').textContent=T.mentor.replace('https://','');
+$('#klk').textContent=link.replace('https://','');$('#kpote').textContent=T.pote;$('#kbio').textContent=T.bio;T.story.split('\n').forEach(function(l,i){var e=$('#ks'+(i+1));if(e)e.textContent=l.replace(/^\d\.\s*/,'').replace(/\s*https?:\/\/\S+/,'')});$('#ksay').textContent=T.say;$('#kmid').textContent=T.mid;$('#kmen').textContent=T.mentor.replace('https://','');
 var OB=['Aucun souci ! Le fondateur de l’École AUDACE a lui-même commencé mineur, et pas mal d’élèves de l’école le sont aussi 💪','Tkt, t’as besoin d’aucune compétence au départ ! À l’École AUDACE, un coach t’accompagne de A à Z : ta niche, ton offre, ton contenu, tout le reste.','Je t’explique : l’École AUDACE t’apprend à développer une audience sur les réseaux (comme @bobby_sanytb ou @mayacademy06), à créer du contenu viral, et ensuite à vendre tes propres accompagnements ou produits !\n\nSi ça t’intéresse, le mieux c’est d’en parler en appel avec l’équipe, c’est offert 💪 Tu réserves ici : {L}','Je comprends totalement la question, y’a plein de trucs chelous sur les réseaux. Regarde les témoignages des élèves et les vidéos YouTube de l’école, tu pourras te faire ton propre avis 👇\n\nhttps://youtu.be/-KJYFFTFya0','Aucun souci, l’École AUDACE a plusieurs élèves en Belgique et ça marche très bien pour eux ! Tout se passe en ligne.','L’objectif de l’école, c’est de te faire atteindre 5 000 € en moins de 3 mois. Mais comme chaque projet est différent, l’approche dépend de ta situation et de tes objectifs à long terme.\n\nC’est pour ça que le mieux, c’est d’en parler directement en appel plutôt que de te donner un chiffre qui ne serait pas forcément pertinent.\n\nÇa te dirait de prendre un petit appel de découverte avec l’équipe ? C’est offert et ça n’engage à rien. C’est juste pour te présenter l’école en détail et voir si elle te correspond !\n\nT’es dispo cette semaine ? Tu réserves ici : {L}'];
 OB.forEach(function(t,i){T['o'+i]=t.replace('{L}',link);$('#ko'+i).textContent=T['o'+i]});
 $$('[data-kc]').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.kc;copy(T[k],b,function(){if(k==='pote'||k==='bio')mark(k)})})});
 var FK='aud-form',F={};try{F=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}if(F.code!==code)F={code:code,done:{}};
-function fUpd(){var n=0;$$('.md').forEach(function(m){var ok=!!F.done[m.dataset.m];m.classList.toggle('ok',ok);if(ok)n++});$('#fpb').style.width=(n/7*100)+'%';$('#fpt').textContent=n===7?'Formation terminée 🎓 Tu as tout pour faire ta 1re vente.':n+' sur 7 étapes terminées'}
-function fOpen(m){$$('.md').forEach(function(x){x.classList.toggle('open',x===m&&!m.classList.contains('open'))});if(m&&m.classList.contains('open'))setTimeout(function(){m.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+function fUpd(){var n=0,nxt=null;$$('.md').forEach(function(m){var ok=!!F.done[m.dataset.m];m.classList.toggle('ok',ok);if(ok)n++;else if(!nxt)nxt=m});
+  $$('.md').forEach(function(m){m.classList.toggle('nx',m===nxt);var bd=m.querySelector('.nxb');if(m===nxt&&!bd){bd=document.createElement('em');bd.className='nxb';bd.textContent='À faire maintenant';m.querySelector('.mt').appendChild(bd)}else if(m!==nxt&&bd)bd.remove()});
+  $('#fpb').style.width=(n/7*100)+'%';$('#fpt').textContent=n===7?'Formation terminée 🎓 Tu as tout pour faire ta 1re vente.':n+' sur 7 étapes terminées'}
+var LZ=$('#lz');document.body.appendChild(LZ);var LM=null,LI=0,LS=[];
+function lGo(i,back){if(!LM||i<0||i>=LS.length)return;LS.forEach(function(x){x.classList.remove('on','back')});LI=i;var s=LS[i];if(back)s.classList.add('back');s.classList.add('on');
+  $('#lseg').innerHTML=LS.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>'}).join('');
+  $('#lzp').disabled=i===0;var last=i===LS.length-1,n=$('#lzn'),db=LM._mb.querySelector('[data-done]');
+  n.textContent=last?db.textContent:'Suivant →';n.classList.toggle('done',last);$('#lzb').scrollTop=0}
+function fOpen(m){if(!m)return;var mb=m.querySelector('.mb')||m._mb;if(!mb)return;m._mb=mb;LM=m;$('#lzb').innerHTML='';$('#lzb').appendChild(mb);
+  LS=[].slice.call(mb.querySelectorAll('.sl'));$('#lzs').textContent='Étape '+m.dataset.m+' · '+mb.dataset.t;
+  LZ.classList.remove('hide');document.body.style.overflow='hidden';lGo(0)}
+function fClose(){if(!LM)return;LM.appendChild(LM._mb);LZ.classList.add('hide');document.body.style.overflow='';LM=null}
 $$('.mh').forEach(function(h){h.addEventListener('click',function(){fOpen(h.parentNode)})});
-$$('[data-done]').forEach(function(b){b.addEventListener('click',function(){var n=b.dataset.done;F.done[n]=true;try{localStorage.setItem(FK,JSON.stringify(F))}catch(e){}fUpd();
-  var nx=document.querySelector('.md[data-m="'+(+n+1)+'"]');if(nx){fOpen(nx)}else{$$('.md').forEach(function(x){x.classList.remove('open')});boom();toast('🎓','Formation terminée','Tu as tout pour faire ta 1re vente.')}})});
-fUpd();(function(){var first=$$('.md').filter(function(m){return !F.done[m.dataset.m]})[0];if(first)first.classList.add('open')})();
+$('#lzx').addEventListener('click',fClose);
+$('#lzp').addEventListener('click',function(){lGo(LI-1,true)});
+$('#lzn').addEventListener('click',function(){if(LI<LS.length-1)lGo(LI+1);else LM._mb.querySelector('[data-done]').click()});
+document.addEventListener('keydown',function(e){if(LZ.classList.contains('hide'))return;if(e.key==='Escape')fClose();else if(e.key==='ArrowRight')$('#lzn').click();else if(e.key==='ArrowLeft')lGo(LI-1,true)});
+(function(){var x0=null,y0=0;$('#lzb').addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  $('#lzb').addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0&&LI<LS.length-1)lGo(LI+1);else if(dx>0)lGo(LI-1,true)}},{passive:true})})();
+$$('[data-done]').forEach(function(b){b.addEventListener('click',function(){var n=b.dataset.done;F.done[n]=true;try{localStorage.setItem(FK,JSON.stringify(F))}catch(e){}fClose();fUpd();
+  var nx=document.querySelector('.md.nx');if(nx){toast('✅','Étape '+n+' validée','Prochaine étape : '+nx.querySelector('.mt b').textContent);setTimeout(function(){nx.scrollIntoView({behavior:'smooth',block:'center'})},80)}
+  else{boom();toast('🎓','Formation terminée','Tu as tout pour faire ta 1re vente.')}})});
+fUpd();
 /* Défi stories : le partenaire déclare sa story du jour (1 par jour), compteur cumulé depuis l'inscription */
 var SG=[{n:5,ic:'📣',t:'Ta story repostée sur @ecoleaudace'},{n:15,ic:'🎯',t:'Un retour perso sur ton contenu par l’équipe AUDACE'},{n:30,ic:'🧥',t:'Le sweat AUDACE, livré chez toi'}];
 var SU='https://abacus.jasoncameron.dev/',SK='story-'+code,SDK='aud-story',SN=null;
