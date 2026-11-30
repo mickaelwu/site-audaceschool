@@ -1,6 +1,7 @@
 {
- "maj": "2026-11-30T11:40+01:00",
+ "maj": "2026-11-30T13:56+01:00",
  "mois": "2026-11",
+ "regle": "500 € pour 3 600 € encaissés, au prorata des paiements vérifiés",
  "partenaires": [
   {
    "code": "CLEMENT",
@@ -9,8 +10,10 @@
    "resa_mois": 2,
    "ventes": 2,
    "ventes_mois": 2,
-   "activite": [],
-   "gagne": 1000
+   "gagne": 1000.0,
+   "gagne_mois": 1000.0,
+   "en_attente": 0.0,
+   "activite": []
   },
   {
    "code": "QUENTIN",
@@ -19,27 +22,40 @@
    "resa_mois": 2,
    "ventes": 2,
    "ventes_mois": 2,
-   "activite": [],
-   "gagne": 1000
+   "gagne": 1000.0,
+   "gagne_mois": 1000.0,
+   "en_attente": 0.0,
+   "activite": []
   },
   {
    "code": "AMAURY26",
    "prenom": "Amaury",
-   "resa": 1,
-   "resa_mois": 1,
+   "resa": 2,
+   "resa_mois": 2,
    "ventes": 1,
    "ventes_mois": 1,
+   "gagne": 463.89,
+   "gagne_mois": 463.89,
+   "en_attente": 36.11,
    "activite": [
     {
-     "d": "2026-11-25T22:54",
+     "d": "2026-11-28T16:00",
      "t": "vente"
+    },
+    {
+     "d": "2026-11-28T12:00",
+     "t": "paiement",
+     "m": 463.89
     },
     {
      "d": "2026-11-25T22:44",
      "t": "resa"
+    },
+    {
+     "d": "2026-11-19T08:40",
+     "t": "resa"
     }
-   ],
-   "gagne": 500
+   ]
   },
   {
    "code": "CHRISTI",
@@ -48,23 +64,10 @@
    "resa_mois": 1,
    "ventes": 1,
    "ventes_mois": 1,
-   "activite": [],
-   "gagne": 500
-  },
-  {
-   "code": "AMAURY",
-   "prenom": "Amaury",
-   "resa": 1,
-   "resa_mois": 1,
-   "ventes": 0,
-   "ventes_mois": 0,
-   "activite": [
-    {
-     "d": "2026-11-19T08:40",
-     "t": "resa"
-    }
-   ],
-   "gagne": 0
+   "gagne": 500.0,
+   "gagne_mois": 500.0,
+   "en_attente": 0.0,
+   "activite": []
   },
   {
    "code": "MATTEO34",
@@ -73,13 +76,15 @@
    "resa_mois": 1,
    "ventes": 0,
    "ventes_mois": 0,
+   "gagne": 0.0,
+   "gagne_mois": 0.0,
+   "en_attente": 0.0,
    "activite": [
     {
      "d": "2026-11-24T14:44",
      "t": "resa"
     }
-   ],
-   "gagne": 0
+   ]
   },
   {
    "code": "FANNY45",
@@ -88,8 +93,10 @@
    "resa_mois": 0,
    "ventes": 0,
    "ventes_mois": 0,
-   "activite": [],
-   "gagne": 0
+   "gagne": 0.0,
+   "gagne_mois": 0.0,
+   "en_attente": 0.0,
+   "activite": []
   },
   {
    "code": "JOSEPHINA54",
@@ -98,8 +105,10 @@
    "resa_mois": 0,
    "ventes": 0,
    "ventes_mois": 0,
-   "activite": [],
-   "gagne": 0
+   "gagne": 0.0,
+   "gagne_mois": 0.0,
+   "en_attente": 0.0,
+   "activite": []
   },
   {
    "code": "PAUL96",
@@ -108,8 +117,10 @@
    "resa_mois": 0,
    "ventes": 0,
    "ventes_mois": 0,
-   "activite": [],
-   "gagne": 0
+   "gagne": 0.0,
+   "gagne_mois": 0.0,
+   "en_attente": 0.0,
+   "activite": []
   },
   {
    "code": "WILLIAMS78",
@@ -118,8 +129,10 @@
    "resa_mois": 0,
    "ventes": 0,
    "ventes_mois": 0,
-   "activite": [],
-   "gagne": 0
+   "gagne": 0.0,
+   "gagne_mois": 0.0,
+   "en_attente": 0.0,
+   "activite": []
   }
  ]
 }

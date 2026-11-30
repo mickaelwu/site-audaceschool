@@ -460,7 +460,7 @@ button{font:inherit;color:inherit}
       <button class="mh" type="button"><span class="mn">7</span><span class="mt"><b>Tes questions</b><small>2 min · Argent, suivi, cas particuliers</small></span><span class="tog">›</span></button>
       <div class="mb">
     <div class="kt"><p class="q">Mon contact me dit qu’il n’y a plus de date libre</p><p class="h" style="margin:0">C’est normal. Quand la personne indique qu’elle n’a aucun budget, l’agenda lui affiche qu’il n’y a plus de date libre. Ce n’est pas un bug, et ce n’est pas contre toi.</p></div>
-    <div class="kt"><p class="q">Comment je suis payé ?</p><p class="h" style="margin:0">500 € par personne qui rejoint l’école, au rythme où elle paie (en 3 fois : environ 167 € à chaque paiement), sur facture. Il te faut une micro-entreprise : elle se crée en ligne, gratuitement. Sans, ton argent t’attend jusqu’à ce que tu en aies une.</p></div>
+    <div class="kt"><p class="q">Comment je suis payé ?</p><p class="h" style="margin:0">500 € pour une personne qui rejoint l’école et paie ses 3 600 €. Tu touches au rythme où elle paie, sur l’argent vraiment encaissé : si elle a payé 900 €, tu touches 125 €. Payé sur facture. Il te faut une micro-entreprise : elle se crée en ligne, gratuitement. Sans, ton argent t’attend jusqu’à ce que tu en aies une.</p></div>
     <div class="kt"><p class="q">Parler d’AUDACE dans ma vidéo, ça va diluer mon message ?</p><p class="h" style="margin:0">Non. Ça attire juste en plus les gens intéressés par la création de contenu. Ceux qui viennent pour ton sujet de base restent là pour ton sujet. Et ta réputation ne bouge pas : l’école accompagne très bien ses élèves et a une très bonne image sur les réseaux.</p></div>
     <div class="kt"><p class="q">Je ne suis pas élève, je ne peux pas dire « ça m’a aidé »</p><p class="h" style="margin:0">Ne dis jamais que tu es élève si ce n’est pas vrai. Parle en témoin : « Je ne suis pas élève, mais je suis l’École AUDACE depuis longtemps et j’ai vu ce que font leurs élèves. » Puis montre un vrai résultat d’élève. C’est le format « Ton avis honnête » de l’étape 4.</p></div>
     <div class="kt"><p class="q">Mon entreprise est à l’étranger, je n’ai pas de SIRET</p><p class="h" style="margin:0">Pas de souci. Dans le formulaire, coche « pas encore », puis envoie les infos de ton entreprise à Mickaël en privé.</p></div>
@@ -487,7 +487,9 @@ button{font:inherit;color:inherit}
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var KEY='aud-ambassadeur',QK='aud-qw',SEEN='aud-seen';
 var f=function(n){return n.toLocaleString('fr-FR').replace(/ | | /g,' ')};
-var gain=function(n){return n>0?500*n:0};
+var f2=function(n){n=Math.round((+n||0)*100)/100;return n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).replace(/ | | /g,' ')};
+/* gains = 500 € pour 3 600 € encaissés, calculés à partir des paiements vérifiés (jamais à partir du nombre de ventes) */
+var G=function(p,kv){return kv==='ventes_mois'?(p.gagne_mois||0):(p.gagne||0)};
 var prenom=function(c){var p=c.replace(/\d+$/,'');return p?p.charAt(0)+p.slice(1).toLowerCase():c};
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 
@@ -554,13 +556,13 @@ var PAL=[
 ];
 
 var DATA=null,ME=null,P='mois',shown=-1;
-function me(){return ME||{code:code,prenom:nm,resa:0,resa_mois:0,ventes:0,ventes_mois:0,activite:[]}}
+function me(){return ME||{code:code,prenom:nm,resa:0,resa_mois:0,ventes:0,ventes_mois:0,gagne:0,gagne_mois:0,en_attente:0,activite:[]}}
 function render(){
   var m=me(),v=m.ventes;
   var st=v>=10?'Mentor AUDACE':v>=5?'Partenaire confirmé':'Partenaire stratégique';
   $('#statut').textContent=st;$('#cst').textContent=st;
-  var g=gain(v);if(g!==shown){countUp(g,shown<0?0:shown);shown=g}
-  $('#sub').textContent=v===0?'Ta 1re vente = 500 € pour toi':'+500 € pour chaque personne qui rejoint l’école';
+  var g=m.gagne||0;if(g!==shown){countUp(g,shown<0?0:shown);shown=g}
+  $('#sub').textContent=v===0?'Ta 1re vente = 500 € pour toi':(m.en_attente>0?'+ '+f2(m.en_attente)+' € en attente : ils arrivent au fil des paiements de tes élèves':'+500 € pour chaque personne qui rejoint l’école');
   $('#kres').textContent=m.resa;$('#kven').textContent=v;
   $('#qw').classList.toggle('hide',m.resa>0||v>0);
   var nx=null,prev=0;for(var i=0;i<PAL.length;i++){if(v<PAL[i].n){nx=PAL[i];break}prev=PAL[i].n}
@@ -582,9 +584,9 @@ function clics(){var u='https://abacus.jasoncameron.dev/get/audaceschool/clic-'+
 clics();setInterval(clics,60000);
 function activity(m){var box=$('#act'),A=m.activite||[];box.innerHTML='';
   if(!A.length){box.innerHTML='<div class="empty"><div class="e">📭</div><b>Rien pour l’instant</b><p>Chaque réservation et chaque vente faites avec ton lien s’afficheront ici.</p></div>';return}
-  A.slice(0,12).forEach(function(e){var d=new Date(e.d.length===16?e.d+':00Z':e.d);var v=e.t==='vente';
-    var el=document.createElement('div');el.className='tx'+(v?' v':'');
-    el.innerHTML='<div class="ic">'+(v?'💸':'📅')+'</div><div class="m"><b>'+(v?'Nouvel élève inscrit':'Appel réservé')+'</b><small>'+fmtD(d)+'</small></div><div class="a">'+(v?'+500 €':'')+'<small>'+(v?'Vente':'Appel à venir')+'</small></div>';
+  A.slice(0,12).forEach(function(e){var d=new Date(e.d.length===16?e.d+':00Z':e.d);var v=e.t==='vente',pa=e.t==='paiement';
+    var el=document.createElement('div');el.className='tx'+(v||pa?' v':'');
+    el.innerHTML='<div class="ic">'+(pa?'💸':v?'🎓':'📅')+'</div><div class="m"><b>'+(pa?'Paiement reçu de ton élève':v?'Nouvel élève inscrit':'Appel réservé')+'</b><small>'+fmtD(d)+'</small></div><div class="a">'+(pa?'+'+f2(e.m)+' €':'')+'<small>'+(pa?'Pour toi':v?'Vente':'Appel à venir')+'</small></div>';
     box.appendChild(el)})}
 function fmtD(d){if(isNaN(d))return '';var t=new Date(),y=new Date(t.getTime()-864e5);
   var h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
@@ -592,9 +594,9 @@ function fmtD(d){if(isNaN(d))return '';var t=new Date(),y=new Date(t.getTime()-8
   return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+', '+h}
 function ago(d){var m=Math.round((Date.now()-d)/6e4);return m<60?'il y a '+Math.max(1,m)+' min':m<1440?'il y a '+Math.round(m/60)+' h':'il y a '+Math.round(m/1440)+' j'}
 function hype(){var L=(DATA&&DATA.partenaires)||[],items=[],tot=0,totAll=0;
-  L.forEach(function(p){tot+=gain(p.ventes_mois);totAll+=gain(p.ventes);
-    (p.activite||[]).slice(0,3).forEach(function(e){var d=new Date(e.d.length===16?e.d+':00Z':e.d);items.push({d:+d,t:e.t==='vente'?'💸 '+p.prenom+' vient de faire une vente · +500 € · '+ago(d):'📅 '+p.prenom+' a décroché un appel réservé · '+ago(d)})});
-    if(p.ventes>0&&!(p.activite||[]).length)items.push({d:0,t:'🔥 '+p.prenom+' a déjà gagné '+f(gain(p.ventes))+' €'})});
+  L.forEach(function(p){tot+=p.gagne_mois||0;totAll+=p.gagne||0;
+    (p.activite||[]).filter(function(e){return e.t!=='paiement'}).slice(0,3).forEach(function(e){var d=new Date(e.d.length===16?e.d+':00Z':e.d);items.push({d:+d,t:e.t==='vente'?'💸 '+p.prenom+' vient de faire une vente · '+ago(d):'📅 '+p.prenom+' a décroché un appel réservé · '+ago(d)})});
+    if(p.gagne>0&&!(p.activite||[]).length)items.push({d:0,t:'🔥 '+p.prenom+' a déjà gagné '+f2(p.gagne)+' €'})});
   items.sort(function(a,b){return b.d-a.d});
   if(!items.length)items=[{t:'🏁 Le classement de '+MOIS[now.getMonth()]+' est ouvert. La 1re réservation prend la tête.'}];
   items.push({t:'💰 500 € pour chaque personne qui rejoint l’école grâce à toi'});
@@ -608,7 +610,7 @@ function podium(L,kv){var pd=$('#pod');pd.innerHTML='';var t=L.filter(function(p
   pd.classList.remove('hide');var order=[t[1],t[0],t[2]],hs=[70,100,48],cls=['p2','p1','p3'],num=[2,1,3];
   order.forEach(function(p,i){var d=document.createElement('div');if(!p){pd.appendChild(d);return}
     d.className='pd '+cls[i]+(p.code===code?' me':'');var n=p.code===code?nm:p.prenom;
-    d.innerHTML='<div class="ava">'+esc(n.charAt(0).toUpperCase())+'</div><div class="n">'+esc(n)+'</div><div class="g">'+f(gain(p[kv]))+' €</div><div class="st">'+num[i]+'</div>';
+    d.innerHTML='<div class="ava">'+esc(n.charAt(0).toUpperCase())+'</div><div class="n">'+esc(n)+'</div><div class="g">'+f2(G(p,kv))+' €</div><div class="st">'+num[i]+'</div>';
     pd.appendChild(d);setTimeout(function(){d.querySelector('.st').style.height=hs[i]+'px'},150)});return t.length}
 function board(){
   var L=(DATA&&DATA.partenaires||[]).slice();if(!L.some(function(p){return p.code===code}))L.push(me());
@@ -627,9 +629,9 @@ function board(){
 function row(p,r,kv,kr){var d=document.createElement('div');d.className='lr'+(p.code===code?' me':'');
   d.innerHTML='<span class="rk">'+(r===1?'🥇':r===2?'🥈':r===3?'🥉':r)+'</span><span class="nm"></span><span class="sc"></span>';
   d.querySelector('.nm').innerHTML=esc(p.code===code?nm+' (toi)':p.prenom)+'<small>'+p[kv]+(p[kv]>1?' ventes':' vente')+'</small>';
-  d.querySelector('.sc').innerHTML=f(gain(p[kv]))+' €<small>gagnés</small>';return d}
+  d.querySelector('.sc').innerHTML=f2(G(p,kv))+' €<small>gagnés</small>';return d}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function countUp(to,from){var el=$('#amt'),t0=null,d=1100;function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d);k=1-Math.pow(1-k,3);var v=Math.round(from+(to-from)*k);el.innerHTML=f(v)+'<small>,00 €</small>';if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+function countUp(to,from){var el=$('#amt'),t0=null,d=1100;function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d);k=1-Math.pow(1-k,3);var v=Math.round((from+(to-from)*k)*100),e=Math.floor(v/100),c=v%100;el.innerHTML=f(e)+'<small>,'+(c<10?'0':'')+c+' €</small>';if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
 $$('.tabs button').forEach(function(b){b.addEventListener('click',function(){$$('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');P=b.dataset.p;board()})});
 $('#out').addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem(KEY)}catch(x){}location.href='partenaire.html'});
 
@@ -639,10 +641,11 @@ function boom(){try{var c=document.createElement('div');c.className='confetti';v
   document.body.appendChild(c);setTimeout(function(){c.remove()},3600)}catch(x){}}
 
 function celebrate(){var m=me(),s={};try{s=JSON.parse(localStorage.getItem(SEEN)||'{}')||{}}catch(x){}
-  if(s.code===code){var dv=m.ventes-s.ventes,dr=m.resa-s.resa;
-    if(dv>0){boom();toast('💸','+'+f(500*dv)+' € pour toi',dv>1?dv+' nouvelles personnes ont rejoint l’école grâce à toi':'Une nouvelle personne a rejoint l’école grâce à toi')}
+  if(s.code===code){var dv=m.ventes-s.ventes,dr=m.resa-s.resa,dg=Math.round(((m.gagne||0)-(s.gagne||0))*100)/100;
+    if(dg>0){boom();toast('💸','+'+f2(dg)+' € pour toi','Ton élève a payé : ta prime suit ses paiements')}
+    else if(dv>0){boom();toast('🎓',dv>1?dv+' nouvelles ventes':'Nouvelle vente','Tes 500 € arrivent au fil des paiements de ton élève')}
     else if(dr>0){boom();toast('📅',dr>1?dr+' nouveaux appels réservés':'Nouvel appel réservé',m.resa===1?'Défi 7 jours réussi 🏆':'Avec ton lien. Le closer s’occupe du reste.')}}
-  try{localStorage.setItem(SEEN,JSON.stringify({code:code,resa:m.resa,ventes:m.ventes}))}catch(x){}}
+  try{localStorage.setItem(SEEN,JSON.stringify({code:code,resa:m.resa,ventes:m.ventes,gagne:m.gagne||0}))}catch(x){}}
 
 T.link=link;T.bio2=T.bio;T.say='« Créateur, c’est un vrai métier. Si tu veux le prouver toi aussi, l’École AUDACE t’offre ton appel de découverte. Le lien est en bio. »';T.mentor='https://audaceschool.com/ambassadeur.html?m='+code;T.mid='« D’ailleurs, si je vis aujourd’hui des réseaux sociaux, c’est en partie grâce à l’École AUDACE. Cette semaine, ils ouvrent leurs portes en physique à Paris, et en visio dans le reste du monde. Si t’es intéressé, rejoins leur communauté gratuite sur WhatsApp. »';
 $('#klk').textContent=link.replace('https://','');$('#kpote').textContent=T.pote;$('#kbio').textContent=T.bio;$('#kst').textContent=T.story;$('#ksay').textContent=T.say;$('#kmid').textContent=T.mid;$('#kmen').textContent=T.mentor.replace('https://','');
