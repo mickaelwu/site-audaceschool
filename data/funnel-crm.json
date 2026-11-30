@@ -9,7 +9,9 @@
   "yt-clipping",
   "clipping-vertical-lucas",
   "insta-groupe-prive",
-  "gabriel"
+  "gabriel",
+  "setter-clement",
+  "setter-quentin"
  ],
  "periods": {
   "2026-11": {
@@ -68,6 +70,20 @@
     "held": 0,
     "won": 0,
     "cash": 0
+   },
+   "setter-clement": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "setter-quentin": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
    }
   },
   "total": {
@@ -121,6 +137,20 @@
     "cash": 0
    },
    "gabriel": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "setter-clement": {
+    "leads": 0,
+    "booked": 0,
+    "held": 0,
+    "won": 0,
+    "cash": 0
+   },
+   "setter-quentin": {
     "leads": 0,
     "booked": 0,
     "held": 0,

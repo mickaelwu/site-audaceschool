@@ -11,6 +11,7 @@
     if(s)ls('src30',JSON.stringify({c:s,t:Date.now()}));
     var a=(q.get('a')||'').replace(/[^A-Za-z0-9-]/g,'');
     try{var o=JSON.parse(ls('amb30')||'null');if(o&&o.c&&Date.now()-o.t<W)a=a||o.c}catch(e){}
+    if(/^setter-/.test(s))return s;
     if(a)return 'partenaire';
     if(s)return s;
     try{var r=JSON.parse(ls('src30')||'null');if(r&&r.c&&Date.now()-r.t<W)return r.c}catch(e){}
