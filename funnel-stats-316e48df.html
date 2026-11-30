@@ -69,6 +69,12 @@ tr.sep td{background:none;padding:10px 0 2px;font-size:12px;text-transform:upper
   <div class="kpis" id="kpis"></div>
 
   <div class="card">
+    <h2>Qui regarde le plus la VSL ?</h2>
+    <p class="h">Par lien. « Temps moyen » = ce que regarde en moyenne une personne qui lance la vidéo (VSL de 23 min). Les sources sans visiteur sont masquées.</p>
+    <table id="wtb"></table>
+  </div>
+
+  <div class="card">
     <h2 id="fh">Le funnel</h2>
     <p class="h">Chaque étape en % des visiteurs de la source.</p>
     <div class="bars" id="bars"></div>
@@ -98,8 +104,8 @@ tr.sep td{background:none;padding:10px 0 2px;font-size:12px;text-transform:upper
 <script>
 (function(){
 var NS='https://abacus.jasoncameron.dev/get/audaceschool/';
-var BASE=['direct','partenaire','yt-unfiltered','yt-ecole-audace','insta-groupe-prive','yt-clipping','clipping-vertical-lucas','gabriel','setter-clement','setter-quentin'];
-var NAMES={'setter-clement':'Setter Clément','setter-quentin':'Setter Quentin','gabriel':'Gabriel','clipping-vertical-lucas':'Clipping vertical — Lucas Clipping','direct':'Direct (sans lien)','insta-groupe-prive':'Instagram — groupe privé','partenaire':'Partenaires stratégiques','yt-unfiltered':'YouTube Micka Unfiltered','yt-ecole-audace':'YouTube École AUDACE','yt-clipping':'Clipping YouTube'};
+var BASE=['direct','partenaire','tiktok','insta','ads-meta','ads-tiktok','ads-youtube','yt-unfiltered','yt-ecole-audace','insta-groupe-prive','yt-clipping','clipping-vertical-lucas','gabriel','setter-clement','setter-quentin'];
+var NAMES={'tiktok':'TikTok (organique)','insta':'Instagram (organique)','ads-meta':'Pub Meta (Insta/Facebook)','ads-tiktok':'Pub TikTok','ads-youtube':'Pub YouTube','setter-clement':'Setter Clément','setter-quentin':'Setter Quentin','gabriel':'Gabriel','clipping-vertical-lucas':'Clipping vertical — Lucas Clipping','direct':'Direct (sans lien)','insta-groupe-prive':'Instagram — groupe privé','partenaire':'Partenaires stratégiques','yt-unfiltered':'YouTube Micka Unfiltered','yt-ecole-audace':'YouTube École AUDACE','yt-clipping':'Clipping YouTube'};
 var STEPS=[['visite','Visiteurs'],['lecture','Lancent la VSL'],['min1','Regardent 1 min'],['min2','Regardent 2 min'],['min5','Regardent 5 min'],['min10','Regardent 10 min'],['moitie','Regardent la moitié'],['min15','Regardent 15 min'],['min20','Regardent 20 min'],['fin','Regardent jusqu’au bout'],['agenda','Cliquent dans l’agenda'],['reservation','Réservent (site)']];
 var WB=[['b0','Moins d’1 min',.5],['b1','1 à 3 min',2],['b3','3 à 5 min',4],['b5','5 à 10 min',7.5],['b10','10 à 15 min',12.5],['b15','15 à 20 min',17.5],['b20','20 min et plus',22]];
 var CRMS=[['leads','Leads (formulaire iClosed)'],['booked','Appels réservés (CRM)'],['held','Appels tenus'],['won','Ventes'],['cash','Cash encaissé']];
@@ -145,6 +151,20 @@ function draw(S,D,crm,P){
   document.getElementById('fh').textContent='Le funnel — '+(f==='*'?'toutes les sources':nm(f));
   var K=document.getElementById('kpis');K.innerHTML='';
   [['Visiteurs',fmt(row.visite)],['Regardent 5 min',pc(row.min5,row.visite)],['Réservent',pc(row.reservation,row.visite)],['Ventes',fmt(row.won)],['Réservation → vente',pc(row.won,row.booked)],['Cash encaissé',eur(row.cash),1]].forEach(function(x){var k=el('div','k'+(x[2]?' red':''));k.appendChild(el('b',null,x[1]));k.appendChild(el('span',null,x[0]));K.appendChild(k)});
+  var WTB=document.getElementById('wtb');WTB.innerHTML='';
+  var hd=el('tr');['Source','Visiteurs','Lancent la VSL','Temps moyen regardé','Regardent 5 min','Jusqu’au bout','Réservent'].forEach(function(x){hd.appendChild(el('th',null,x))});WTB.appendChild(hd);
+  function avg(o){var l=o.lecture||0;if(!l)return null;var c=[l,o.min1||0,o.min2||0,o.min5||0,o.min10||0,o.min15||0,o.min20||0,0],mid=[.5,1.5,3.5,7.5,12.5,17.5,21.5],t=0;for(var i=0;i<7;i++){t+=Math.max(0,c[i]-c[i+1])*mid[i]}return t/l}
+  function mm(x){if(x==null)return '—';var m=Math.floor(x),s=Math.round((x-m)*60);if(s===60){m++;s=0}return m+' min '+('0'+s).slice(-2)}
+  var rows=S.filter(function(s){return D[s].visite}).map(function(s){return [s,avg(D[s])]});
+  rows.sort(function(a,b){return (b[1]||0)-(a[1]||0)});
+  var all={};['visite','lecture','min1','min2','min5','min10','min15','min20','fin','reservation'].forEach(function(k){all[k]=sum(S,D,k)||0});
+  rows.concat([['*',avg(all)]]).forEach(function(r){var o=r[0]==='*'?all:D[r[0]],tr=el('tr',r[0]==='*'?'crm':null);tr.appendChild(el('td',null,r[0]==='*'?'Toutes les sources':nm(r[0])));
+    tr.appendChild(el('td',null,fmt(o.visite)));
+    var c=el('td',null,fmt(o.lecture)+' ');c.appendChild(el('small',null,pc(o.lecture,o.visite)));tr.appendChild(c);
+    tr.appendChild(el('td',null,mm(r[1])));
+    [['min5','lecture'],['fin','lecture'],['reservation','visite']].forEach(function(k){var td=el('td',null,fmt(o[k[0]])+' ');td.appendChild(el('small',null,pc(o[k[0]],o[k[1]])));tr.appendChild(td)});
+    WTB.appendChild(tr)});
+  if(!rows.length){var tr=el('tr'),td=el('td',null,'Pas encore de visiteurs sur cette période.');td.colSpan=7;tr.appendChild(td);WTB.appendChild(tr)}
   var B=document.getElementById('bars');B.innerHTML='';var top=row.visite||0;
   STEPS.concat(CRMS.slice(0,4)).forEach(function(k){var v=row[k[0]],b=el('div','bar');b.appendChild(el('span',null,k[1]));var t=el('div','t'),i=el('i');i.style.width=(top&&v?Math.min(100,v/top*100):0)+'%';t.appendChild(i);b.appendChild(t);var e=el('em',null,fmt(v)+' ');e.appendChild(el('small',null,k[0]==='visite'?'':pc(v,top)));b.appendChild(e);B.appendChild(b)});
   var T=document.getElementById('tb');T.innerHTML='';var h=el('tr');h.appendChild(el('th',null,'Étape'));S.forEach(function(s){h.appendChild(el('th',null,nm(s)))});h.appendChild(el('th',null,'Total'));T.appendChild(h);
