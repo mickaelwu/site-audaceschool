@@ -15,7 +15,23 @@
     if(a)return 'partenaire';
     if(s)return s;
     try{var r=JSON.parse(ls('src30')||'null');if(r&&r.c&&Date.now()-r.t<W)return r.c}catch(e){}
+    var g=auto(q);if(g){ls('src30',JSON.stringify({c:g,t:Date.now()}));return g}
     return 'direct';
+  }
+  /* Sans lien tracké : on devine la source (app d'où vient la personne, ou identifiant de clic des pubs) */
+  function auto(q){
+    var u=navigator.userAgent||'',r=document.referrer||'';
+    if(q.get('ttclid'))return 'ads-tiktok';
+    if(q.get('gclid')||q.get('gbraid')||q.get('wbraid'))return 'ads-google';
+    if(/musical_ly|BytedanceWebview|TikTok/i.test(u)||/tiktok\.com/.test(r))return 'tiktok';
+    if(/Instagram/i.test(u)||/instagram\.com/.test(r))return 'insta';
+    if(/FBAN|FBAV|FB_IAB/.test(u)||/facebook\.com/.test(r))return 'facebook';
+    if(/youtube\.com|youtu\.be/.test(r))return 'youtube';
+    if(/snapchat/i.test(u)||/snapchat\.com/.test(r))return 'snapchat';
+    if(/linkedin/i.test(u+r))return 'linkedin';
+    if(/(^|\.)(x|twitter)\.com|t\.co\//.test(r))return 'x';
+    if(/google\./.test(r))return 'google';
+    return '';
   }
   var S=src();
   function hit(step){
