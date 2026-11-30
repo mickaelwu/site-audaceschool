@@ -257,7 +257,7 @@ am=((function(){try{var o=JSON.parse(localStorage.getItem('amb30')||'null');if(o
 const ICAMB={AMAURY:'https://app.iclosed.io/e/mickaelwu/cours-d-essai-audace-ambassadeur-amaury'};
 let sr='';try{const W=18144e5,q=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);if(q)localStorage.setItem('src30',JSON.stringify({c:q,t:Date.now()}));const o=JSON.parse(localStorage.getItem('src30')||'null');sr=q||(o&&o.c&&Date.now()-o.t<W?o.c:'');
 if(q){const d=new Date().toISOString().slice(0,10),k='aud-src-'+q;if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);const u='https://abacus.jasoncameron.dev/hit/audaceschool/src-'+q;fetch(u,{keepalive:true}).catch(()=>{});fetch(u+'-'+d.slice(0,7),{keepalive:true}).catch(()=>{})}}}catch(x){}
-const url=(am?(ICAMB[am]||'https://app.iclosed.io/e/mickaelwu/cours-d-essai-audace-ambassadeurs')+'?utm_source=ambassadeur&utm_campaign='+encodeURIComponent(am)+'&':'https://app.iclosed.io/e/mickaelwu/appel-de-d-couverte-audace?'+(sr?'utm_source='+encodeURIComponent(sr)+'&':''))+'utm_content=lp-vsl-badis';
+const url=(am?(ICAMB[am]||'https://app.iclosed.io/e/mickaelwu/cours-d-essai-audace-ambassadeurs')+'?utm_source=ambassadeur&utm_campaign='+encodeURIComponent(am)+'&':'https://app.iclosed.io/e/mickaelwu/appel-de-d-couverte-audace?'+(sr?'utm_source='+encodeURIComponent(sr)+'&utm_medium='+encodeURIComponent(sr)+'&':''))+'utm_content=lp-vsl-badis';
 const w=document.getElementById('icw');w.className='iclosed-widget';w.setAttribute('data-url',url);document.getElementById('fbl').href=url;
 const sc=document.createElement('script');sc.src='https://app.iclosed.io/assets/widget.js';sc.async=true;document.body.appendChild(sc);
 setTimeout(()=>{if(!w.querySelector('iframe')){w.style.display='none';document.getElementById('fb').style.display='block'}},8000);
@@ -265,6 +265,7 @@ setTimeout(()=>{if(!w.querySelector('iframe')){w.style.display='none';document.g
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0d583caaa75407789e852c1c6aaa9c5"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="clics.js" defer></script>
+<script src="funnel.js" defer></script>
 <script src="js/hls.light.min.js"></script>
 <script>
 (function(){var v=document.getElementById('vsl'),src='media/vsl-v4/index.m3u8';
