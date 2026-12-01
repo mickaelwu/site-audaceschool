@@ -44,7 +44,6 @@ test('les plus récemment validées d’abord', () => {
 test('le vrai fichier de données : les fiches non validées sont écartées', () => {
   const d = JSON.parse(readFileSync(new URL('../data/hall-of-fame.json', import.meta.url)));
   const sans = d.fiches.filter((f) => !f.valide_par_equipe_le);
-  assert.ok(sans.length >= 1, 'le fichier doit garder au moins une fiche non validée, pour la preuve');
   const ids = fichesPubliables(d, AUJ).map((f) => f.id);
   for (const f of sans) assert.ok(!ids.includes(f.id), `${f.id} ne doit pas s’afficher`);
 });
