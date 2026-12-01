@@ -1,10 +1,4 @@
 {
-  "_regle": "Fichier PUBLIC (site et GitHub). Une vraie fiche n'entre ici qu'avec l'accord écrit de l'élève (image + chiffres). Elle ne s'affiche que si valide_par_equipe_le est une date AAAA-MM-JJ passée ou du jour. exemple: true = fiche fictive, marquée « Exemple » sur la page : à retirer avant la mise en ligne.",
-  "fiches": [
-    { "id": "exemple-a", "exemple": true, "prenom": "Élève A", "metier": "Montage vidéo", "resultat": "1 000 € / mois", "texte": "Premier client trouvé pendant la formation, puis deux autres par recommandation.", "delai": "en 3 mois", "valide_par_equipe_le": "2026-11-28" },
-    { "id": "exemple-b", "exemple": true, "prenom": "Élève B", "metier": "Business en ligne", "resultat": "Première vente", "texte": "Une offre simple, testée en une semaine, vendue dès le premier appel.", "delai": "en 10 jours", "valide_par_equipe_le": "2026-11-25" },
-    { "id": "exemple-c", "exemple": true, "prenom": "Élève C", "metier": "Contenu viral", "resultat": "100 000 vues", "texte": "Une vidéo par jour pendant un mois, avec les retours du coach à chaque fois.", "delai": "en 1 mois", "valide_par_equipe_le": "2026-11-20" },
-    { "id": "exemple-d", "exemple": true, "prenom": "Élève D", "metier": "IA", "resultat": "2 000 € signés", "texte": "Un premier projet d'automatisation livré pour un commerce de quartier.", "delai": "en 2 mois", "valide_par_equipe_le": "2026-11-18" },
-    { "id": "exemple-non-valide", "exemple": true, "prenom": "Élève E (non validé)", "metier": "Montage vidéo", "resultat": "NE DOIT PAS APPARAÎTRE", "texte": "Fiche sans validation de l'équipe : elle reste cachée.", "delai": "", "valide_par_equipe_le": null }
-  ]
+  "_regle": "Fichier PUBLIC (site et GitHub). Une vraie fiche n'entre ici qu'avec l'accord écrit de l'élève (image + chiffres). Elle ne s'affiche que si valide_par_equipe_le est une date AAAA-MM-JJ passée ou du jour.",
+  "fiches": []
 }
