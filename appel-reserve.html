@@ -178,6 +178,12 @@ try{
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0d583caaa75407789e852c1c6aaa9c5"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Numéro WhatsApp du setter selon le lien d'origine (Quentin, Christi), sinon le numéro par défaut */
+(function(){var N={'setter-quentin':'33652165064','setter-christi':'33695966684'},q=new URLSearchParams(location.search),s=(q.get('utm_medium')||q.get('utm_source')||q.get('src')||'').toLowerCase();
+if(!N[s]){try{var r=JSON.parse(localStorage.getItem('src30')||'null');if(r&&r.c&&Date.now()-r.t<18144e5)s=r.c}catch(e){}}
+if(N[s])document.querySelectorAll('a.wa').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+N[s])})})();
+</script>
 <script src="funnel.js" defer></script>
 </body>
 </html>
