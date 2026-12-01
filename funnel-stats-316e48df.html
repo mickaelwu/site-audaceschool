@@ -130,9 +130,12 @@ function run(){
     CRM=crm;var S=srcs(crm),cur=foc.value;
     foc.innerHTML='';var a=el('option',null,'Toutes les sources');a.value='*';foc.appendChild(a);
     S.forEach(function(s){var o=el('option',null,nm(s));o.value=s;foc.appendChild(o)});foc.value=cur&&(cur==='*'||S.indexOf(cur)>=0)?cur:'*';
+    var MS=[];(function(){var d=new Date(2026,10,1),n=new Date();while(d<=n){MS.push(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2));d=new Date(d.getFullYear(),d.getMonth()+1,1)}})();
+    /* « Depuis le début » = somme des compteurs mensuels (les compteurs globaux ne sont plus fiables) */
+    function gp(k){if(P!=='total')return get(k+'-'+P);return Promise.all(MS.map(function(m){return get(k+'-'+m)})).then(function(a){var t=0,ok=false;a.forEach(function(v){if(v!=null){t+=v;ok=true}});return ok?t:null})}
     var suf=(P==='total'?'':'-'+P),ALL=STEPS.concat(WB.map(function(w){return ['resawt-'+w[0]]}));
-    var jobs=Promise.all(S.map(function(s){return get('f-visite-'+s+suf).then(function(v){return [s,v]})})).then(function(vis){
-      var out=[],more=[];vis.forEach(function(x){out.push([x[0],'visite',x[1]]);if(x[1]===0){ALL.forEach(function(st){if(st[0]!=='visite')out.push([x[0],st[0],0])})}else{ALL.forEach(function(st){if(st[0]!=='visite')more.push(get('f-'+st[0]+'-'+x[0]+suf).then(function(v){return [x[0],st[0],v]}))})}});
+    var jobs=Promise.all(S.map(function(s){return gp('f-visite-'+s).then(function(v){return [s,v]})})).then(function(vis){
+      var out=[],more=[];vis.forEach(function(x){out.push([x[0],'visite',x[1]]);if(x[1]===0){ALL.forEach(function(st){if(st[0]!=='visite')out.push([x[0],st[0],0])})}else{ALL.forEach(function(st){if(st[0]!=='visite')more.push(gp('f-'+st[0]+'-'+x[0]).then(function(v){return [x[0],st[0],v]}))})}});
       return Promise.all(more).then(function(m){return out.concat(m)})});
     return jobs.then(function(res){
       var D={};S.forEach(function(s){D[s]={}});res.forEach(function(r){D[r[0]][r[1]]=r[2]});
