@@ -105,6 +105,9 @@ for m in man:
         p["ventes_mois"] += n
         p["resa_mois"] += n
         p["gagne_mois"] += g
+    if m.get("date"):
+        for _ in range(n):
+            p["activite"].append({"d": m["date"], "t": "vente"})
 
 for p in P.values():
     for k in ("gagne", "gagne_mois", "en_attente"):

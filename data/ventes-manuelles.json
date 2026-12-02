@@ -1,8 +1,34 @@
 {
- "_info": "Ventes faites avant le suivi automatique (ajoutées à la main sur demande de Mickaël, 19 nov. 2026). gagne_valide = prime validée par Mickaël (obligatoire). Toute nouvelle vente passe par le CRM + paiements vérifiés, jamais par ce fichier.",
+ "_info": "Ventes ajoutées à la main sur demande de Mickaël (19 nov. 2026, puis 2 déc. 2026). gagne_valide = prime validée par Mickaël (obligatoire). Par défaut, une nouvelle vente passe par le CRM + paiements vérifiés ; ce fichier sert seulement quand Mickaël valide lui-même une vente.",
  "partenaires": [
-  {"code": "CLEMENT", "prenom": "Clément Z.", "ventes": 2, "mois": "2026-11", "gagne_valide": 1000},
-  {"code": "QUENTIN", "prenom": "Quentin", "ventes": 2, "mois": "2026-11", "gagne_valide": 1000},
-  {"code": "CHRISTI", "prenom": "Christi", "ventes": 1, "mois": "2026-11", "gagne_valide": 500}
+  {
+   "code": "CLEMENT",
+   "prenom": "Clément Z.",
+   "ventes": 2,
+   "mois": "2026-11",
+   "gagne_valide": 1000
+  },
+  {
+   "code": "QUENTIN",
+   "prenom": "Quentin",
+   "ventes": 2,
+   "mois": "2026-11",
+   "gagne_valide": 1000
+  },
+  {
+   "code": "CHRISTI",
+   "prenom": "Christi",
+   "ventes": 1,
+   "mois": "2026-11",
+   "gagne_valide": 500
+  },
+  {
+   "code": "CLEMENT",
+   "prenom": "Clément Z.",
+   "ventes": 2,
+   "mois": "2026-12",
+   "date": "2026-12-02T17:50",
+   "gagne_valide": 1000
+  }
  ]
 }

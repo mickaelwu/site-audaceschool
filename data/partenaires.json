@@ -1,19 +1,28 @@
 {
- "maj": "2026-12-02T12:40+01:00",
+ "maj": "2026-12-02T17:52+01:00",
  "mois": "2026-12",
  "regle": "500 € pour 3 600 € encaissés, au prorata des paiements vérifiés",
  "partenaires": [
   {
    "code": "CLEMENT",
    "prenom": "Clément Z.",
-   "resa": 2,
-   "resa_mois": 0,
-   "ventes": 2,
-   "ventes_mois": 0,
-   "gagne": 1000.0,
-   "gagne_mois": 0.0,
+   "resa": 4,
+   "resa_mois": 2,
+   "ventes": 4,
+   "ventes_mois": 2,
+   "gagne": 2000.0,
+   "gagne_mois": 1000.0,
    "en_attente": 0.0,
-   "activite": []
+   "activite": [
+    {
+     "d": "2026-12-02T17:50",
+     "t": "vente"
+    },
+    {
+     "d": "2026-12-02T17:50",
+     "t": "vente"
+    }
+   ]
   },
   {
    "code": "QUENTIN",
