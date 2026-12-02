@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Liens sponso — École AUDACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--b:#67061B;--bd:#4A0414;--ink:#1E1012;--cream:#FBF7F2;--sand:#F3EBE4;--rose:#F6CCD5;--mut:#6B5558;--ok:#1F7A4D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Instrument Sans','Inter',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
+.top{background:var(--b);color:#fff;padding:34px 22px 30px}
+.wrap{max-width:560px;margin:0 auto}
+.logo{display:inline-flex;flex-direction:column;align-items:center;margin-bottom:22px}
+.logo b{font-family:'Instrument Sans',sans-serif;font-size:24px;letter-spacing:.03em}
+.logo small{font-size:8px;font-weight:800;letter-spacing:.36em;margin-top:3px}
+.top h1{font-size:clamp(32px,8vw,46px)}
+.top p{margin:10px 0 0;color:var(--rose);font-weight:500}
+main{padding:24px 22px 60px}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(103,6,27,.08);margin-bottom:18px}
+label{display:block;font-weight:800;font-size:14px;margin:0 0 8px}
+input{width:100%;font:inherit;font-size:18px;padding:15px 16px;border-radius:14px;border:2px solid var(--sand);background:var(--cream);color:var(--ink);outline:none}
+input:focus{border-color:var(--b)}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px;margin-top:14px;font:inherit;font-weight:800;font-size:17px;background:var(--b);color:#fff;cursor:pointer}
+.btn.alt{background:var(--sand);color:var(--b);margin-top:10px}
+.res{display:none;margin-top:18px}
+.res.on{display:block}
+.lk{background:var(--sand);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px;word-break:break-all;color:var(--b)}
+.ok{color:var(--ok);font-weight:800;font-size:14px;margin-top:10px;min-height:20px}
+h2{font-size:24px;margin:8px 0 14px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--sand)}
+.row:last-child{border-bottom:0}
+.row .n{flex:1;min-width:0}
+.row .n b{display:block;font-size:16px}
+.row .n small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .v{text-align:right;font-weight:800;font-size:18px;color:var(--b)}
+.row .v small{display:block;font-size:11px;font-weight:700;color:var(--mut)}
+.row button{border:0;background:var(--rose);color:var(--b);font-weight:800;border-radius:999px;padding:9px 13px;font-size:13px;cursor:pointer}
+.empty{color:var(--mut);font-size:15px}
+.how{font-size:15px;color:var(--mut)}
+.how b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="logo"><b>AUDACE</b><small>ÉCOLE D'ENTREPRENEURIAT</small></div>
+  <h1>Lien sponso</h1>
+  <p>Un lien par créateur. Chaque appel réservé avec son lien est compté pour lui.</p>
+</div></div>
+<main><div class="wrap">
+  <div class="card">
+    <label for="nm">Nom du créateur</label>
+    <input id="nm" placeholder="ex. Loann LV" autocomplete="off">
+    <button class="btn" id="go" type="button">Créer son lien</button>
+    <div class="res" id="res">
+      <div class="lk" id="lk"></div>
+      <button class="btn" id="cp" type="button">Copier le lien</button>
+      <button class="btn alt" id="msg" type="button">Copier le message à lui envoyer</button>
+      <div class="ok" id="ok"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Mes liens sponso</h2>
+    <div id="list"><p class="empty">Aucun lien pour l'instant.</p></div>
+  </div>
+
+  <div class="card how">
+    <p><b>Où voir les résultats ?</b> Les visites s'affichent ici. Les appels réservés et les ventes arrivent dans le CRM, avec comme source « sponso-nom du créateur ».</p>
+    <p><b>Le lien mène à</b> la page VSL de l'École AUDACE, puis à l'Appel stratégique. Le créateur reste attribué pendant 3 semaines, même si la personne revient plus tard.</p>
+  </div>
+</div></main>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var BASE='https://audaceschool.com/vsl.html?src=';
+var K='aud-liens-sponso',L=[];
+try{L=JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(e){L=[]}
+function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
+function slug(s){return 'sponso-'+s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,33)}
+function copy(t,done){var f=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,f);else f()}
+var cur=null;
+function show(o){cur=o;$('#lk').textContent=BASE+o.c;$('#res').classList.add('on');$('#ok').textContent=''}
+function message(o){return 'Hello '+o.n+' ! Voici ton lien perso pour la vidéo sur l’École AUDACE :\n'+BASE+o.c+'\n\nMets-le en premier dans la description et en commentaire épinglé, et dis à l’oral « lien en description ». Chaque appel réservé avec ce lien est compté pour toi.'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){var b=$('#list');if(!L.length){b.innerHTML='<p class="empty">Aucun lien pour l’instant.</p>';return}
+  b.innerHTML='';L.forEach(function(o){var d=document.createElement('div');d.className='row';
+    d.innerHTML='<div class="n"><b>'+esc(o.n)+'</b><small>'+esc(BASE+o.c)+'</small></div><div class="v" data-c="'+esc(o.c)+'">–<small>visites</small></div><button type="button">Copier</button>';
+    d.querySelector('button').addEventListener('click',function(){var bt=this;copy(BASE+o.c,function(){bt.textContent='Copié ✓';setTimeout(function(){bt.textContent='Copier'},1500)})});
+    b.appendChild(d);
+    fetch('https://abacus.jasoncameron.dev/get/audaceschool/src-'+o.c).then(function(r){return r.ok?r.json():{value:0}}).then(function(j){d.querySelector('.v').firstChild.textContent=(j&&j.value)||0}).catch(function(){d.querySelector('.v').firstChild.textContent='0'})})}
+$('#go').addEventListener('click',function(){var n=$('#nm').value.trim();if(!n){$('#nm').focus();return}
+  var c=slug(n);if(c==='sponso-'){$('#nm').focus();return}
+  var o=L.filter(function(x){return x.c===c})[0];if(!o){o={n:n,c:c,d:new Date().toISOString().slice(0,10)};L.unshift(o);save()}
+  show(o);render()});
+$('#nm').addEventListener('keydown',function(e){if(e.key==='Enter')$('#go').click()});
+$('#cp').addEventListener('click',function(){if(cur)copy(BASE+cur.c,function(){$('#ok').textContent='Lien copié ✓'})});
+$('#msg').addEventListener('click',function(){if(cur)copy(message(cur),function(){$('#ok').textContent='Message copié ✓'})});
+render();
+})();
+</script>
+</body>
+</html>
