@@ -48,7 +48,7 @@ h2{font-size:24px;margin:8px 0 14px}
 <div class="top"><div class="wrap">
   <div class="logo"><b>AUDACE</b><small>ÉCOLE D'ENTREPRENEURIAT</small></div>
   <h1>Lien sponso</h1>
-  <p>Un lien par créateur. Chaque appel réservé avec son lien est compté pour lui.</p>
+  <p>Un mot-clé WhatsApp et un lien par créateur. Tout ce qui arrive avec, c'est pour lui.</p>
 </div></div>
 <main><div class="wrap">
   <div class="card">
@@ -56,6 +56,11 @@ h2{font-size:24px;margin:8px 0 14px}
     <input id="nm" placeholder="ex. Loann LV" autocomplete="off">
     <button class="btn" id="go" type="button">Créer son lien</button>
     <div class="res" id="res">
+      <label style="margin-top:4px">Mot-clé WhatsApp (pour la vidéo verticale)</label>
+      <div class="lk" id="kw"></div>
+      <p class="how" id="say" style="margin:10px 0 0"></p>
+      <button class="btn" id="cpw" type="button">Copier le lien WhatsApp</button>
+      <label style="margin-top:22px">Lien vers la VSL (pour la description YouTube)</label>
       <div class="lk" id="lk"></div>
       <button class="btn" id="cp" type="button">Copier le lien</button>
       <button class="btn alt" id="msg" type="button">Copier le message à lui envoyer</button>
@@ -69,6 +74,7 @@ h2{font-size:24px;margin:8px 0 14px}
   </div>
 
   <div class="card how">
+    <p><b>Mot-clé WhatsApp :</b> le prospect écrit le mot-clé au WhatsApp AUDACE. Le setter note le créateur comme source dans le CRM dès le 1er message, puis lui envoie le lien VSL du créateur. Le -10 % est donné par le closer en fin d'appel.</p>
     <p><b>Où voir les résultats ?</b> Les visites s'affichent ici. Les appels réservés et les ventes arrivent dans le CRM, avec comme source « sponso-nom du créateur ».</p>
     <p><b>Le lien mène à</b> la page VSL de l'École AUDACE, puis à l'Appel stratégique. Le créateur reste attribué pendant 3 semaines, même si la personne revient plus tard.</p>
   </div>
@@ -77,6 +83,9 @@ h2{font-size:24px;margin:8px 0 14px}
 (function(){
 var $=function(s){return document.querySelector(s)};
 var BASE='https://audaceschool.com/vsl.html?src=';
+var WA='33749206429',WAT='07 49 20 64 29';
+function kw(o){return (o.k||o.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').trim().split(/\s+/)[0]||'AUDACE').slice(0,15)}
+function wa(o){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(kw(o))}
 var K='aud-liens-sponso',L=[];
 try{L=JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(e){L=[]}
 function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
@@ -84,8 +93,8 @@ function slug(s){return 'sponso-'+s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLo
 function copy(t,done){var f=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,f);else f()}
 var cur=null;
-function show(o){cur=o;$('#lk').textContent=BASE+o.c;$('#res').classList.add('on');$('#ok').textContent=''}
-function message(o){return 'Hello '+o.n+' ! Voici ton lien perso pour la vidéo sur l’École AUDACE :\n'+BASE+o.c+'\n\nMets-le en premier dans la description et en commentaire épinglé, et dis à l’oral « lien en description ». Chaque appel réservé avec ce lien est compté pour toi.'}
+function show(o){cur=o;$('#lk').textContent=BASE+o.c;$('#kw').textContent=kw(o)+'  →  '+wa(o);$('#say').innerHTML='À dire dans la vidéo : <b>« Écris '+esc(kw(o))+' sur WhatsApp au '+WAT+' et tu as -10 % sur l’École AUDACE. »</b>';$('#res').classList.add('on');$('#ok').textContent=''}
+function message(o){return 'Hello '+o.n+' ! Voici tes infos pour la vidéo sur l’École AUDACE.\n\n🎙️ À dire dans la vidéo : « Écris '+kw(o)+' sur WhatsApp au '+WAT+' et tu as -10 % sur l’École AUDACE. »\n\n📱 Lien WhatsApp (bio, story, commentaire) : '+wa(o)+'\n\n🔗 Lien pour la description YouTube : '+BASE+o.c+'\n\nChaque personne qui vient avec ton mot-clé ou ton lien est comptée pour toi.'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function render(){var b=$('#list');if(!L.length){b.innerHTML='<p class="empty">Aucun lien pour l’instant.</p>';return}
   b.innerHTML='';L.forEach(function(o){var d=document.createElement('div');d.className='row';
@@ -98,6 +107,7 @@ $('#go').addEventListener('click',function(){var n=$('#nm').value.trim();if(!n){
   var o=L.filter(function(x){return x.c===c})[0];if(!o){o={n:n,c:c,d:new Date().toISOString().slice(0,10)};L.unshift(o);save()}
   show(o);render()});
 $('#nm').addEventListener('keydown',function(e){if(e.key==='Enter')$('#go').click()});
+$('#cpw').addEventListener('click',function(){if(cur)copy(wa(cur),function(){$('#ok').textContent='Lien WhatsApp copié ✓'})});
 $('#cp').addEventListener('click',function(){if(cur)copy(BASE+cur.c,function(){$('#ok').textContent='Lien copié ✓'})});
 $('#msg').addEventListener('click',function(){if(cur)copy(message(cur),function(){$('#ok').textContent='Message copié ✓'})});
 render();
