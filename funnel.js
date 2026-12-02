@@ -41,6 +41,9 @@
       var key='f-'+step+'-'+S;
       fetch(U+key,{keepalive:true}).catch(function(){});
       fetch(U+key+'-'+d.slice(0,7),{keepalive:true}).catch(function(){});
+      /* A/B test VSL : même étape, comptée aussi par version (ab-a-… / ab-b-…) */
+      var ab=ls('vsl-ab');
+      if(ab==='a'||ab==='b'){var ka='ab-'+ab+'-'+step,da='audab-'+step;if(ls(da)!==d+ab){ls(da,d+ab);fetch(U+ka,{keepalive:true}).catch(function(){});fetch(U+ka+'-'+d.slice(0,7),{keepalive:true}).catch(function(){})}}
     }catch(e){}
   }
   window.AUDF={source:S,hit:hit};

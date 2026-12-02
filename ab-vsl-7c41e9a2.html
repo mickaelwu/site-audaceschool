@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A/B test VSL — Statistiques</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;display=swap">
+<style>
+:root{--ink:#111;--mut:#5b5b5b;--red:#C21A47;--bg:#f4f4f6;--card:#fff;--hi:#fbe9ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Montserrat',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--mut);font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+button{cursor:pointer;background:var(--red);color:#fff}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0}
+.v{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.v h3{margin:0;font-size:17px;font-weight:900}
+.v p{margin:2px 0 0;color:var(--mut);font-weight:600;font-size:13px}
+.v.b{background:var(--red);color:#fff}.v.b p{color:#ffd9e3}
+.card{margin:18px 0 0;background:var(--card);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.05);overflow-x:auto}
+.card h2{margin:0 0 4px;font-size:19px;font-weight:900}
+.card p.h{margin:0 0 14px;color:var(--mut);font-weight:600;font-size:13px}
+table{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:560px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:800;text-align:right;padding:4px 10px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{background:var(--bg);padding:10px;text-align:right;font-weight:700;white-space:nowrap}
+td:first-child{border-radius:10px 0 0 10px;font-weight:800}
+td:last-child{border-radius:0 10px 10px 0}
+td small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+tr.crm td{background:var(--hi)}
+td.win{color:var(--red)}
+.note{margin:14px 0 0;color:var(--mut);font-size:13px;font-weight:600}
+.st{font-size:13px;color:var(--mut);font-weight:700}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div>
+      <h1>A/B test de la VSL</h1>
+      <p class="sub">Même page, même lien. La moitié des visiteurs voit A, l’autre moitié voit B.</p>
+    </div>
+    <div class="ctl">
+      <select id="per" aria-label="Période"></select>
+      <button type="button" id="rf">Actualiser</button>
+    </div>
+  </div>
+  <p class="st" id="st">Chargement…</p>
+
+  <div class="vs">
+    <div class="v"><h3>Version A</h3><p>La VSL complète (23 min 17)</p></div>
+    <div class="v b"><h3>Version B</h3><p>Sans la partie Discord, de 1:27 à 2:40 (22 min 05)</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Le funnel, version par version</h2>
+    <p class="h">Le chiffre, puis le % des visiteurs de la version. En rouge : la version qui fait le mieux sur la ligne. Les lignes roses viennent du CRM.</p>
+    <table id="tb"></table>
+  </div>
+
+  <p class="note">Visiteurs et visionnage : comptés par le site, 1 fois par personne et par jour. Une personne garde toujours la même version. « Regardent la moitié / jusqu’au bout » se calcule sur la longueur de sa version. Réservations, appels et ventes : CRM Close Operator, grâce au lien de l’agenda (utm_content = lp-vsl-badis pour A, lp-vsl-b pour B). Début du test : 2 décembre 2026.</p>
+</div>
+<script>
+(function(){
+var NS='https://abacus.jasoncameron.dev/get/audaceschool/';
+var STEPS=[['visite','Visiteurs'],['lecture','Lancent la VSL'],['min1','Regardent 1 min'],['min2','Regardent 2 min'],['min5','Regardent 5 min'],['min10','Regardent 10 min'],['moitie','Regardent la moitié'],['fin','Regardent jusqu’au bout'],['agenda','Cliquent dans l’agenda'],['reservation','Réservent (site)']];
+var CRMS=[['booked','Appels réservés (CRM)'],['held','Appels tenus'],['won','Ventes'],['cash','Cash encaissé']];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fmt(n,e){return n==null?'—':Math.round(n).toLocaleString('fr-FR')+(e?' €':'')}
+function pc(a,b){return b&&a!=null?(a/b*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':''}
+var per=document.getElementById('per');
+(function(){var d=new Date(),s=new Date(2026,11,1);for(var m=new Date(d.getFullYear(),d.getMonth(),1);m>=s;m=new Date(m.getFullYear(),m.getMonth()-1,1)){var v=m.getFullYear()+'-'+('0'+(m.getMonth()+1)).slice(-2),o=el('option',null,m.getMonth()===d.getMonth()&&m.getFullYear()===d.getFullYear()?'Ce mois-ci':m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}));o.value=v;per.appendChild(o)}var t=el('option',null,'Depuis le début');t.value='total';per.appendChild(t);per.value='total'})();
+function months(){var a=[],d=new Date(2026,11,1),n=new Date();while(d<=n){a.push(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2));d=new Date(d.getFullYear(),d.getMonth()+1,1)}return a}
+function once(k){return fetch(NS+k,{cache:'no-store'}).then(function(r){if(r.status===404)return 0;if(!r.ok)throw 0;return r.json()}).then(function(j){return typeof j==='number'?j:(j&&typeof j.value==='number'?j.value:0)})}
+function get(k,n){n=n||0;return once(k).catch(function(){if(n<4)return new Promise(function(r){setTimeout(function(){r(get(k,n+1))},800*(n+1))});return null})}
+function gp(k,P){if(P!=='total')return get(k+'-'+P);return Promise.all(months().map(function(m){return get(k+'-'+m)})).then(function(a){var t=0,ok=false;a.forEach(function(v){if(v!=null){t+=v;ok=true}});return ok?t:null})}
+function run(){
+  var P=per.value;document.getElementById('st').textContent='Chargement…';
+  var crmP=fetch('data/ab-vsl-crm.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  var jobs=[];['a','b'].forEach(function(v){STEPS.forEach(function(s){jobs.push(gp('ab-'+v+'-'+s[0],P).then(function(x){return [v,s[0],x]}))})});
+  Promise.all([crmP,Promise.all(jobs)]).then(function(r){
+    var crm=r[0],D={a:{},b:{}};r[1].forEach(function(x){D[x[0]][x[1]]=x[2]});
+    var C=(crm&&crm.periods&&crm.periods[P])||{};
+    ['a','b'].forEach(function(v){CRMS.forEach(function(k){D[v][k[0]]=C[v]&&C[v][k[0]]!=null?C[v][k[0]]:null})});
+    var tb=document.getElementById('tb');tb.innerHTML='';
+    var h=el('tr');h.appendChild(el('th',null,'Étape'));h.appendChild(el('th',null,'Version A'));h.appendChild(el('th',null,'Version B'));tb.appendChild(h);
+    STEPS.concat(CRMS).forEach(function(s,i){
+      var tr=el('tr',i>=STEPS.length?'crm':null);tr.appendChild(el('td',null,s[1]));
+      var ra=null,rb=null;
+      if(s[0]!=='visite'){var va=D.a.visite,vb=D.b.visite;ra=va&&D.a[s[0]]!=null?D.a[s[0]]/va:null;rb=vb&&D.b[s[0]]!=null?D.b[s[0]]/vb:null}
+      ['a','b'].forEach(function(v){var td=el('td'),x=D[v][s[0]];td.appendChild(document.createTextNode(fmt(x,s[0]==='cash')));
+        if(s[0]!=='visite'&&D[v].visite){var sm=el('small',null,pc(x,D[v].visite));td.appendChild(sm)}
+        var me=v==='a'?ra:rb,ot=v==='a'?rb:ra;if(me!=null&&ot!=null&&me>ot)td.className='win';
+        tr.appendChild(td)});
+      tb.appendChild(tr)});
+    document.getElementById('st').textContent='Site : en direct. CRM : '+(crm&&crm.updated?'mis à jour le '+new Date(crm.updated).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'pas encore de données')+'.';
+  });
+}
+per.addEventListener('change',run);document.getElementById('rf').addEventListener('click',run);run();
+})();
+</script>
+</body>
+</html>
