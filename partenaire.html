@@ -393,7 +393,7 @@ button{font:inherit;color:inherit}
   <section class="sec" id="rank">
     <div class="sh"><h2>Classement</h2><span>Partenaires stratégiques</span></div>
     <div class="card">
-      <div class="tabs"><button type="button" class="on" data-p="mois" id="tmois">Ce mois-ci</button><button type="button" data-p="tout">Depuis le début</button></div>
+      <div class="tabs"><button type="button" class="on" data-p="tout">Toute l’année</button><button type="button" data-p="mois" id="tmois">Ce mois-ci</button></div>
       <div class="podium" id="pod"></div>
       <div id="lb"></div>
       <p class="gap" id="gap"></p>
@@ -747,7 +747,7 @@ var PAL=[
   {n:200,ic:'🚗',t:'Ta voiture offerte, jusqu’à 30 000 €'}
 ];
 
-var DATA=null,ME=null,P='mois',shown=-1;
+var DATA=null,ME=null,P='tout',shown=-1;
 function me(){return ME||{code:code,prenom:nm,resa:0,resa_mois:0,ventes:0,ventes_mois:0,gagne:0,gagne_mois:0,en_attente:0,activite:[]}}
 function render(){
   var m=me(),v=m.ventes;
@@ -809,7 +809,7 @@ function board(){
   L.sort(function(a,b){return (b[kv]-a[kv])||(b[kr]-a[kr])||(a.code===code?-1:b.code===code?1:0)});
   var box=$('#lb');box.innerHTML='';var rank=L.findIndex(function(p){return p.code===code})+1,mm=L[rank-1];
   var any=L.some(function(p){return p[kv]>0||p[kr]>0});
-  if(P==='mois')$('#krk').textContent=any?(rank===1?'1er':rank+'e'):'—';
+  if(P==='tout')$('#krk').textContent=any?(rank===1?'1er':rank+'e'):'—';
   if(!any){$('#pod').classList.add('hide');box.innerHTML='<div class="empty"><div class="e">🏁</div><b>Personne n’a encore marqué</b><p>La 1re réservation te met directement à la 1re place.</p></div>';$('#gap').textContent='';return}
   var np=podium(L,kv);var start=np>=2?np:0;
   L.slice(start,10).forEach(function(p,i){box.appendChild(row(p,start+i+1,kv,kr))});
