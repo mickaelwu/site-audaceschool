@@ -83,7 +83,7 @@ footer p{max-width:640px;margin:6px auto 0}
   <p class="att">ATTENTION :</p>
   <p class="att2">Ton appel n’est <u>PAS</u> encore réservé</p>
   <p class="when" id="when" hidden></p>
-  <p class="expnote">Spécial AUDACE Experience : la garantie passe à 500 € (au lieu de 300 €). C’est uniquement pour les participants de l’événement.</p>
+  <p class="expnote">Spécial AUDACE Experience : avant, la garantie était de 300 €. Maintenant, c’est 500 €. Cette offre est réservée aux participants de l’AUDACE Experience.</p>
 
   <div class="vid">
     <iframe src="https://www.loom.com/embed/e0bd8c6cd55a41ad8f7d55ce9be360bd?hideEmbedTopBar=true&amp;hide_title=true&amp;hide_owner=true&amp;hide_share=true" title="Message de Mickaël avant ton appel" allow="fullscreen" allowfullscreen></iframe>
@@ -190,7 +190,7 @@ var V={'setter-quentin':'quentin','setter-christi':'christi','setter-clement':'c
 </script>
 <script>
 (function(){
-  var K='audace-exp-garantie',q=/(^|[?&])utm_medium=audace-experience(&|$)/.test(location.search),on=q;
+  var K='audace-exp-garantie',q=/(^|[?&])utm_medium=audace-experience(&|$)/.test(location.search)||/experience/.test(location.pathname),on=q;
   try{if(q)localStorage.setItem(K,'1');else on=localStorage.getItem(K)==='1'}catch(e){}
   if(!on)return;
   document.documentElement.classList.add('expon');

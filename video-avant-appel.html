@@ -111,7 +111,7 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
       <small>01 · LE MOT-CLÉ</small>
       <h3>Envoie-moi le mot-clé dans notre discussion WhatsApp</h3>
       <p>C’est ce qui te donne accès à la garantie : si tu n’atteins pas 5 000 € en 90 jours, tu ne paies rien et je te verse <b class="gar">300 €</b>. Attention, cette offre est temporaire.</p>
-      <p class="expnote">Spécial AUDACE Experience : la garantie passe à 500 € (au lieu de 300 €). C’est uniquement pour les participants de l’événement.</p>
+      <p class="expnote">Spécial AUDACE Experience : avant, la garantie était de 300 €. Maintenant, c’est 500 €. Cette offre est réservée aux participants de l’AUDACE Experience.</p>
     </div>
     <div class="card">
       <small>02 · L’APPEL</small>
@@ -124,7 +124,7 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
 <footer>AUDACE · ON SE VOIT À L’APPEL</footer>
 <script>
 (function(){
-  var K='audace-exp-garantie',q=/(^|[?&])utm_medium=audace-experience(&|$)/.test(location.search),on=q;
+  var K='audace-exp-garantie',q=/(^|[?&])utm_medium=audace-experience(&|$)/.test(location.search)||/experience/.test(location.pathname),on=q;
   try{if(q)localStorage.setItem(K,'1');else on=localStorage.getItem(K)==='1'}catch(e){}
   if(!on)return;
   document.documentElement.classList.add('expon');
