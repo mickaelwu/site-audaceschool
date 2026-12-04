@@ -76,12 +76,14 @@ footer p{max-width:640px;margin:6px auto 0}
  .st p{font-size:14px}
 }
 </style>
+<style>.expnote{display:none;margin:14px auto 0;max-width:560px;padding:12px 16px;border-radius:12px;background:rgba(255,196,0,.12);border:1px solid rgba(255,196,0,.45);font-weight:600;text-align:center;line-height:1.4}.expon .expnote{display:block}</style>
 </head>
 <body>
 <main class="w">
   <p class="att">ATTENTION :</p>
   <p class="att2">Ton appel n’est <u>PAS</u> encore réservé</p>
   <p class="when" id="when" hidden></p>
+  <p class="expnote">Spécial AUDACE Experience : la garantie passe à 500 € (au lieu de 300 €). C’est uniquement pour les participants de l’événement.</p>
 
   <div class="vid">
     <iframe src="https://www.loom.com/embed/e0bd8c6cd55a41ad8f7d55ce9be360bd?hideEmbedTopBar=true&amp;hide_title=true&amp;hide_owner=true&amp;hide_share=true" title="Message de Mickaël avant ton appel" allow="fullscreen" allowfullscreen></iframe>
@@ -90,7 +92,7 @@ footer p{max-width:640px;margin:6px auto 0}
   <section>
   <p class="kick">Ton appel est booké</p>
   <h2>Avant ton appel, lis ces 3 points</h2>
-  <p class="when" style="display:block">Rappel : l’offre des 300 € est temporaire. Viens à ton appel pour en profiter.</p>
+  <p class="when" style="display:block">Rappel : l’offre des <span class="gar">300 €</span> est temporaire. Viens à ton appel pour en profiter.</p>
   <div class="steps">
     <div class="st hot"><i>1</i><div><h3>Sois à l’heure. Pas juste présent : à l’heure.</h3><p>5 minutes de retard et l’appel est annulé. Mets un rappel maintenant, installe-toi au calme avec une bonne connexion, quelques minutes avant l’heure.</p></div></div>
     <div class="st"><i>2</i><div><h3>Un membre de mon équipe va t’appeler pour valider ton appel</h3><p>C’est 5 minutes, pour vérifier que tu seras bien là et que ton profil correspond. Réponds-lui : sans cette étape, l’appel ne peut pas avoir lieu.</p></div></div>
@@ -113,7 +115,7 @@ footer p{max-width:640px;margin:6px auto 0}
     <div class="stat"><b>3 ans</b><span>d’accompagnement</span></div>
   </div>
   <p class="lead">
-  <p class="lead">Étudiants, alternants, salariés : ils ont tous appliqué la même méthode, la Méthode AUDACE. Et on prend le risque avec eux : s’ils n’atteignent pas 5 000 € en 90 jours, ils ne paient rien et reçoivent 300 € pour le temps perdu, sur contrat.</p>
+  <p class="lead">Étudiants, alternants, salariés : ils ont tous appliqué la même méthode, la Méthode AUDACE. Et on prend le risque avec eux : s’ils n’atteignent pas 5 000 € en 90 jours, ils ne paient rien et reçoivent <span class="gar">300 €</span> pour le temps perdu, sur contrat.</p>
 </section>
 <section>
   <p class="kick">Ce qu’on met en place avec toi</p>
@@ -185,6 +187,15 @@ try{
 if(!N[s]){try{var r=JSON.parse(localStorage.getItem('src30')||'null');if(r&&r.c&&Date.now()-r.t<18144e5)s=r.c}catch(e){}}
 if(N[s])document.querySelectorAll('a.wa').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+N[s])});
 var V={'setter-quentin':'quentin','setter-christi':'christi','setter-clement':'clement'};if(V[s]){var fr=document.querySelector('.vid iframe');if(fr){var v=document.createElement('video');v.src='media/appel/appel-'+V[s]+'.mp4';v.poster='media/appel/poster-'+V[s]+'.jpg';v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('playsinline','');v.title=fr.title;fr.replaceWith(v)}}})();
+</script>
+<script>
+(function(){
+  var K='audace-exp-garantie',q=/(^|[?&])utm_medium=audace-experience(&|$)/.test(location.search),on=q;
+  try{if(q)localStorage.setItem(K,'1');else on=localStorage.getItem(K)==='1'}catch(e){}
+  if(!on)return;
+  document.documentElement.classList.add('expon');
+  var g=document.querySelectorAll('.gar');for(var i=0;i<g.length;i++)g[i].textContent='500\u00a0€';
+})();
 </script>
 <script src="funnel.js" defer></script>
 </body>

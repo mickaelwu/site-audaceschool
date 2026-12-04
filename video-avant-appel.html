@@ -72,6 +72,7 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
 .wd{display:inline-block}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;filter:none;transition:none}}
 </style>
+<style>.expnote{display:none;margin:14px auto 0;max-width:560px;padding:12px 16px;border-radius:12px;background:rgba(255,196,0,.12);border:1px solid rgba(255,196,0,.45);font-weight:600;text-align:center;line-height:1.4}.expon .expnote{display:block}</style>
 </head>
 <body>
 <header class="bar"><span class="logo rv"><b>AUDACE</b><small>ÉCOLE D’ENTREPRENEURIAT</small></span></header>
@@ -109,7 +110,8 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
     <div class="card">
       <small>01 · LE MOT-CLÉ</small>
       <h3>Envoie-moi le mot-clé dans notre discussion WhatsApp</h3>
-      <p>C’est ce qui te donne accès à la garantie : si tu n’atteins pas 5 000 € en 90 jours, tu ne paies rien et je te verse <b>300 €</b>. Attention, cette offre est temporaire.</p>
+      <p>C’est ce qui te donne accès à la garantie : si tu n’atteins pas 5 000 € en 90 jours, tu ne paies rien et je te verse <b class="gar">300 €</b>. Attention, cette offre est temporaire.</p>
+      <p class="expnote">Spécial AUDACE Experience : la garantie passe à 500 € (au lieu de 300 €). C’est uniquement pour les participants de l’événement.</p>
     </div>
     <div class="card">
       <small>02 · L’APPEL</small>
@@ -120,6 +122,15 @@ footer{margin:80px 0 0;padding:28px 18px 44px;text-align:center;font:600 11px/1 
 </section>
 
 <footer>AUDACE · ON SE VOIT À L’APPEL</footer>
+<script>
+(function(){
+  var K='audace-exp-garantie',q=/(^|[?&])utm_medium=audace-experience(&|$)/.test(location.search),on=q;
+  try{if(q)localStorage.setItem(K,'1');else on=localStorage.getItem(K)==='1'}catch(e){}
+  if(!on)return;
+  document.documentElement.classList.add('expon');
+  var g=document.querySelectorAll('.gar');for(var i=0;i<g.length;i++)g[i].textContent='500\u00a0€';
+})();
+</script>
 
 <script>
 (function(){
