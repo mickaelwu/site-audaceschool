@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-06T19:39+01:00",
+ "maj": "2026-12-06T23:40+01:00",
  "mois": "2026-12",
  "regle": "500 € pour 3 600 € encaissés, au prorata des paiements vérifiés",
  "partenaires": [
@@ -115,6 +115,18 @@
   {
    "code": "FANNY45",
    "prenom": "Fanny",
+   "resa": 0,
+   "resa_mois": 0,
+   "ventes": 0,
+   "ventes_mois": 0,
+   "gagne": 0.0,
+   "gagne_mois": 0.0,
+   "en_attente": 0.0,
+   "activite": []
+  },
+  {
+   "code": "LUCAS72",
+   "prenom": "Lucas",
    "resa": 0,
    "resa_mois": 0,
    "ventes": 0,
