@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-07T16:40+01:00",
+ "maj": "2026-12-07T17:40+01:00",
  "mois": "2026-12",
  "regle": "500 € pour 3 600 € encaissés, au prorata des paiements vérifiés",
  "partenaires": [
@@ -39,14 +39,18 @@
   {
    "code": "AMAURY26",
    "prenom": "Amaury",
-   "resa": 2,
-   "resa_mois": 0,
+   "resa": 3,
+   "resa_mois": 1,
    "ventes": 1,
    "ventes_mois": 0,
    "gagne": 463.89,
    "gagne_mois": 0.0,
    "en_attente": 36.11,
    "activite": [
+    {
+     "d": "2026-12-07T16:12",
+     "t": "resa"
+    },
     {
      "d": "2026-11-28T16:00",
      "t": "vente"
