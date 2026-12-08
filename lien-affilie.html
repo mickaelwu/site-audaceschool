@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Génère ton lien affilié · École AUDACE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=swap">
+<style>
+:root{--bg:#1B0A0E;--bord:#7A1426;--card:#2D1118;--cream:#F7F0EA;--acc:#FF5468;--ink:#1B0A0E}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--cream);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:500;display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:100%;max-width:640px}
+.tag{display:inline-block;background:var(--acc);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:1px;padding:8px 16px;border-radius:999px}
+h1{font-size:44px;line-height:1.05;font-weight:800;margin:20px 0 12px;letter-spacing:-1px}
+p.lead{font-size:18px;line-height:1.4;margin:0 0 28px}
+.box{background:var(--card);border-radius:28px;padding:28px}
+label{display:block;font-weight:800;font-size:15px;margin-bottom:10px}
+input{width:100%;font:inherit;font-weight:600;font-size:20px;padding:18px 20px;border-radius:16px;border:3px solid var(--bord);background:var(--bg);color:var(--cream);outline:none}
+input:focus{border-color:var(--acc)}
+.out{margin-top:20px;background:var(--bord);border-radius:20px;padding:20px;font-weight:800;font-size:18px;word-break:break-all;min-height:64px}
+.btn{margin-top:16px;width:100%;font:inherit;font-weight:800;font-size:20px;padding:18px;border:0;border-radius:999px;background:var(--acc);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.msg{margin-top:24px;font-size:16px;line-height:1.45}
+.msg h2{font-size:18px;font-weight:800;margin:0 0 10px}
+.msg div{background:var(--card);border-radius:16px;padding:18px;user-select:all}
+.btn2{margin-top:12px;width:100%;font:inherit;font-weight:800;font-size:18px;padding:16px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">ÉCOLE AUDACE</span>
+<h1>Génère ton lien affilié.</h1>
+<p class="lead">Tape ton prénom ou ton pseudo. Ton lien perso est prêt en une seconde.</p>
+<div class="box">
+<label for="n">Ton prénom ou pseudo</label>
+<input id="n" type="text" autocomplete="off" placeholder="ex : julien" maxlength="30">
+<div class="out" id="o">Ton lien apparaît ici.</div>
+<button class="btn" id="b" disabled>Copier mon lien</button>
+</div>
+<div class="msg" id="m" hidden>
+<h2>Message prêt à envoyer</h2>
+<div id="t"></div>
+<button class="btn2" id="b2">Copier le message</button>
+</div>
+</main>
+<script>
+(function(){
+var n=document.getElementById('n'),o=document.getElementById('o'),b=document.getElementById('b'),b2=document.getElementById('b2'),m=document.getElementById('m'),t=document.getElementById('t'),link='';
+function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function copy(txt,btn,label){
+ function ok(){btn.textContent='Copié ✓';setTimeout(function(){btn.textContent=label},1800)}
+ try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+ function fb(){var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+}
+n.addEventListener('input',function(){
+ var c=slug(n.value);
+ if(!c){link='';o.textContent='Ton lien apparaît ici.';b.disabled=true;m.hidden=true;return}
+ link='https://audaceschool.com/vsl.html?a='+c;
+ o.textContent=link;b.disabled=false;m.hidden=false;
+ t.textContent='Yo ! Je recommande l’École AUDACE, l’école de Mickaël Wu. Ils t’apprennent à vendre ce que tu sais faire grâce au contenu, avec un coach perso. Et c’est garanti : 5 000 € en 3 mois, sinon tu es remboursé et tu reçois 500 € en plus. Regarde la vidéo, et si ça te parle, réserve l’appel gratuit en bas de la page : '+link;
+});
+b.addEventListener('click',function(){if(link)copy(link,b,'Copier mon lien')});
+b2.addEventListener('click',function(){if(link)copy(t.textContent,b2,'Copier le message')});
+})();
+</script>
+</body>
+</html>
