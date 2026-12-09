@@ -119,17 +119,17 @@ window.VSLAB=(function(){try{var q=(new URLSearchParams(location.search).get('v'
 <body>
 <header class="bar">
   <span class="logo"><b>AUDACE</b><small>ÉCOLE D’ENTREPRENEURIAT</small></span>
-  <em>[ Offre Temporaire : 300 € Gratuits ]</em>
+  <em>[ Offre Temporaire : 500 € Gratuits ]</em>
 </header>
 
 <main class="w">
   <p class="warn">⚠️ Uniquement pour les étudiants, salariés qui en ont marre de leur travail ⚠️</p>
   <h1>Comment Gagner <u>5 À 10k€ Par Mois Grâce Aux Réseaux</u>, Même Si Tu Pars De Zéro ?</h1>
   <p class="big" style="text-wrap:balance;font-size:clamp(21px,3.4vw,30px)">SI TU NE FAIS PAS 5 000 € EN 90 JOURS, TU NE PAIES <u>RIEN</u></p>
-  <p class="sub" style="max-width:680px">+ Je Te Verse <u>300 €</u> De Ma Poche Pour Le Temps Perdu (Sur Contrat)</p>
+  <p class="sub" style="max-width:680px">+ Je Te Verse <u>500 €</u> De Ma Poche Pour Le Temps Perdu (Sur Contrat)</p>
 
   <div class="vsl paused show" id="vp">
-    <video id="vsl" playsinline preload="metadata" poster="img/vsl-audace-hd.jpg"></video>
+    <video id="vsl" playsinline preload="metadata" poster="img/vsl-audace-v5.jpg"></video>
     <div class="vc">
       <button type="button" class="sk" id="vb" aria-label="Reculer de 15 secondes"><b>15</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
       <button type="button" class="pl" id="vpl" aria-label="Lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vpi" d="M7 4.5v15l12.5-7.5z"/></svg></button>
@@ -148,7 +148,7 @@ window.VSLAB=(function(){try{var q=(new URLSearchParams(location.search).get('v'
     </div>
   </div>
 
-  <p class="ask" id="agenda">Entre tes infos pour voir s’il reste des créneaux :<span>L’offre des 300 € est temporaire. Réserve ton appel tant qu’elle est ouverte.</span></p>
+  <p class="ask" id="agenda">Entre tes infos pour voir s’il reste des créneaux :<span>L’offre des 500 € est temporaire. Réserve ton appel tant qu’elle est ouverte.</span></p>
   <div class="agenda">
     <div id="icw" title="Appel stratégique"></div>
     <div class="fb" id="fb"><a class="cta" id="fbl" href="https://app.iclosed.io/e/mickaelwu/appel-de-d-couverte-audace" target="_blank" rel="noopener"><b>OUVRIR L’AGENDA</b><span>Choisis ton créneau</span></a></div>
@@ -274,7 +274,7 @@ setTimeout(()=>{if(!w.querySelector('iframe')){w.style.display='none';document.g
 <script src="funnel.js" defer></script>
 <script src="js/hls.light.min.js"></script>
 <script>
-(function(){var v=document.getElementById('vsl'),src=window.VSLAB==='b'?'media/vsl-v4b/index.m3u8':'media/vsl-v4/index.m3u8';
+(function(){var v=document.getElementById('vsl'),src='media/vsl-v5/index.m3u8';
 if(window.Hls&&Hls.isSupported()){var h=new Hls({autoStartLoad:false,maxBufferLength:30,capLevelToPlayerSize:false});h.loadSource(src);h.attachMedia(v);var go=function(){h.startLoad(-1);v.removeEventListener('play',go)};v.addEventListener('play',go)}
 else{v.src=src}})();
 </script>
