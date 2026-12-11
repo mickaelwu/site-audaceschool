@@ -1,14 +1,6 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<script>/* 11 déc. 2026 : tout le trafic YouTube est envoyé sur Instagram (pas sur la VSL). ?stay=1 pour rester sur la page (tests). */
-(function(){try{var q=new URLSearchParams(location.search);if(q.get('stay')==='1')return;
-var s=(q.get('src')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');var r=document.referrer||'';
-var yt=/^yt-/.test(s)||(!s&&/youtube\.com|youtu\.be/.test(r));if(!yt)return;
-var to=(/^yt-ea-|^yt-ecole-audace/.test(s))?'https://www.instagram.com/ecoleaudace/':'https://www.instagram.com/mickawu/';
-try{new Image().src='https://abacus.jasoncameron.dev/hit/audaceschool/redir-insta-'+(s||'youtube')}catch(e){}
-setTimeout(function(){location.replace(to)},250);}catch(e){}})();</script>
-
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
