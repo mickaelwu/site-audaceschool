@@ -110,8 +110,8 @@ var STEPS=[['visite','Visiteurs'],['lecture','Lancent la VSL'],['min1','Regarden
 var WB=[['b0','Moins d’1 min',.5],['b1','1 à 3 min',2],['b3','3 à 5 min',4],['b5','5 à 10 min',7.5],['b10','10 à 15 min',12.5],['b15','15 à 20 min',17.5],['b20','20 min et plus',22]];
 var CRMS=[['leads','Leads (formulaire iClosed)'],['booked','Appels réservés (CRM)'],['held','Appels tenus'],['won','Ventes'],['cash','Cash encaissé']];
 function own(){try{return JSON.parse(localStorage.getItem('funnel-src')||'[]')}catch(e){return []}}
-function srcs(crm){var s=BASE.concat(own());if(crm&&crm.sources)crm.sources.forEach(function(x){if(s.indexOf(x)<0)s.push(x)});return s}
-function nm(s){return NAMES[s]||s}
+var VID={};function srcs(crm){var s=BASE.concat(own(),Object.keys(VID));if(crm&&crm.sources)crm.sources.forEach(function(x){if(s.indexOf(x)<0)s.push(x)});return s}
+function nm(s){return NAMES[s]||VID[s]||s}
 function fmt(n){return n==null?'—':Math.round(n).toLocaleString('fr-FR')}
 function eur(n){return n==null?'—':Math.round(n).toLocaleString('fr-FR')+' €'}
 function pc(a,b){return b?(a/b*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'—'}
@@ -123,7 +123,7 @@ function pump(){while(act<MAXC&&Q.length){var t=Q.shift();act++;t().then(functio
 function once(key){return fetch(NS+key,{cache:'no-store'}).then(function(r){if(r.status===404)return 0;if(!r.ok){var e=new Error('http '+r.status);e.retry=r.status===429||r.status>=500;throw e}return r.json().then(function(j){return j&&typeof j.value==='number'?j.value:0})})}
 function get(key){return new Promise(function(res){var n=0;function go(){Q.push(function(){return once(key).then(function(v){res(v)},function(e){if(e.retry&&n<6){n++;setTimeout(go,1000*n+Math.random()*600)}else res(null)})});pump()}go()})}
 var CRM=null;
-function loadCrm(){return fetch('data/funnel-crm.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+function loadCrm(){return fetch('data/yt-videos.json?t='+Date.now()).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){VID=j;return fetch('data/funnel-crm.json?t='+Date.now())}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 function run(){
   var P=per.value;document.getElementById('st').textContent='Chargement…';
   loadCrm().then(function(crm){
