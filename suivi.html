@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mon suivi — École AUDACE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-weight:500;min-height:100vh}
+.w{max-width:560px;margin:0 auto;padding:28px 18px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.logo{font-weight:900;letter-spacing:.12em;font-size:15px}
+.tag{background:#1b1b22;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:#c9c9d6}
+h1{font-size:28px;font-weight:900;line-height:1.15;margin-bottom:6px}
+.sub{color:#a3a3b3;font-size:15px;margin-bottom:22px}
+.hero{background:linear-gradient(145deg,#c21a47,#7a0f2c);border-radius:22px;padding:22px;margin-bottom:14px}
+.hero .l{font-size:14px;font-weight:700;opacity:.9}
+.hero .n{font-size:54px;font-weight:900;line-height:1.05;margin-top:4px}
+.hero .s{font-size:14px;font-weight:600;opacity:.9;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.card{background:#16161c;border-radius:18px;padding:16px}
+.card .l{color:#a3a3b3;font-size:13px;font-weight:700}
+.card .n{font-size:32px;font-weight:900;margin-top:4px}
+.card .s{color:#a3a3b3;font-size:12px;font-weight:600;margin-top:2px}
+.per{display:flex;gap:8px;margin-bottom:16px}
+.per button{flex:1;background:#16161c;color:#c9c9d6;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.per button.on{background:#fff;color:#0b0b0f}
+.link{background:#16161c;border-radius:18px;padding:16px;margin-bottom:14px}
+.link .l{color:#a3a3b3;font-size:13px;font-weight:700;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center}
+.row code{flex:1;font-family:inherit;font-size:14px;font-weight:700;word-break:break-all}
+.row button{background:#fff;color:#0b0b0f;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.note{color:#7d7d8c;font-size:12.5px;line-height:1.5;margin-top:18px}
+.err{background:#16161c;border-radius:18px;padding:22px;font-size:16px;line-height:1.5}
+.load{opacity:.45}
+</style>
+</head>
+<body>
+<div class="w" id="app"><p class="sub">Chargement…</p></div>
+<script>
+(function(){
+/* Un code privé par partenaire → la source de son lien VSL (?src=…). Pour ajouter quelqu'un : une ligne ici. */
+var P={
+  'dff3a36e':{nom:'Lucas',src:'clipping-vertical-lucas'},
+  'd4b943f3':{nom:'ViralScale',src:'agence-viralscale'}
+};
+/* Ventes (iClosed, filtre UTM Moyen = la source) : à mettre à jour à la main pour l'instant */
+var VENTES={maj:'2026-12-14',par:{'clipping-vertical-lucas':0,'agence-viralscale':0}};
+var NS='https://abacus.jasoncameron.dev/get/audaceschool/';
+var app=document.getElementById('app');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var code=(new URLSearchParams(location.search).get('c')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+var me=P[code];
+if(!me){app.innerHTML='';var e=el('div','err','Ce lien de suivi n’est pas valide. Demande ton lien perso à l’équipe AUDACE.');app.appendChild(e);return}
+var link='https://audaceschool.com/vsl.html?src='+me.src;
+function months(){var o=[],d=new Date(2026,10,1),n=new Date();while(d<=n){o.push(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2));d=new Date(d.getFullYear(),d.getMonth()+1,1)}return o}
+var MS=months(),CUR=MS[MS.length-1];
+/* lecture des compteurs, 3 à la fois, avec nouvel essai si le service est saturé */
+var Q=[],act=0;
+function pump(){while(act<3&&Q.length){var t=Q.shift();act++;t().then(function(){act--;pump()},function(){act--;pump()})}}
+function once(k){return fetch(NS+k,{cache:'no-store'}).then(function(r){if(r.status===404)return 0;if(!r.ok){var e=new Error();e.retry=r.status===429||r.status>=500;throw e}return r.json().then(function(j){return j&&typeof j.value==='number'?j.value:0})})}
+function get(k){return new Promise(function(res){var n=0;function go(){Q.push(function(){return once(k).then(res,function(e){if(e.retry&&n<6){n++;setTimeout(go,900*n+Math.random()*500)}else res(null)})});pump()}go()})}
+var STEPS=['visite','lecture','fin','reservation'];
+var cache={};
+function load(per){
+  var ms=per==='total'?MS:[CUR];
+  return Promise.all(STEPS.map(function(st){
+    return Promise.all(ms.map(function(m){var k='f-'+st+'-'+me.src+'-'+m;if(!(k in cache))cache[k]=get(k);return cache[k]})).then(function(a){var t=0,ok=false;a.forEach(function(v){if(v!=null){t+=v;ok=true}});return ok?t:null})
+  })).then(function(v){var o={};STEPS.forEach(function(s,i){o[s]=v[i]});return o});
+}
+function f(n){return n==null?'—':Math.round(n).toLocaleString('fr-FR')}
+function pc(a,b){return a!=null&&b?Math.round(a/b*100)+' %':'—'}
+var per='total';
+function render(d,loading){
+  app.innerHTML='';
+  var top=el('div','top');top.appendChild(el('div','logo','AUDACE'));top.appendChild(el('div','tag','Suivi partenaire'));app.appendChild(top);
+  app.appendChild(el('h1',null,'Salut '+me.nom+' 👋'));
+  app.appendChild(el('p','sub','Voilà ce que ton lien a ramené à l’École AUDACE.'));
+  var pr=el('div','per');[['total','Depuis le début'],['mois','Ce mois-ci']].forEach(function(x){var b=el('button',per===x[0]?'on':null,x[1]);b.onclick=function(){if(per===x[0])return;per=x[0];go()};pr.appendChild(b)});app.appendChild(pr);
+  var h=el('div','hero'+(loading?' load':''));h.appendChild(el('div','l','Appels réservés grâce à toi'));h.appendChild(el('div','n',f(d.reservation)));h.appendChild(el('div','s',d.visite?pc(d.reservation,d.visite)+' des personnes qui ont cliqué':'Partage ton lien pour lancer le compteur'));app.appendChild(h);
+  var g=el('div','grid'+(loading?' load':''));
+  function card(l,n,s){var c=el('div','card');c.appendChild(el('div','l',l));c.appendChild(el('div','n',n));if(s)c.appendChild(el('div','s',s));g.appendChild(c)}
+  card('Clics sur ton lien',f(d.visite));
+  card('Ont lancé la vidéo',f(d.lecture),pc(d.lecture,d.visite)+' des clics');
+  card('Ont vu la vidéo en entier',f(d.fin),pc(d.fin,d.lecture)+' de ceux qui l’ont lancée');
+  card('Devenus élèves',f(VENTES.par[me.src]||0),'mis à jour le '+new Date(VENTES.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}));
+  app.appendChild(g);
+  var lk=el('div','link');lk.appendChild(el('div','l','Ton lien à partager'));var r=el('div','row');r.appendChild(el('code',null,link));var b=el('button',null,'Copier');b.onclick=function(){try{navigator.clipboard.writeText(link);b.textContent='Copié ✓';setTimeout(function(){b.textContent='Copier'},1500)}catch(e){}};r.appendChild(b);lk.appendChild(r);app.appendChild(lk);
+  app.appendChild(el('p','note','Chaque personne est comptée une fois par jour. Une personne qui clique sur ton lien reste à toi pendant 3 semaines, même si elle revient plus tard et réserve. Les clics, vues et réservations se mettent à jour en direct.'));
+}
+var empty={visite:null,lecture:null,fin:null,reservation:null};
+function go(){render(empty,true);load(per==='total'?'total':'mois').then(function(d){render(d,false)})}
+go();
+})();
+</script>
+</body>
+</html>
