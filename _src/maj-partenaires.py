@@ -137,6 +137,15 @@ for m in man:
         for _ in range(n):
             p["activite"].append({"d": m["date"], "t": "vente"})
 
+# les partenaires inscrits sans activité restent au classement (à 0)
+try:
+    for q in json.load(open("data/partenaires.json", encoding="utf8")).get("partenaires", []):
+        c = ALIAS.get(q["code"].upper(), q["code"].upper())
+        if c not in P and c not in EXCLUS:
+            P[c] = vide(c, q.get("prenom"))
+except FileNotFoundError:
+    pass
+
 for p in P.values():
     for k in ("gagne", "gagne_mois", "en_attente"):
         p[k] = round(p[k], 2)
