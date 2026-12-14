@@ -355,6 +355,15 @@ button{font:inherit;color:inherit}
   <div id="vHome">
   <div class="pot" id="pot"><div class="e">🔥</div><div><b id="potv">0 €</b><span id="potl">gagnés par les partenaires ce mois-ci</span></div></div>
 
+  <section class="sec" id="hrank">
+    <div class="sh"><h2>Classement</h2><span id="hrk"></span></div>
+    <div class="card hr-card">
+      <div id="hlb"></div>
+      <p class="gap" id="hgap"></p>
+      <button class="btn btn-w" type="button" id="hgo">Voir tout le classement 🏆</button>
+    </div>
+  </section>
+
   <div class="sec kpis">
     <div class="kpi"><b id="kclic">—</b><span>Clics sur ton lien</span><small id="kclicm"></small></div>
     <div class="kpi"><b id="kres">0</b><span>Réservations</span><small id="kconv"></small></div>
@@ -806,17 +815,28 @@ function podium(L,kv){var pd=$('#pod');pd.innerHTML='';var t=L.filter(function(p
 function board(){
   var L=(DATA&&DATA.partenaires||[]).slice();if(!L.some(function(p){return p.code===code}))L.push(me());
   var kv=P==='mois'?'ventes_mois':'ventes',kr=P==='mois'?'resa_mois':'resa';
-  L.sort(function(a,b){return (b[kv]-a[kv])||(b[kr]-a[kr])||(a.code===code?-1:b.code===code?1:0)});
+  var kg=P==='mois'?'gagne_mois':'gagne';L.sort(function(a,b){return (b[kv]-a[kv])||((b[kg]||0)-(a[kg]||0))||(b[kr]-a[kr])||(a.code===code?-1:b.code===code?1:0)});
   var box=$('#lb');box.innerHTML='';var rank=L.findIndex(function(p){return p.code===code})+1,mm=L[rank-1];
   var any=L.some(function(p){return p[kv]>0||p[kr]>0});
   if(P==='tout')$('#krk').textContent=any?(rank===1?'1er':rank+'e'):'—';
-  if(!any){$('#pod').classList.add('hide');box.innerHTML='<div class="empty"><div class="e">🏁</div><b>Personne n’a encore marqué</b><p>La 1re réservation te met directement à la 1re place.</p></div>';$('#gap').textContent='';return}
+  if(!any){$('#pod').classList.add('hide');box.innerHTML='<div class="empty"><div class="e">🏁</div><b>Personne n’a encore marqué</b><p>La 1re réservation te met directement à la 1re place.</p></div>';$('#gap').textContent='';hrank();return}
   var np=podium(L,kv);var start=np>=2?np:0;
   L.slice(start,10).forEach(function(p,i){box.appendChild(row(p,start+i+1,kv,kr))});
   if(rank>10)box.appendChild(row(mm,rank,kv,kr));
   var g='';if(rank===1&&(mm[kv]||mm[kr]))g='Tu es 1er. Garde ta place 👑';
   else if(rank>1){var up=L[rank-2],dv=up[kv]-mm[kv],dr=up[kr]-mm[kr];g=dv>0?'Encore '+dv+(dv>1?' ventes':' vente')+' pour passer devant '+up.prenom:'Encore '+(dr+1)+(dr+1>1?' réservations':' réservation')+' pour passer devant '+up.prenom}
-  $('#gap').textContent=g}
+  $('#gap').textContent=g;hrank()}
+/* classement mis en avant sur l'accueil : le top 3 de l'année + ta place */
+function hrank(){var L=(DATA&&DATA.partenaires||[]).slice();if(!L.some(function(p){return p.code===code}))L.push(me());
+  L.sort(function(a,b){return (b.ventes-a.ventes)||((b.gagne||0)-(a.gagne||0))||(b.resa-a.resa)||(a.code===code?-1:b.code===code?1:0)});
+  var r=L.findIndex(function(p){return p.code===code})+1,mm=L[r-1],box=$('#hlb');box.innerHTML='';
+  $('#hrk').textContent='Tu es '+(r===1?'1er 👑':r+'e')+' sur '+L.length;
+  L.slice(0,3).forEach(function(p,i){box.appendChild(row(p,i+1,'ventes','resa'))});
+  if(r>3)box.appendChild(row(mm,r,'ventes','resa'));
+  var g='';if(r===1)g='Tu es 1er. Garde ta place 👑';
+  else{var up=L[r-2],dv=up.ventes-mm.ventes;g=dv>0?'Encore '+dv+(dv>1?' ventes':' vente')+' pour passer devant '+up.prenom:'Encore 1 vente pour passer devant '+up.prenom}
+  $('#hgap').textContent=g}
+$('#hgo').addEventListener('click',function(){view('rank');window.scrollTo({top:0,behavior:'smooth'})});
 function row(p,r,kv,kr){var d=document.createElement('div');d.className='lr'+(p.code===code?' me':'');
   d.innerHTML='<span class="rk">'+(r===1?'🥇':r===2?'🥈':r===3?'🥉':r)+'</span><span class="nm"></span><span class="sc"></span>';
   d.querySelector('.nm').innerHTML=esc(p.code===code?nm+' (toi)':p.prenom)+'<small>'+p[kv]+(p[kv]>1?' ventes':' vente')+'</small>';
