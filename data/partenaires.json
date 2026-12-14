@@ -1,7 +1,7 @@
 {
- "maj": "2026-12-07T17:40+01:00",
+ "maj": "2026-12-14T02:38+01:00",
  "mois": "2026-12",
- "regle": "500 € pour 3 600 € encaissés, au prorata des paiements vérifiés",
+ "regle": "500 € pour 3 600 € encaissés, au prorata des paiements notés dans iClosed",
  "partenaires": [
   {
    "code": "CLEMENT",
@@ -25,6 +25,65 @@
    ]
   },
   {
+   "code": "AMAURY26",
+   "prenom": "Amaury",
+   "resa": 7,
+   "resa_mois": 5,
+   "ventes": 2,
+   "ventes_mois": 0,
+   "gagne": 713.89,
+   "gagne_mois": 250.0,
+   "en_attente": 286.11,
+   "activite": [
+    {
+     "d": "2026-12-12T15:09",
+     "t": "resa"
+    },
+    {
+     "d": "2026-12-11T13:09",
+     "t": "resa"
+    },
+    {
+     "d": "2026-12-10T12:00",
+     "t": "paiement",
+     "m": 250.0
+    },
+    {
+     "d": "2026-12-10T01:41",
+     "t": "resa"
+    },
+    {
+     "d": "2026-12-07T21:51",
+     "t": "resa"
+    },
+    {
+     "d": "2026-12-07T17:13",
+     "t": "resa"
+    },
+    {
+     "d": "2026-11-28T17:00",
+     "t": "vente"
+    },
+    {
+     "d": "2026-11-28T12:00",
+     "t": "paiement",
+     "m": 463.89
+    },
+    {
+     "d": "2026-11-25T23:54",
+     "t": "resa"
+    },
+    {
+     "d": "2026-11-20T10:00",
+     "t": "vente"
+    },
+    {
+     "d": "2026-11-19T10:27",
+     "t": "resa"
+    }
+   ]
+  },
+  {
    "code": "QUENTIN",
    "prenom": "Quentin",
    "resa": 2,
@@ -35,40 +94,6 @@
    "gagne_mois": 0.0,
    "en_attente": 0.0,
    "activite": []
-  },
-  {
-   "code": "AMAURY26",
-   "prenom": "Amaury",
-   "resa": 3,
-   "resa_mois": 1,
-   "ventes": 1,
-   "ventes_mois": 0,
-   "gagne": 463.89,
-   "gagne_mois": 0.0,
-   "en_attente": 36.11,
-   "activite": [
-    {
-     "d": "2026-12-07T16:12",
-     "t": "resa"
-    },
-    {
-     "d": "2026-11-28T16:00",
-     "t": "vente"
-    },
-    {
-     "d": "2026-11-28T12:00",
-     "t": "paiement",
-     "m": 463.89
-    },
-    {
-     "d": "2026-11-25T22:44",
-     "t": "resa"
-    },
-    {
-     "d": "2026-11-19T08:40",
-     "t": "resa"
-    }
-   ]
   },
   {
    "code": "CHRISTI",
@@ -87,6 +112,32 @@
    "prenom": "Ludo",
    "resa": 1,
    "resa_mois": 1,
+   "ventes": 1,
+   "ventes_mois": 1,
+   "gagne": 400.0,
+   "gagne_mois": 400.0,
+   "en_attente": 100.0,
+   "activite": [
+    {
+     "d": "2026-12-11T12:00",
+     "t": "paiement",
+     "m": 400.0
+    },
+    {
+     "d": "2026-12-08T19:00",
+     "t": "vente"
+    },
+    {
+     "d": "2026-12-06T19:34",
+     "t": "resa"
+    }
+   ]
+  },
+  {
+   "code": "JOSEPHINA54",
+   "prenom": "Josephina",
+   "resa": 1,
+   "resa_mois": 1,
    "ventes": 0,
    "ventes_mois": 0,
    "gagne": 0.0,
@@ -94,7 +145,7 @@
    "en_attente": 0.0,
    "activite": [
     {
-     "d": "2026-12-06T17:20",
+     "d": "2026-12-05T21:39",
      "t": "resa"
     }
    ]
@@ -111,7 +162,7 @@
    "en_attente": 0.0,
    "activite": [
     {
-     "d": "2026-11-24T14:44",
+     "d": "2026-11-24T17:28",
      "t": "resa"
     }
    ]
